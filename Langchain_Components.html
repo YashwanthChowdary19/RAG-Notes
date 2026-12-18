@@ -1,0 +1,3845 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="aurora">
+  <title>Components in LangChain — Interactive Learning Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Light mode default with sleek indigo/teal harmony) */
+      --background: #f5f7fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #edf1f7;
+      --surface-container-high: #e2e8f2;
+      --surface-code: #0f172a;
+      --on-surface-code: #e2e8f0;
+
+      /* Text */
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      /* Borders */
+      --outline: #94a3b8;
+      --outline-variant: #cbd5e1;
+
+      /* Accents: Rich Indigo/Purple + Teal */
+      --primary: #4f46e5;
+      --on-primary: #ffffff;
+      --primary-container: #e0e7ff;
+      --on-primary-container: #312e81;
+      --secondary: #6d28d9;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede9fe;
+      --on-secondary-container: #4c1d95;
+      --tertiary: #0f766e;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #ccfbf1;
+      --on-tertiary-container: #134e4a;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --error: #be123c;
+      --on-error: #ffffff;
+      --error-bg: #ffe4e6;
+      --focus: #4f46e5;
+
+      /* Data series */
+      --data-1: #4f46e5;
+      --data-2: #0f766e;
+      --data-3: #6d28d9;
+      --data-4: #d97706;
+      --data-context: #64748b;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+      --hero-gradient: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 100%);
+      --shadow-card: 0 2px 10px -2px rgb(15 23 42 / 0.06);
+      --shadow-elevated: 0 12px 28px -8px rgb(15 23 42 / 0.12);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --primary-tint: color-mix(in srgb, var(--primary) 10%, transparent);
+      --tertiary-tint: color-mix(in srgb, var(--tertiary) 11%, transparent);
+      --secondary-tint: color-mix(in srgb, var(--secondary) 10%, transparent);
+
+      /* Type Scale (Dashboard/Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #0b0f19;
+      --surface-container-low: #111827;
+      --surface-container: #161f33;
+      --surface-container-high: #1f2a44;
+      --surface-code: #070a12;
+      --on-surface-code: #e2e8f0;
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #94a3b8;
+
+      --outline: #475569;
+      --outline-variant: #26334d;
+
+      --primary: #818cf8;
+      --on-primary: #0b0f19;
+      --primary-container: #262b5c;
+      --on-primary-container: #e0e7ff;
+      --secondary: #a78bfa;
+      --on-secondary: #0b0f19;
+      --secondary-container: #2e1f5e;
+      --on-secondary-container: #ede9fe;
+      --tertiary: #2dd4bf;
+      --on-tertiary: #042f2e;
+      --tertiary-container: #113d3b;
+      --on-tertiary-container: #ccfbf1;
+
+      --positive: #4ade80;
+      --positive-bg: #0f2f1e;
+      --warning: #fbbf24;
+      --warning-bg: #362507;
+      --error: #fb7185;
+      --on-error: #1f060c;
+      --error-bg: #3b111c;
+      --focus: #818cf8;
+
+      --data-1: #818cf8;
+      --data-2: #2dd4bf;
+      --data-3: #a78bfa;
+      --data-4: #fbbf24;
+      --data-context: #64748b;
+
+      --panel-gradient: linear-gradient(180deg, #161f33 0%, #111827 100%);
+      --hero-gradient: linear-gradient(135deg, #181f3a 0%, #0f292b 100%);
+      --shadow-card: 0 4px 14px -2px rgb(0 0 0 / 0.35);
+      --shadow-elevated: 0 16px 34px -8px rgb(0 0 0 / 0.55);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      min-height: 100vh;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    .app-shell * {
+      min-width: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface-container-low);
+      border-right: var(--hairline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin-top: var(--space-xs);
+    }
+
+    /* Search box with visible label */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: var(--space-sm);
+      width: 16px;
+      height: 16px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input {
+      padding-left: 2.25rem;
+      padding-right: 2.25rem;
+    }
+
+    .select-input {
+      padding-right: 2.25rem;
+      cursor: pointer;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: var(--space-xs);
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      min-width: 32px;
+      min-height: 32px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Sidebar Progress Tracker */
+    .progress-widget {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .progress-pct {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 100%);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Sidebar Nav */
+    .nav-section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-align: left;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+      font-weight: 600;
+    }
+
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--outline);
+      flex-shrink: 0;
+    }
+
+    .nav-dot.done {
+      background: var(--tertiary);
+    }
+
+    .nav-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Workspace */
+    .main-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+    }
+
+    /* Static Top Header */
+    .top-header {
+      background: var(--hero-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .header-title-block h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .header-subtitle {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+
+    .btn-teal {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--tertiary) 88%, var(--on-surface));
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    .mobile-only-btn {
+      display: none;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .kpi-note {
+      font-size: 0.82rem;
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+
+    /* Search Results Banner */
+    .search-results-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .search-results-panel.active {
+      display: block;
+    }
+
+    .search-hit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .search-hit-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .search-hit-card:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-head p {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Architecture Blueprint Grid */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .arch-card-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .arch-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .arch-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Component Topic Cards */
+    .topic-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .topic-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .topic-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .topic-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: var(--space-xs) 0 0 0;
+      letter-spacing: var(--heading-tracking);
+    }
+
+    .topic-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .complete-btn.is-done {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    .bookmark-btn.is-saved {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--secondary);
+    }
+
+    /* Callouts & Definitions */
+    .definition-callout {
+      background: var(--primary-tint);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      max-width: 72ch;
+    }
+
+    .definition-callout strong {
+      color: var(--primary);
+    }
+
+    .takeaway-strip {
+      background: var(--tertiary-tint);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 30%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .takeaway-strip h4 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+    }
+
+    /* Expandable Accordions */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: transparent;
+      border: none;
+      color: var(--on-surface);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-trigger:hover {
+      background: var(--surface-container-high);
+    }
+
+    .accordion-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    .prose-block {
+      max-width: 68ch;
+    }
+
+    .prose-block ul, .prose-block ol {
+      padding-left: 1.25rem;
+      margin: var(--space-sm) 0;
+    }
+
+    .prose-block li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Code Blocks */
+    .code-shell {
+      background: var(--surface-code);
+      color: var(--on-surface-code);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      overflow: hidden;
+      margin: var(--space-md) 0;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-xs) var(--space-md);
+      border-bottom: 1px solid color-mix(in srgb, var(--on-surface-code) 12%, transparent);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--outline);
+    }
+
+    .copy-code-btn {
+      background: transparent;
+      border: 1px solid color-mix(in srgb, var(--on-surface-code) 25%, transparent);
+      color: var(--on-surface-code);
+      border-radius: var(--rounded);
+      padding: 4px 10px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      min-height: 30px;
+    }
+
+    .copy-code-btn:hover {
+      background: color-mix(in srgb, var(--on-surface-code) 12%, transparent);
+    }
+
+    pre {
+      margin: 0;
+      padding: var(--space-md);
+      overflow-x: auto;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    /* Interactive Component Labs */
+    .lab-panel {
+      background: var(--surface-container-low);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .lab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .lab-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+    }
+
+    .tab-strip {
+      display: flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tab-pill {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .tab-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .form-row > .field-group {
+      flex: 1 1 180px;
+    }
+
+    .output-well {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    /* Pipeline Stepper */
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .step-node {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .step-node.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .step-node-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Memory Chat Simulator */
+    .chat-window {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .chat-bubble {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      max-width: 85%;
+      font-size: 0.92rem;
+    }
+
+    .chat-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chat-bot {
+      align-self: flex-start;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface);
+    }
+
+    .chat-bot.error-state {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* 3D Flashcards */
+    .flashcard-stage {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s var(--ease-out);
+      cursor: pointer;
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--panel-gradient);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      border-color: var(--tertiary);
+      background: var(--hero-gradient);
+    }
+
+    .flashcard-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      max-width: 680px;
+      margin: var(--space-md) auto 0;
+    }
+
+    /* Interview Questions */
+    .interview-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .interview-q-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .interview-answer {
+      display: none;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      max-width: 70ch;
+    }
+
+    .interview-answer.open {
+      display: block;
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-nav-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+
+    .quiz-dot {
+      min-height: 36px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .quiz-dot.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      color: var(--on-surface);
+    }
+
+    .quiz-dot.correct {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .quiz-dot.wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-option-btn.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-option-btn.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .quiz-option-btn.reveal-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container);
+    }
+
+    .quiz-feedback.visible {
+      display: block;
+    }
+
+    /* Revision Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Bookmarks Hub */
+    .bookmarks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .bookmark-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      background: var(--surface-container);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile Sidebar Drawer */
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgb(0 0 0 / 0.5);
+      z-index: 25;
+    }
+
+    .sidebar-backdrop.open {
+      display: block;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 290px;
+        transform: translateX(-105%);
+        transition: transform var(--dur-short) var(--ease-out);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-only-btn {
+        display: inline-flex;
+      }
+      .main-workspace {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main-workspace {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .topic-card, .quiz-shell, .top-header {
+        padding: var(--space-md);
+      }
+      .flashcard-face {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="brand-block">
+        <div>
+          <h2 class="brand-title">LangChain Workbench</h2>
+          <div class="brand-sub">6 Core Components</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm mobile-only-btn" onclick="toggleMobileSidebar(false)" aria-label="Close navigation menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="field-group">
+        <label for="global-search" class="field-label">Search topics &amp; terms</label>
+        <div class="search-input-wrap">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="global-search"
+            class="text-input search-input"
+            placeholder="Search RAG, prompts, agents…"
+            oninput="handleGlobalSearch(this.value)"
+          >
+          <button type="button" id="clear-search-btn" class="clear-search-btn" onclick="clearGlobalSearch()" aria-label="Clear search">
+            <i data-lucide="x" style="width:14px;height:14px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Progress Tracker -->
+      <div class="progress-widget" aria-live="polite">
+        <div class="progress-header">
+          <span class="field-label">Learning Progress</span>
+          <span class="progress-pct" id="sidebar-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebar-progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="sidebar-topics-count">0 / 6 topics</span>
+          <span id="sidebar-quiz-score">Quiz: 0/30</span>
+        </div>
+      </div>
+
+      <!-- Topics Navigation -->
+      <div>
+        <div class="nav-section-label">Foundations &amp; Components</div>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-btn active" data-target="sec-overview" onclick="navigateTo('sec-overview', this)">
+              <span class="nav-btn-left"><i data-lucide="compass" style="width:16px;height:16px;"></i> Overview &amp; Architecture</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-models" onclick="navigateTo('sec-models', this)">
+              <span class="nav-btn-left"><span class="nav-dot" id="dot-models"></span> 1. Models</span>
+              <span class="nav-badge">Core</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-prompts" onclick="navigateTo('sec-prompts', this)">
+              <span class="nav-btn-left"><span class="nav-dot" id="dot-prompts"></span> 2. Prompts</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-chains" onclick="navigateTo('sec-chains', this)">
+              <span class="nav-btn-left"><span class="nav-dot" id="dot-chains"></span> 3. Chains</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-indexes" onclick="navigateTo('sec-indexes', this)">
+              <span class="nav-btn-left"><span class="nav-dot" id="dot-indexes"></span> 4. Indexes (RAG)</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-memory" onclick="navigateTo('sec-memory', this)">
+              <span class="nav-btn-left"><span class="nav-dot" id="dot-memory"></span> 5. Memory</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-agents" onclick="navigateTo('sec-agents', this)">
+              <span class="nav-btn-left"><span class="nav-dot" id="dot-agents"></span> 6. Agents</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Study Tools Navigation -->
+      <div>
+        <div class="nav-section-label">Practice &amp; Revision</div>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-flashcards" onclick="navigateTo('sec-flashcards', this)">
+              <span class="nav-btn-left"><i data-lucide="layers" style="width:16px;height:16px;"></i> Flashcards Deck</span>
+              <span class="nav-badge">14</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-interview" onclick="navigateTo('sec-interview', this)">
+              <span class="nav-btn-left"><i data-lucide="message-square" style="width:16px;height:16px;"></i> Interview Prep</span>
+              <span class="nav-badge">12</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-quiz" onclick="navigateTo('sec-quiz', this)">
+              <span class="nav-btn-left"><i data-lucide="check-circle-2" style="width:16px;height:16px;"></i> Mastery Quiz</span>
+              <span class="nav-badge">30</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-target="sec-revision" onclick="navigateTo('sec-revision', this)">
+              <span class="nav-btn-left"><i data-lucide="bookmark" style="width:16px;height:16px;"></i> Revision &amp; Saved</span>
+              <span class="nav-badge" id="sidebar-bookmarks-count">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <!-- Static Header -->
+      <header class="top-header">
+        <div class="header-top-row">
+          <div class="header-title-block">
+            <h1>Components in LangChain</h1>
+            <p class="header-subtitle">
+              A structured conceptual blueprint of the six core building blocks used to orchestrate production-grade Large Language Model applications — from unified model interfaces to autonomous tool-using agents.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn mobile-only-btn" onclick="toggleMobileSidebar(true)" aria-label="Open navigation menu">
+              <i data-lucide="menu"></i> Menu
+            </button>
+            <button type="button" class="btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark or light theme">
+              <i data-lucide="moon" id="theme-icon"></i>
+              <span id="theme-label">Dark Mode</span>
+            </button>
+            <button type="button" class="btn btn-teal" onclick="navigateTo('sec-quiz', null)">
+              <i data-lucide="award"></i> Take 30-MCQ Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <span class="kpi-label">Topics Completed</span>
+            <span class="kpi-value" id="kpi-topics">0 / 6</span>
+            <span class="kpi-note">Mark sections complete as you study</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Quiz Accuracy</span>
+            <span class="kpi-value" id="kpi-quiz">0 / 30</span>
+            <span class="kpi-note" id="kpi-quiz-pct">0% answered correctly</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Saved Bookmarks</span>
+            <span class="kpi-value" id="kpi-bookmarks">0</span>
+            <span class="kpi-note">High-yield items pinned for review</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Flashcards Reviewed</span>
+            <span class="kpi-value" id="kpi-flashcards">0 / 14</span>
+            <span class="kpi-note">Flip cards to reinforce recall</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Live Search Results Panel -->
+      <section id="search-results-panel" class="search-results-panel" aria-live="polite">
+        <div class="section-head" style="border-bottom: none; padding-bottom: 0;">
+          <div>
+            <h2>Search Results</h2>
+            <p id="search-results-summary">Showing matching concepts across notes, flashcards, and questions.</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="clearGlobalSearch()">Close Search</button>
+        </div>
+        <div class="search-hit-list" id="search-hit-list"></div>
+      </section>
+
+      <!-- SECTION 0: Overview & Architecture -->
+      <section id="sec-overview" class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Why LangChain Exists &amp; Framework Roadmap</h2>
+            <p>Understanding the architectural motivation behind LangChain before writing application code.</p>
+          </div>
+        </div>
+
+        <div class="topic-card">
+          <div class="definition-callout">
+            <strong>Core Definition:</strong> LangChain is an open-source orchestration framework designed for building applications powered by Large Language Models (LLMs). Instead of manually wiring APIs, prompts, vector databases, and conversation state from scratch, LangChain organises them into six modular, interoperable components.
+          </div>
+
+          <div class="split-grid">
+            <div class="prose-block">
+              <h3 style="margin-top:0; font-family:var(--font-headline);">Why Not Code From Scratch?</h3>
+              <ul>
+                <li><strong>System Complexity:</strong> Consider building a system where users can chat with a PDF. Doing so from scratch requires document ingestion, text chunking, embedding generation, vector storage, semantic retrieval, prompt formatting, and LLM API calls — with complex interactions between every stage.</li>
+                <li><strong>Automated Orchestration:</strong> LangChain connects these stages into clean pipelines, enabling maximum output with minimal boilerplate code.</li>
+                <li><strong>Automatic Data Handoff via Chains:</strong> One component's output automatically serves as the next component's input without manual glue code.</li>
+                <li><strong>Model-Agnostic Design:</strong> Switching from OpenAI GPT models to Google Gemini or Anthropic Claude takes just one or two lines of code rather than rewriting your codebase.</li>
+                <li><strong>Primary Use Cases:</strong> Conversational chatbots, enterprise AI knowledge assistants, and autonomous AI agents.</li>
+              </ul>
+            </div>
+
+            <div class="takeaway-strip">
+              <h4>The 6 Core Components at a Glance</h4>
+              <p style="margin-top:0; font-size:0.92rem;">Mastering these six building blocks covers the core conceptual architecture of LangChain. Click any tile below to jump directly to its detailed guide and interactive lab.</p>
+              <div class="arch-grid" style="margin-top:var(--space-md);">
+                <button type="button" class="arch-card" onclick="navigateTo('sec-models', null)">
+                  <span class="arch-card-num">01 / Interface</span>
+                  <h3 class="arch-card-title">Models</h3>
+                  <p class="arch-card-desc">Standardised gateway to Language Models &amp; Embedding Models.</p>
+                </button>
+                <button type="button" class="arch-card" onclick="navigateTo('sec-prompts', null)">
+                  <span class="arch-card-num">02 / Instructions</span>
+                  <h3 class="arch-card-title">Prompts</h3>
+                  <p class="arch-card-desc">Dynamic, role-based, and few-shot templates that steer output.</p>
+                </button>
+                <button type="button" class="arch-card" onclick="navigateTo('sec-chains', null)">
+                  <span class="arch-card-num">03 / Pipelines</span>
+                  <h3 class="arch-card-title">Chains</h3>
+                  <p class="arch-card-desc">Sequential, parallel, and conditional multi-step workflows.</p>
+                </button>
+                <button type="button" class="arch-card" onclick="navigateTo('sec-indexes', null)">
+                  <span class="arch-card-num">04 / Knowledge</span>
+                  <h3 class="arch-card-title">Indexes (RAG)</h3>
+                  <p class="arch-card-desc">Loaders, splitters, vector stores, and retrievers for private data.</p>
+                </button>
+                <button type="button" class="arch-card" onclick="navigateTo('sec-memory', null)">
+                  <span class="arch-card-num">05 / State</span>
+                  <h3 class="arch-card-title">Memory</h3>
+                  <p class="arch-card-desc">Solving stateless API calls with persistent conversation context.</p>
+                </button>
+                <button type="button" class="arch-card" onclick="navigateTo('sec-agents', null)">
+                  <span class="arch-card-num">06 / Action</span>
+                  <h3 class="arch-card-title">Agents</h3>
+                  <p class="arch-card-desc">Reasoning-enabled systems equipped with external tools &amp; APIs.</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: MODELS -->
+      <section id="sec-models" class="section-block">
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <div>
+              <span class="topic-kicker">Component 01 of 06</span>
+              <h2 class="topic-title">Models — The Core AI Interface</h2>
+            </div>
+            <div class="topic-controls">
+              <button type="button" class="btn btn-sm bookmark-btn" id="bm-topic-models" onclick="toggleBookmark('topic-models', 'Component 1: Models', 'Standardised interface for Language Models and Embedding Models across providers.', 'sec-models')">
+                <i data-lucide="bookmark" style="width:15px;height:15px;"></i> <span>Bookmark</span>
+              </button>
+              <button type="button" class="btn btn-sm complete-btn" id="done-models" onclick="toggleTopicComplete('models')">
+                <i data-lucide="check" style="width:15px;height:15px;"></i> <span>Mark Complete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="definition-callout">
+            <strong>Definition:</strong> In LangChain, <strong>Models</strong> are the core standardised interface through which your application communicates with external or local AI models — eliminating provider-specific SDK friction.
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>1. The Backstory: Why LLMs &amp; Standardised Interfaces Were Needed</span>
+                <i data-lucide="chevron-down" class="accordion-chevron"></i>
+              </button>
+              <div class="accordion-panel open">
+                <div class="prose-block">
+                  <p>Throughout Natural Language Processing (NLP) history, building capable chatbots has been the quintessential goal, long blocked by two major hurdles:</p>
+                  <ol>
+                    <li><strong>Natural Language Understanding (NLU):</strong> Teaching software to comprehend user intent accurately (for instance, understanding <em>“Hi, can you check my email?”</em>).</li>
+                    <li><strong>Context-Aware Text Generation:</strong> Generating coherent, relevant replies once intent is understood.</li>
+                  </ol>
+                  <p>Trained on internet-scale text corpora, <strong>LLMs solved both NLU and context-aware generation simultaneously</strong>. However, their scale introduced two fresh engineering problems:</p>
+                  <ul>
+                    <li><strong>Hardware &amp; Cost Barrier:</strong> With billions of parameters, top models often exceed 100 GB in size — impossible to run on ordinary laptops and prohibitively expensive for small teams to host continuously on cloud GPUs. Providers solved this via <strong>pay-per-use APIs</strong> (OpenAI, Anthropic, Google).</li>
+                    <li><strong>The Standardisation Problem:</strong> Every provider wrote a completely different API signature and response structure. Switching an application from OpenAI GPT to Anthropic Claude (for instance, to reduce cost) or mixing two providers meant rewriting integration code everywhere. LangChain solved this by wrapping all providers behind one uniform interface.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>2. Two Model Types in LangChain: Language Models vs Embedding Models</span>
+                <i data-lucide="chevron-down" class="accordion-chevron"></i>
+              </button>
+              <div class="accordion-panel">
+                <div class="split-grid" style="margin-top:var(--space-md);">
+                  <div class="output-well" style="font-family:var(--font-body); white-space:normal;">
+                    <strong style="color:var(--primary);">Language Models (LLMs / Chat Models)</strong>
+                    <p>Operate on a <strong>Text-In → Text-Out</strong> philosophy. Example: input <em>“How are you today?”</em> → output <em>“I am good, how about you?”</em>.</p>
+                    <ul>
+                      <li><strong>Use Cases:</strong> Chatbots, AI agents, summarisation, translation.</li>
+                      <li><strong>Providers:</strong> <code>ChatOpenAI</code>, <code>ChatAnthropic</code>, <code>ChatMistralAI</code>, <code>ChatGoogleVertexAI</code>, <code>ChatBedrock</code> (AWS), <code>ChatAzureOpenAI</code>, <code>ChatHuggingFace</code>.</li>
+                      <li><strong>Capabilities:</strong> Tool calling (for agents), structured output, JSON mode, local execution, and multimodal inputs.</li>
+                    </ul>
+                  </div>
+                  <div class="output-well" style="font-family:var(--font-body); white-space:normal;">
+                    <strong style="color:var(--tertiary);">Embedding Models</strong>
+                    <p>Operate on a <strong>Text-In → Vector Out</strong> philosophy, translating words or passages into dense numerical arrays representing semantic meaning.</p>
+                    <ul>
+                      <li><strong>Primary Use Case:</strong> <strong>Semantic Search</strong> (finding documents by meaning rather than exact keyword match).</li>
+                      <li><strong>Providers:</strong> OpenAI Embeddings, Mistral AI, IBM, LLaMA embeddings, and Hugging Face sentence models.</li>
+                      <li><strong>Role in Pipelines:</strong> Essential bridge between raw text chunks and Vector Stores inside RAG (Indexes).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 1: Code Comparison Switcher -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="lab-tag">Interactive Code Comparison</span>
+                <h3 style="margin:var(--space-xs) 0 0 0; font-family:var(--font-headline);">Native Provider SDKs vs LangChain Unified Interface</h3>
+              </div>
+            </div>
+            <div class="tab-strip" role="tablist" aria-label="Model SDK comparison">
+              <button type="button" class="tab-pill active" onclick="switchModelCodeTab('native', this)">Without LangChain (Different APIs)</button>
+              <button type="button" class="tab-pill" onclick="switchModelCodeTab('langchain', this)">With LangChain (2-Line Swap)</button>
+            </div>
+            <div id="model-code-display">
+              <div class="split-grid">
+                <div class="code-shell">
+                  <div class="code-header">
+                    <span>Native OpenAI SDK</span>
+                    <button type="button" class="copy-code-btn" onclick="copyCodeText(this)">Copy</button>
+                  </div>
+                  <pre><code>from openai import OpenAI
+client = OpenAI()
+
+response = client.chat.completions.create(
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Explain RAG concisely."}]
+)
+print(response.choices[0].message.content)</code></pre>
+                </div>
+                <div class="code-shell">
+                  <div class="code-header">
+                    <span>Native Anthropic Claude SDK</span>
+                    <button type="button" class="copy-code-btn" onclick="copyCodeText(this)">Copy</button>
+                  </div>
+                  <pre><code>import anthropic
+client = anthropic.Anthropic()
+
+message = client.messages.create(
+    model="claude-3-5-sonnet-20241022",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Explain RAG concisely."}]
+)
+print(message.content[0].text)</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-strip">
+            <h4>Key Takeaway</h4>
+            <p style="margin:0;">Models standardise communication with both text-generation LLMs and vector-producing Embedding Models. Switching AI vendors requires changing only the provider import and class instantiation — keeping invocation and response parsing identical.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 2: PROMPTS -->
+      <section id="sec-prompts" class="section-block">
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <div>
+              <span class="topic-kicker">Component 02 of 06</span>
+              <h2 class="topic-title">Prompts — Guiding LLM Behaviour</h2>
+            </div>
+            <div class="topic-controls">
+              <button type="button" class="btn btn-sm bookmark-btn" id="bm-topic-prompts" onclick="toggleBookmark('topic-prompts', 'Component 2: Prompts', 'Dynamic, role-based, and few-shot prompt templates that steer model output.', 'sec-prompts')">
+                <i data-lucide="bookmark" style="width:15px;height:15px;"></i> <span>Bookmark</span>
+              </button>
+              <button type="button" class="btn btn-sm complete-btn" id="done-prompts" onclick="toggleTopicComplete('prompts')">
+                <i data-lucide="check" style="width:15px;height:15px;"></i> <span>Mark Complete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="definition-callout">
+            <strong>Definition:</strong> A <strong>Prompt</strong> is the structured input sent to an LLM. Because LLMs are extraordinarily sensitive to phrasing — changing a single adjective such as <em>“academic tone”</em> to <em>“fun tone”</em> transforms the output — <strong>Prompt Engineering</strong> has become a dedicated discipline, and LangChain provides reusable templates to engineer prompts cleanly.
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>Three Powerful Prompting Patterns in LangChain</span>
+                <i data-lucide="chevron-down" class="accordion-chevron"></i>
+              </button>
+              <div class="accordion-panel open">
+                <div class="prose-block">
+                  <ul>
+                    <li><strong>1. Dynamic &amp; Reusable Prompts (<code>PromptTemplate</code>):</strong> Instead of hardcoding static strings, define placeholders such as <code>"Summarise {topic} in a {tone} tone"</code>. At runtime, one user can request <em>Cricket in a fun tone</em> while another requests <em>Biology in a serious tone</em> using the exact same template.</li>
+                    <li><strong>2. Role-Based Prompts (<code>ChatPromptTemplate</code>):</strong> Separate a <strong>System Message</strong> (setting persona: <em>“Hi, you are an experienced {profession}”</em>) from a <strong>User Message</strong> (<em>“Tell me about {topic}”</em>). For example, instructing the model to act as an experienced doctor explaining viral fever, or a civil engineer explaining bridge design.</li>
+                    <li><strong>3. Few-Shot Prompting (<code>FewShotPromptTemplate</code>):</strong> Provide curated input-output examples inside the prompt before asking a new question. For instance, training a customer-support classifier using labelled tickets (Billing Issue, Technical Issue, General Enquiry) before presenting an unlabelled ticket.</li>
+                  </ul>
+                </div>
+
+                <div class="code-shell">
+                  <div class="code-header">
+                    <span>Python — Few-Shot Customer Support Classifier Pattern</span>
+                    <button type="button" class="copy-code-btn" onclick="copyCodeText(this)">Copy</button>
+                  </div>
+                  <pre><code>from langchain_core.prompts import PromptTemplate, FewShotPromptTemplate
+
+examples = [
+    {"ticket": "I was charged twice for my subscription this month.", "category": "Billing Issue"},
+    {"ticket": "The app crashes every time I try to log in.", "category": "Technical Issue"},
+    {"ticket": "Can you explain how to upgrade my plan?", "category": "General Enquiry"}
+]
+
+example_prompt = PromptTemplate.from_template("Ticket: {ticket}\nCategory: {category}")
+
+few_shot_prompt = FewShotPromptTemplate(
+    examples=examples,
+    example_prompt=example_prompt,
+    prefix="Classify the customer support ticket into Billing Issue, Technical Problem, or General Enquiry:",
+    suffix="Ticket: {new_ticket}\nCategory:",
+    input_variables=["new_ticket"]
+)</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 2: Live Prompt Builder -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="lab-tag">Interactive Prompt Studio</span>
+                <h3 style="margin:var(--space-xs) 0 0 0; font-family:var(--font-headline);">Test Dynamic, Role-Based &amp; Few-Shot Templates</h3>
+              </div>
+            </div>
+
+            <div class="tab-strip">
+              <button type="button" class="tab-pill active" onclick="setPromptMode('dynamic', this)">Dynamic Template</button>
+              <button type="button" class="tab-pill" onclick="setPromptMode('role', this)">Role-Based Prompt</button>
+              <button type="button" class="tab-pill" onclick="setPromptMode('fewshot', this)">Few-Shot Classifier</button>
+            </div>
+
+            <div id="prompt-lab-controls" class="form-row">
+              <div class="field-group">
+                <label for="prompt-var-1" class="field-label" id="prompt-label-1">Topic Placeholder</label>
+                <select id="prompt-var-1" class="select-input" onchange="renderPromptOutput()">
+                  <option value="Cricket">Cricket</option>
+                  <option value="Linear Regression">Linear Regression</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Viral Fever">Viral Fever</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="prompt-var-2" class="field-label" id="prompt-label-2">Tone Placeholder</label>
+                <select id="prompt-var-2" class="select-input" onchange="renderPromptOutput()">
+                  <option value="fun">Fun Tone</option>
+                  <option value="academic">Academic Tone</option>
+                  <option value="serious">Serious Tone</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="field-label" style="margin-bottom:var(--space-xs);">Compiled Prompt Sent to LLM</div>
+              <div class="output-well" id="prompt-lab-output"></div>
+            </div>
+          </div>
+
+          <div class="takeaway-strip">
+            <h4>Key Takeaway</h4>
+            <p style="margin:0;">Prompts turn static text queries into parameterised, maintainable templates supporting dynamic variables, system-level personas, and few-shot demonstrations.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 3: CHAINS -->
+      <section id="sec-chains" class="section-block">
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <div>
+              <span class="topic-kicker">Component 03 of 06</span>
+              <h2 class="topic-title">Chains — Automated Execution Pipelines</h2>
+            </div>
+            <div class="topic-controls">
+              <button type="button" class="btn btn-sm bookmark-btn" id="bm-topic-chains" onclick="toggleBookmark('topic-chains', 'Component 3: Chains', 'Pipelines where one stage automatically passes its output into the next stage.', 'sec-chains')">
+                <i data-lucide="bookmark" style="width:15px;height:15px;"></i> <span>Bookmark</span>
+              </button>
+              <button type="button" class="btn btn-sm complete-btn" id="done-chains" onclick="toggleTopicComplete('chains')">
+                <i data-lucide="check" style="width:15px;height:15px;"></i> <span>Mark Complete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="definition-callout">
+            <strong>Definition:</strong> <strong>Chains</strong> allow you to compose multi-step LLM pipelines where the output of one component automatically becomes the input of the next. This component is so fundamental that the entire LangChain framework is named after it.
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>Why Chains Matter &amp; Three Real-World Pipeline Architectures</span>
+                <i data-lucide="chevron-down" class="accordion-chevron"></i>
+              </button>
+              <div class="accordion-panel open">
+                <div class="prose-block">
+                  <p>Without chains, you must manually invoke Stage 1, extract its string output, format Stage 2's prompt, and invoke Stage 2 yourself. Chains handle all intermediate data wiring behind the scenes:</p>
+                  <ul>
+                    <li><strong>1. Sequential Chains:</strong> Linear step-by-step execution. <em>Example:</em> Take a 1,000-word English article → LLM 1 translates it into Hindi → LLM 2 automatically receives the translation and generates a concise summary in under 100 words.</li>
+                    <li><strong>2. Parallel Chains:</strong> Concurrent multi-branch execution. <em>Example:</em> User submits a topic (such as the <em>“9/11 Incident”</em>) → sent simultaneously to LLM 1 and LLM 2 to generate two independent reports → a third LLM merges both into one comprehensive final report.</li>
+                    <li><strong>3. Conditional Chains:</strong> Dynamic branching based on model evaluation. <em>Example:</em> An AI feedback handler analyses a customer review; if positive, it sends a warm thank-you reply; if negative, it triggers an email alert to the customer support team.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 3: Chain Topology Explorer -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="lab-tag">Interactive Chain Visualiser</span>
+                <h3 style="margin:var(--space-xs) 0 0 0; font-family:var(--font-headline);">Inspect Execution Topologies</h3>
+              </div>
+            </div>
+            <div class="tab-strip">
+              <button type="button" class="tab-pill active" onclick="renderChainTopology('sequential', this)">Sequential Chain</button>
+              <button type="button" class="tab-pill" onclick="renderChainTopology('parallel', this)">Parallel Chain</button>
+              <button type="button" class="tab-pill" onclick="renderChainTopology('conditional', this)">Conditional Chain</button>
+            </div>
+            <div id="chain-topology-output" class="output-well"></div>
+          </div>
+
+          <div class="takeaway-strip">
+            <h4>Key Takeaway</h4>
+            <p style="margin:0;">Chains eliminate manual orchestration glue code. You trigger the chain once with initial input, and data flows seamlessly across sequential, parallel, or conditional branches.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 4: INDEXES (RAG) -->
+      <section id="sec-indexes" class="section-block">
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <div>
+              <span class="topic-kicker">Component 04 of 06</span>
+              <h2 class="topic-title">Indexes — Connecting Private &amp; External Knowledge</h2>
+            </div>
+            <div class="topic-controls">
+              <button type="button" class="btn btn-sm bookmark-btn" id="bm-topic-indexes" onclick="toggleBookmark('topic-indexes', 'Component 4: Indexes — RAG', 'Document Loaders, Text Splitters, Vector Stores, and Retrievers connecting LLMs to private data.', 'sec-indexes')">
+                <i data-lucide="bookmark" style="width:15px;height:15px;"></i> <span>Bookmark</span>
+              </button>
+              <button type="button" class="btn btn-sm complete-btn" id="done-indexes" onclick="toggleTopicComplete('indexes')">
+                <i data-lucide="check" style="width:15px;height:15px;"></i> <span>Mark Complete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="definition-callout">
+            <strong>Definition:</strong> <strong>Indexes</strong> connect your LLM application to external knowledge sources — such as PDFs, websites, or private company databases — enabling Retrieval-Augmented Generation (RAG) over data the model never saw during pre-training.
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>The Private Data Problem &amp; The Four Index Sub-Components</span>
+                <i data-lucide="chevron-down" class="accordion-chevron"></i>
+              </button>
+              <div class="accordion-panel open">
+                <div class="prose-block">
+                  <p>General LLMs answer public facts easily (<em>“Who is the Prime Minister of India?”</em>), because internet data was in their training set. However, if you ask <em>“What is the leave policy or notice period policy of Company XYZ?”</em>, a standalone LLM cannot answer because internal policies are private.</p>
+                  <p>Indexes solve this through four cooperating sub-components:</p>
+                  <ol>
+                    <li><strong>Document Loaders:</strong> Ingest raw documents from external locations such as local PDFs, Google Drive, Amazon S3, web pages, or enterprise databases.</li>
+                    <li><strong>Text Splitters:</strong> Break large documents (e.g., a 1,000-page company rule book) into smaller semantic chunks (by page, paragraph, or chapter — e.g., 1,000 chunks) so semantic search stays focused and fits token windows.</li>
+                    <li><strong>Vector Stores (Vector Databases):</strong> Pass every chunk through an Embedding Model to generate numerical vectors and store them persistently so you never have to re-embed the entire rule book on future queries.</li>
+                    <li><strong>Retrievers:</strong> When a user asks a question, the Retriever embeds the query into a vector, runs semantic similarity search inside the Vector Store, fetches the most relevant chunks, and feeds both the retrieved context and user query to the LLM.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 4: RAG Pipeline Stepper -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="lab-tag">Interactive RAG Pipeline</span>
+                <h3 style="margin:var(--space-xs) 0 0 0; font-family:var(--font-headline);">Scenario: Querying a 1,000-Page Company Rule Book</h3>
+              </div>
+            </div>
+
+            <div class="pipeline-steps">
+              <button type="button" class="step-node active" onclick="selectRagStep(0, this)">
+                <span class="step-node-num">Step 1</span>
+                <strong>Document Loader</strong>
+              </button>
+              <button type="button" class="step-node" onclick="selectRagStep(1, this)">
+                <span class="step-node-num">Step 2</span>
+                <strong>Text Splitter</strong>
+              </button>
+              <button type="button" class="step-node" onclick="selectRagStep(2, this)">
+                <span class="step-node-num">Step 3</span>
+                <strong>Vector Store</strong>
+              </button>
+              <button type="button" class="step-node" onclick="selectRagStep(3, this)">
+                <span class="step-node-num">Step 4</span>
+                <strong>Retriever + LLM</strong>
+              </button>
+            </div>
+
+            <div class="output-well" id="rag-step-output"></div>
+          </div>
+
+          <div class="takeaway-strip">
+            <h4>Key Takeaway</h4>
+            <p style="margin:0;">Indexes unite Document Loaders, Text Splitters, Vector Stores, and Retrievers so LLMs can answer grounded questions over private PDFs, websites, and corporate databases without retraining the model.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 5: MEMORY -->
+      <section id="sec-memory" class="section-block">
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <div>
+              <span class="topic-kicker">Component 05 of 06</span>
+              <h2 class="topic-title">Memory — Stateful Conversations</h2>
+            </div>
+            <div class="topic-controls">
+              <button type="button" class="btn btn-sm bookmark-btn" id="bm-topic-memory" onclick="toggleBookmark('topic-memory', 'Component 5: Memory', 'Overcoming stateless LLM API calls using Buffer, Window, Summary, and Custom memory.', 'sec-memory')">
+                <i data-lucide="bookmark" style="width:15px;height:15px;"></i> <span>Bookmark</span>
+              </button>
+              <button type="button" class="btn btn-sm complete-btn" id="done-memory" onclick="toggleTopicComplete('memory')">
+                <i data-lucide="check" style="width:15px;height:15px;"></i> <span>Mark Complete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="definition-callout">
+            <strong>Core Problem — LLM API Calls Are Stateless:</strong> Every raw API request to an LLM is completely independent; the model retains zero recollection of earlier turns. Building a coherent chatbot requires explicitly attaching conversational state via LangChain's <strong>Memory</strong> component.
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>Four Memory Strategies &amp; Their Cost-Context Trade-Offs</span>
+                <i data-lucide="chevron-down" class="accordion-chevron"></i>
+              </button>
+              <div class="accordion-panel open">
+                <div class="prose-block">
+                  <ul>
+                    <li><strong>1. ConversationBufferMemory:</strong> Stores the complete verbatim conversation history and sends it alongside every new API call. <em>Trade-off:</em> As chats grow long, token counts and API bills rise steeply.</li>
+                    <li><strong>2. ConversationBufferWindowMemory:</strong> Retains only the most recent <em>N</em> interactions (e.g., the last 100 messages) in a rolling window, bounding token costs while keeping recent context intact.</li>
+                    <li><strong>3. Summariser-Based Memory:</strong> Generates a concise running summary of older dialogue turns and passes that summary with each request — preserving long-term themes at much lower token cost.</li>
+                    <li><strong>4. Custom Memory:</strong> Extracts and persists specialised structured facts, user preferences, and entities (such as user profile details) for advanced personalised applications.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 5: Stateless vs Stateful Simulator -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="lab-tag">Interactive Memory Simulator</span>
+                <h3 style="margin:var(--space-xs) 0 0 0; font-family:var(--font-headline);">Why Follow-Up Pronoun Resolution Fails Without Memory</h3>
+              </div>
+            </div>
+
+            <div class="tab-strip">
+              <button type="button" class="tab-pill active" onclick="setMemoryMode('stateless', this)">Raw Stateless API (No Memory)</button>
+              <button type="button" class="tab-pill" onclick="setMemoryMode('buffer', this)">ConversationBufferMemory</button>
+              <button type="button" class="tab-pill" onclick="setMemoryMode('window', this)">Window Memory (Last N)</button>
+              <button type="button" class="tab-pill" onclick="setMemoryMode('summary', this)">Summariser Memory</button>
+            </div>
+
+            <div class="chat-window" id="memory-chat-sim"></div>
+          </div>
+
+          <div class="takeaway-strip">
+            <h4>Key Takeaway</h4>
+            <p style="margin:0;">Raw LLM APIs forget previous turns immediately. Memory strategies balance full conversational recall against token budgets and API latency.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 6: AGENTS -->
+      <section id="sec-agents" class="section-block">
+        <article class="topic-card">
+          <div class="topic-card-header">
+            <div>
+              <span class="topic-kicker">Component 06 of 06</span>
+              <h2 class="topic-title">Agents — Reasoning + Real-World Action</h2>
+            </div>
+            <div class="topic-controls">
+              <button type="button" class="btn btn-sm bookmark-btn" id="bm-topic-agents" onclick="toggleBookmark('topic-agents', 'Component 6: Agents', 'Chatbots with superpowers combining Chain-of-Thought reasoning and external tool execution.', 'sec-agents')">
+                <i data-lucide="bookmark" style="width:15px;height:15px;"></i> <span>Bookmark</span>
+              </button>
+              <button type="button" class="btn btn-sm complete-btn" id="done-agents" onclick="toggleTopicComplete('agents')">
+                <i data-lucide="check" style="width:15px;height:15px;"></i> <span>Mark Complete</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="definition-callout">
+            <strong>Definition:</strong> An <strong>AI Agent</strong> is an evolved form of chatbot ("a chatbot with superpowers"). Whereas a standard chatbot only talks using its static training knowledge, an AI Agent can <strong>reason step by step</strong> and <strong>invoke external tools</strong> to perform real-world tasks.
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>Chatbot vs AI Agent (Travel Booking Example) &amp; Two Pillars</span>
+                <i data-lucide="chevron-down" class="accordion-chevron"></i>
+              </button>
+              <div class="accordion-panel open">
+                <div class="prose-block">
+                  <p>Imagine speaking to an assistant on a travel booking website:</p>
+                  <ul>
+                    <li><strong>Standard Chatbot:</strong> If you ask <em>“What is the best summer travel destination in India?”</em>, it answers from pre-training data: <em>“Shimla or Manali”</em>. It cannot inspect live fares or complete a reservation.</li>
+                    <li><strong>AI Agent:</strong> You can ask <em>“What is the cheapest flight from Delhi to Shimla on 24 January?”</em> and it hits a live flight API to find the lowest IndiGo fare — and when instructed <em>“Book that flight”</em>, it executes the booking action.</li>
+                  </ul>
+                  <p>Agents achieve this via two capabilities chatbots lack:</p>
+                  <ol>
+                    <li><strong>Reasoning Capability:</strong> Decomposing complex goals into logical sub-steps using techniques such as <strong>Chain-of-Thought</strong> prompting.</li>
+                    <li><strong>Access to Tools:</strong> Connecting to calculators, live weather APIs, flight search endpoints, or databases and deciding autonomously when to call each one.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Lab 6: Agent Execution Tracer -->
+          <div class="lab-panel">
+            <div class="lab-header">
+              <div>
+                <span class="lab-tag">Interactive Agent Execution Trace</span>
+                <h3 style="margin:var(--space-xs) 0 0 0; font-family:var(--font-headline);">Query: “Multiply today's temperature of Delhi by 3”</h3>
+              </div>
+              <div style="display:flex; gap:var(--space-xs);">
+                <button type="button" class="btn btn-sm" onclick="stepAgentTrace(-1)">Previous Step</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="stepAgentTrace(1)">Next Reasoning Step</button>
+              </div>
+            </div>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">Available Tools: <code>WeatherAPI</code> &amp; <code>Calculator</code></p>
+            <div class="pipeline-steps" id="agent-steps-nav"></div>
+            <div class="output-well" id="agent-trace-output"></div>
+          </div>
+
+          <div class="takeaway-strip">
+            <h4>Key Takeaway</h4>
+            <p style="margin:0;">AI Agents combine LLM reasoning (e.g., Chain-of-Thought) with external tool access, transforming passive conversational systems into autonomous problem solvers.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 7: FLASHCARDS DECK -->
+      <section id="sec-flashcards" class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Interactive Flashcards Deck</h2>
+            <p>14 active-recall cards covering all six components. Click or press Enter/Space to flip a card.</p>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="shuffleFlashcards()"><i data-lucide="shuffle"></i> Shuffle Deck</button>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div
+            class="flashcard-inner"
+            id="flashcard-inner"
+            tabindex="0"
+            role="button"
+            aria-label="Flip flashcard"
+            onclick="flipFlashcard()"
+            onkeydown="handleFlashcardKey(event)"
+          >
+            <div class="flashcard-face flashcard-front">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="topic-kicker" id="fc-category">Models</span>
+                <span class="kpi-label" id="fc-counter">Card 1 / 14</span>
+              </div>
+              <h3 id="fc-question" style="font-family:var(--font-headline); font-size:1.35rem; margin:var(--space-md) 0;"></h3>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="kpi-label">Click card to reveal answer</span>
+                <button type="button" class="btn btn-sm bookmark-btn" id="fc-bookmark-btn" onclick="bookmarkCurrentFlashcard(event)">
+                  <i data-lucide="bookmark" style="width:14px;height:14px;"></i> <span>Save</span>
+                </button>
+              </div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="topic-kicker" style="color:var(--primary);">Answer &amp; Context</span>
+                <span class="kpi-label" id="fc-counter-back">Card 1 / 14</span>
+              </div>
+              <p id="fc-answer" style="font-size:1.05rem; margin:var(--space-md) 0; line-height:1.55;"></p>
+              <span class="kpi-label">Click again to flip back</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <button type="button" class="btn" onclick="changeFlashcard(-1)"><i data-lucide="arrow-left"></i> Previous</button>
+          <span class="kpi-label" id="fc-reviewed-label">Reviewed: 0 / 14</span>
+          <button type="button" class="btn btn-primary" onclick="changeFlashcard(1)">Next <i data-lucide="arrow-right"></i></button>
+        </div>
+      </section>
+
+      <!-- SECTION 8: INTERVIEW QUESTIONS -->
+      <section id="sec-interview" class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Technical Interview Practice</h2>
+            <p>12 scenario-based and architectural questions with expandable model answers.</p>
+          </div>
+          <div class="field-group" style="min-width:220px;">
+            <label for="interview-filter" class="field-label">Filter by component</label>
+            <select id="interview-filter" class="select-input" onchange="renderInterviewQuestions()">
+              <option value="all">All Components (12)</option>
+              <option value="Models">Models</option>
+              <option value="Prompts">Prompts</option>
+              <option value="Chains">Chains</option>
+              <option value="Indexes">Indexes (RAG)</option>
+              <option value="Memory">Memory</option>
+              <option value="Agents">Agents</option>
+            </select>
+          </div>
+        </div>
+        <div id="interview-list" class="accordion-group"></div>
+      </section>
+
+      <!-- SECTION 9: 30-QUESTION MCQ QUIZ -->
+      <section id="sec-quiz" class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Comprehensive 30-MCQ Mastery Quiz</h2>
+            <p>Five targeted multiple-choice questions per component with instant correctness feedback and explanations.</p>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; align-items:end;">
+            <div class="field-group">
+              <label for="quiz-topic-filter" class="field-label">Filter Question Set</label>
+              <select id="quiz-topic-filter" class="select-input" onchange="filterQuizTopic(this.value)">
+                <option value="all">All 30 Questions</option>
+                <option value="Models">Models (5)</option>
+                <option value="Prompts">Prompts (5)</option>
+                <option value="Chains">Chains (5)</option>
+                <option value="Indexes">Indexes (5)</option>
+                <option value="Memory">Memory (5)</option>
+                <option value="Agents">Agents (5)</option>
+              </select>
+            </div>
+            <button type="button" class="btn" id="reset-quiz-btn" onclick="resetQuiz(this)">Reset Quiz</button>
+          </div>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-nav-strip" id="quiz-nav-strip" aria-label="Question navigator"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="lab-tag" id="quiz-q-topic">Models</span>
+            <span class="kpi-label" id="quiz-q-progress">Question 1 of 30</span>
+          </div>
+
+          <h3 id="quiz-q-text" style="font-family:var(--font-headline); font-size:1.25rem; margin:0;"></h3>
+
+          <div class="quiz-options" id="quiz-options"></div>
+
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+            <strong id="quiz-feedback-title"></strong>
+            <p id="quiz-feedback-body" style="margin:var(--space-xs) 0 0 0;"></p>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn" id="quiz-prev-btn" onclick="stepQuiz(-1)"><i data-lucide="arrow-left"></i> Previous</button>
+            <span class="kpi-label" id="quiz-live-score">Score: 0 / 30</span>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="stepQuiz(1)">Next <i data-lucide="arrow-right"></i></button>
+          </div>
+
+          <!-- Score Breakdown Summary -->
+          <div class="takeaway-strip" id="quiz-summary-panel">
+            <h4>Score Breakdown by Component</h4>
+            <div class="kpi-grid" id="quiz-breakdown-grid" style="margin-top:var(--space-sm);"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10: QUICK REVISION & BOOKMARKS -->
+      <section id="sec-revision" class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Quick Revision &amp; Saved Bookmarks</h2>
+            <p>High-density summary table of all six LangChain components alongside your personal bookmarked items.</p>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-teal" onclick="exportStudyNotes()"><i data-lucide="download"></i> Export Notes (.txt)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Core Problem Solved</th>
+                <th>Key Sub-Concepts / Variants</th>
+                <th>Primary Real-World Scenario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Models</strong></td>
+                <td>Incompatible provider SDKs &amp; >100 GB local hardware barriers</td>
+                <td>Language Models (Text→Text), Embedding Models (Text→Vector)</td>
+                <td>Swapping OpenAI GPT for Anthropic Claude in 1–2 lines of code</td>
+              </tr>
+              <tr>
+                <td><strong>2. Prompts</strong></td>
+                <td>High LLM sensitivity to phrasing &amp; rigid hardcoded strings</td>
+                <td>Dynamic <code>PromptTemplate</code>, Role-based System/User, Few-Shot templates</td>
+                <td>Classifying customer support tickets or changing explanation tone dynamically</td>
+              </tr>
+              <tr>
+                <td><strong>3. Chains</strong></td>
+                <td>Manual glue code passing outputs from stage to stage</td>
+                <td>Sequential, Parallel, and Conditional pipelines</td>
+                <td>Translate English→Hindi &amp; summarise; merge 2 reports; route feedback sentiment</td>
+              </tr>
+              <tr>
+                <td><strong>4. Indexes (RAG)</strong></td>
+                <td>LLMs lack access to private, internal, or post-training documents</td>
+                <td>Document Loader, Text Splitter, Vector Store, Retriever</td>
+                <td>Answering employee questions from a 1,000-page company rule book PDF</td>
+              </tr>
+              <tr>
+                <td><strong>5. Memory</strong></td>
+                <td>Stateless API calls forget earlier conversation turns</td>
+                <td>Buffer Memory, Buffer Window (last N), Summariser Memory, Custom Memory</td>
+                <td>Resolving follow-up pronouns (<em>“Who is Narendra Modi?”</em> → <em>“How old is he?”</em>)</td>
+              </tr>
+              <tr>
+                <td><strong>6. Agents</strong></td>
+                <td>Standard chatbots can converse but cannot execute real actions</td>
+                <td>Chain-of-Thought Reasoning + External Tools (APIs, Calculators)</td>
+                <td>Fetching live Delhi temperature via Weather API and multiplying by 3 via Calculator</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); margin-bottom:var(--space-md); flex-wrap:wrap;">
+            <h3 style="margin:0; font-family:var(--font-headline);">Your Saved Bookmarks</h3>
+            <button type="button" class="btn btn-sm" id="clear-bookmarks-btn" onclick="clearAllBookmarks(this)">Clear Bookmarks</button>
+          </div>
+          <div id="bookmarks-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const appState = {
+      theme: 'light',
+      completedTopics: [],
+      bookmarks: [],
+      quizAnswers: {},
+      reviewedFlashcards: [0],
+      currentFlashcardIndex: 0,
+      currentQuizPos: 0,
+      quizFilter: 'all',
+      agentStep: 0
+    };
+
+    const TOPIC_KEYS = ['models', 'prompts', 'chains', 'indexes', 'memory', 'agents'];
+
+    // =========================================================================
+    // DATA: FLASHCARDS (14 Cards)
+    // =========================================================================
+    const FLASHCARDS = [
+      {
+        id: `fc-1`,
+        category: `Overview`,
+        q: `What are the six core components of LangChain?`,
+        a: `Models, Prompts, Chains, Indexes, Memory, and Agents. Mastering these six components gives you the complete architectural foundation of LangChain.`
+      },
+      {
+        id: `fc-2`,
+        category: `Models`,
+        q: `Which two historical NLP hurdles did Large Language Models solve simultaneously?`,
+        a: `Natural Language Understanding (NLU — interpreting user intent) and Context-Aware Text Generation (producing coherent, relevant replies).`
+      },
+      {
+        id: `fc-3`,
+        category: `Models`,
+        q: `What is the primary difference between Language Models and Embedding Models in LangChain?`,
+        a: `Language Models follow a Text-In → Text-Out philosophy (used for chatbots and agents), whereas Embedding Models follow a Text-In → Vector Out philosophy (primarily used for semantic search).`
+      },
+      {
+        id: `fc-4`,
+        category: `Models`,
+        q: `Why does LangChain wrap LLM APIs behind a Models component instead of calling vendor SDKs directly?`,
+        a: `Different providers (OpenAI, Anthropic, Google) have incompatible API signatures and response shapes. LangChain standardises this interface so switching providers requires changing only 1–2 lines of code.`
+      },
+      {
+        id: `fc-5`,
+        category: `Prompts`,
+        q: `What is Few-Shot Prompting in LangChain?`,
+        a: `A prompting technique where you include a few labelled input-output examples (e.g., classified support tickets) inside the prompt before asking the LLM to classify a new query.`
+      },
+      {
+        id: `fc-6`,
+        category: `Prompts`,
+        q: `How do Role-Based Prompts guide an LLM's output?`,
+        a: `They pair a System-level prompt defining the model's persona or profession (e.g., “You are an experienced doctor”) with a User-level prompt specifying the topic.`
+      },
+      {
+        id: `fc-7`,
+        category: `Chains`,
+        q: `What is the defining feature of a Chain in LangChain?`,
+        a: `It builds automated pipelines where the output of one component automatically becomes the input of the next stage without writing manual glue code.`
+      },
+      {
+        id: `fc-8`,
+        category: `Chains`,
+        q: `How does a Parallel Chain differ from a Conditional Chain?`,
+        a: `A Parallel Chain executes multiple branches simultaneously and merges their results (e.g., combining two LLM reports), whereas a Conditional Chain routes execution down different paths based on an evaluated condition (e.g., positive vs negative feedback).`
+      },
+      {
+        id: `fc-9`,
+        category: `Indexes`,
+        q: `Name the four sub-components that make up LangChain Indexes.`,
+        a: `Document Loaders, Text Splitters, Vector Stores (Vector Databases), and Retrievers.`
+      },
+      {
+        id: `fc-10`,
+        category: `Indexes`,
+        q: `Why do we use a Text Splitter before creating embeddings for a 1,000-page PDF?`,
+        a: `Large documents are split into smaller chunks (by page, paragraph, or chapter) so semantic search retrieves precise passages and stays within model context limits.`
+      },
+      {
+        id: `fc-11`,
+        category: `Memory`,
+        q: `Why do raw LLM API calls fail to answer follow-up questions like “How old is he?”?`,
+        a: `LLM API calls are stateless — every request is treated independently with zero recollection of earlier turns unless chat history is sent explicitly.`
+      },
+      {
+        id: `fc-12`,
+        category: `Memory`,
+        q: `Compare ConversationBufferMemory and ConversationBufferWindowMemory.`,
+        a: `BufferMemory stores the entire verbatim chat history (increasing token cost as chats grow), whereas BufferWindowMemory keeps only the last N interactions to cap cost.`
+      },
+      {
+        id: `fc-13`,
+        category: `Memory`,
+        q: `How does Summariser-Based Memory reduce API costs?`,
+        a: `Instead of sending the full raw transcript on every turn, it maintains a compact running summary of prior messages and sends that summary in subsequent API calls.`
+      },
+      {
+        id: `fc-14`,
+        category: `Agents`,
+        q: `What two capabilities distinguish an AI Agent from a traditional LLM chatbot?`,
+        a: `Reasoning capability (e.g., Chain-of-Thought decomposition) and access to external Tools (such as calculators, weather APIs, or booking endpoints) to take real actions.`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: INTERVIEW QUESTIONS (12 Questions)
+    // =========================================================================
+    const INTERVIEW_QUESTIONS = [
+      {
+        id: `iq-1`,
+        topic: `Models`,
+        q: `Why couldn't individuals simply download and run leading LLMs locally on standard laptops, and what two-step solution emerged?`,
+        a: `Leading LLMs contain billions of parameters, making model files larger than 100 GB and far too heavy for consumer hardware or affordable always-on servers. Providers first solved this by hosting models behind pay-per-use APIs. However, incompatible vendor APIs created an implementation bottleneck, which LangChain solved by providing a standardised Models interface.`
+      },
+      {
+        id: `iq-2`,
+        topic: `Models`,
+        q: `Suppose your company built an application using OpenAI GPT models, and leadership asks you to migrate to Anthropic Claude to save costs. How does LangChain simplify this?`,
+        a: `Because LangChain is model-agnostic and standardises model invocation and response parsing, you only replace the imported provider class and instantiation (roughly 1–2 lines of code). Your invocation logic and downstream pipeline remain intact.`
+      },
+      {
+        id: `iq-3`,
+        topic: `Prompts`,
+        q: `Why is prompt phrasing considered critical in LLM engineering, and what three template patterns does LangChain support?`,
+        a: `LLM outputs are highly sensitive to input phrasing — altering a single word such as switching “academic tone” to “fun tone” drastically shifts the reply. LangChain supports: (1) Dynamic & Reusable templates with placeholders, (2) Role-Based templates separating System persona from User queries, and (3) Few-Shot templates providing labelled examples before the target query.`
+      },
+      {
+        id: `iq-4`,
+        topic: `Prompts`,
+        q: `Give a concrete business example of Few-Shot Prompting.`,
+        a: `Customer support ticket triage: you supply three or four labelled historical tickets (e.g., double charge → Billing Issue; login crash → Technical Issue; plan upgrade question → General Enquiry) inside a FewShotPromptTemplate so the LLM classifies a brand-new incoming ticket consistently.`
+      },
+      {
+        id: `iq-5`,
+        topic: `Chains`,
+        q: `Explain the difference between Sequential, Parallel, and Conditional Chains with an example of each.`,
+        a: `Sequential Chains run steps in order (e.g., translate a 1,000-word English text to Hindi, then summarise in under 100 words). Parallel Chains run multiple LLMs concurrently and combine outputs (e.g., two LLMs drafting reports on an event and a third merging them). Conditional Chains branch based on evaluation (e.g., thanking positive customer feedback vs emailing support on negative feedback).`
+      },
+      {
+        id: `iq-6`,
+        topic: `Chains`,
+        q: `What boilerplate problem do Chains eliminate when building multi-stage LLM workflows?`,
+        a: `Without Chains, developers must manually call Stage 1, parse its output, inject it into Stage 2's prompt, and invoke Stage 2. Chains automatically pass each stage's output into the next stage's input behind the scenes.`
+      },
+      {
+        id: `iq-7`,
+        topic: `Indexes`,
+        q: `Why can't a general LLM answer “What is the leave policy of Company XYZ?” out of the box, and how do Indexes solve this?`,
+        a: `Pre-trained models only know public data seen during training, not private internal company documents. LangChain Indexes bridge this gap by loading internal PDFs/databases (Document Loader), splitting them into chunks (Text Splitter), embedding and storing vectors (Vector Store), and fetching relevant passages at query time (Retriever) for the LLM.`
+      },
+      {
+        id: `iq-8`,
+        topic: `Indexes`,
+        q: `Why do we persist chunk vectors in a Vector Store instead of generating embeddings on every user question?`,
+        a: `Generating embeddings for a 1,000-page document on every query would be slow and costly. Storing vectors in a Vector Database allows instant semantic search across pre-computed embeddings whenever queries arrive today or weeks later.`
+      },
+      {
+        id: `iq-9`,
+        topic: `Memory`,
+        q: `What does it mean that LLM API calls are “stateless”, and how does this break multi-turn conversations?`,
+        a: `Stateless means each API request is isolated with no memory of prior requests. If Turn 1 asks “Who is Narendra Modi?” and Turn 2 asks “How old is he?”, the model fails to resolve “he” and responds that it lacks personal data because Turn 1 was forgotten.`
+      },
+      {
+        id: `iq-10`,
+        topic: `Memory`,
+        q: `When would you choose BufferWindowMemory or Summariser-Based Memory over ConversationBufferMemory?`,
+        a: `ConversationBufferMemory appends the entire raw chat history to every API call, causing token counts and costs to balloon in long sessions. BufferWindowMemory limits history to the last N turns, and Summariser Memory sends a compact summary — both keeping costs bounded.`
+      },
+      {
+        id: `iq-11`,
+        topic: `Agents`,
+        q: `Using a travel assistant scenario, explain the functional boundary between a Chatbot and an AI Agent.`,
+        a: `A chatbot can recommend “Shimla or Manali” for a summer holiday using static training knowledge. An AI Agent goes further: it calls live flight APIs to find the cheapest 24 January flight from Delhi to Shimla and can autonomously execute the booking on the platform.`
+      },
+      {
+        id: `iq-12`,
+        topic: `Agents`,
+        q: `Trace how an AI Agent armed with a Weather API and Calculator answers “Multiply today's temperature of Delhi by 3”.`,
+        a: `Using Chain-of-Thought reasoning, the agent breaks the goal into two steps: (1) obtain Delhi's temperature, (2) multiply by 3. It identifies and calls the Weather API for Delhi (receiving 25°C), then identifies and calls the Calculator tool with (25, 3, multiply) to return the final verified answer of 75.`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 30 MCQs (5 per component)
+    // =========================================================================
+    const QUIZ_QUESTIONS = [
+      // Models (1-5)
+      {
+        id: `q-1`,
+        topic: `Models`,
+        q: `Which two classic NLP challenges were solved simultaneously by the arrival of Large Language Models (LLMs)?`,
+        options: [
+          `Image segmentation and speech synthesis`,
+          `Natural Language Understanding (NLU) and context-aware text generation`,
+          `SQL indexing and browser rendering`,
+          `Hardware virtualisation and packet routing`
+        ],
+        correct: 1,
+        explanation: `Training LLMs on internet-scale text enabled them to both understand user intent (NLU) and generate coherent, context-aware replies.`
+      },
+      {
+        id: `q-2`,
+        topic: `Models`,
+        q: `Why did hosting leading open or proprietary LLMs on personal computers or small servers prove impractical?`,
+        options: [
+          `LLMs only run on mobile operating systems`,
+          `Billions of parameters make model sizes exceed 100 GB with prohibitive compute bills`,
+          `LLMs cannot read UTF-8 text files`,
+          `Python does not support floating-point numbers`
+        ],
+        correct: 1,
+        explanation: `With billions of parameters and sizes often greater than 100 GB, running LLMs locally or on small private servers causes massive cloud/hardware costs, prompting pay-per-use APIs.`
+      },
+      {
+        id: `q-3`,
+        topic: `Models`,
+        q: `What primary engineering problem does LangChain's Models component solve across OpenAI, Anthropic, and Google APIs?`,
+        options: [
+          `It compresses 100 GB models down to 5 MB`,
+          `It standardises incompatible provider APIs into one unified interface`,
+          `It eliminates the need for internet access`,
+          `It trains new LLMs from scratch automatically`
+        ],
+        correct: 1,
+        explanation: `Each provider uses different SDK methods and response formats. LangChain's Models component standardises the interface so switching providers takes 1–2 lines of code.`
+      },
+      {
+        id: `q-4`,
+        topic: `Models`,
+        q: `What is the input-output philosophy of an Embedding Model in LangChain?`,
+        options: [
+          `Text in → Audio out`,
+          `Vector in → Image out`,
+          `Text in → Numerical Vector out`,
+          `SQL query in → HTML table out`
+        ],
+        correct: 2,
+        explanation: `Embedding models convert input text into dense numerical vectors, primarily powering semantic search.`
+      },
+      {
+        id: `q-5`,
+        topic: `Models`,
+        q: `Which feature listed in LangChain's chat model matrix is specifically essential when building AI Agents?`,
+        options: [
+          `Tool calling`,
+          `CSS grid layout`,
+          `Raster tile caching`,
+          `FTP file transfer`
+        ],
+        correct: 0,
+        explanation: `Tool calling enables language models to invoke external utilities and APIs cleanly when operating as AI Agents.`
+      },
+
+      // Prompts (6-10)
+      {
+        id: `q-6`,
+        topic: `Prompts`,
+        q: `Why did Prompt Engineering emerge as a specialised field around LLMs?`,
+        options: [
+          `LLMs require binary machine code inputs`,
+          `LLM outputs are highly sensitive to subtle wording changes in the input prompt`,
+          `Prompts are encrypted before transmission`,
+          `Only one prompt per day is permitted by APIs`
+        ],
+        correct: 1,
+        explanation: `Changing a single word — such as asking for linear regression in an “academic tone” vs a “fun tone” — dramatically alters the generated output.`
+      },
+      {
+        id: `q-7`,
+        topic: `Prompts`,
+        q: `How do dynamic and reusable prompts work in LangChain?`,
+        options: [
+          `They hardcode every possible user query in advance`,
+          `They define named placeholders (e.g., {topic}, {tone}) populated at runtime`,
+          `They bypass the LLM entirely`,
+          `They convert prompts into PDF files`
+        ],
+        correct: 1,
+        explanation: `Placeholders allow a single reusable template to serve countless combinations of user topics and tones dynamically.`
+      },
+      {
+        id: `q-8`,
+        topic: `Prompts`,
+        q: `In a Role-Based Prompt, what is the purpose of the System-level message?`,
+        options: [
+          `To configure network firewall ports`,
+          `To assign a guiding persona or profession (e.g., experienced doctor) to the LLM`,
+          `To store vector database credentials`,
+          `To delete previous chat history`
+        ],
+        correct: 1,
+        explanation: `A System message instructs the model on the role or expertise it should adopt when answering the User message.`
+      },
+      {
+        id: `q-9`,
+        topic: `Prompts`,
+        q: `What distinguishes Few-Shot Prompting from standard zero-shot prompting?`,
+        options: [
+          `It executes three models in parallel`,
+          `It provides labelled input-output examples inside the prompt before the final query`,
+          `It limits the LLM output to three words`,
+          `It requires no input text`
+        ],
+        correct: 1,
+        explanation: `Few-shot prompting shows the LLM concrete examples (e.g., classified support tickets) so it learns the exact output pattern before answering the new query.`
+      },
+      {
+        id: `q-10`,
+        topic: `Prompts`,
+        q: `In the customer support ticket classification example, what categories were demonstrated via Few-Shot examples?`,
+        options: [
+          `Sales, HR, and Legal`,
+          `Billing Issue, Technical Issue / Problem, and General Enquiry`,
+          `Spam, Phishing, and Malware`,
+          `Positive, Neutral, and Sarcastic`
+        ],
+        correct: 1,
+        explanation: `The examples mapped double-charge complaints to Billing Issue, login crashes to Technical Issue, and plan upgrade queries to General Enquiry.`
+      },
+
+      // Chains (11-15)
+      {
+        id: `q-11`,
+        topic: `Chains`,
+        q: `What core mechanism makes Chains so valuable in LangChain pipelines?`,
+        options: [
+          `They automatically pass the output of one stage as the input to the next stage`,
+          `They encrypt data using blockchain ledgers`,
+          `They automatically purchase cloud servers`,
+          `They replace Python with assembly code`
+        ],
+        correct: 0,
+        explanation: `Chains eliminate manual intermediate wiring by feeding Stage 1's output directly into Stage 2's input.`
+      },
+      {
+        id: `q-12`,
+        topic: `Chains`,
+        q: `Which chain type best fits translating a 1,000-word English text to Hindi and then summarising it in under 100 words?`,
+        options: [
+          `Sequential Chain`,
+          `Parallel Chain`,
+          `Vector Chain`,
+          `Stateless Chain`
+        ],
+        correct: 0,
+        explanation: `Each task depends directly on the previous stage's output in a linear sequence: English → Hindi translation → Hindi summary.`
+      },
+      {
+        id: `q-13`,
+        topic: `Chains`,
+        q: `In a Parallel Chain generating a detailed report on a topic, how do the LLMs execute?`,
+        options: [
+          `LLM 2 waits one hour after LLM 1 finishes`,
+          `Input is sent simultaneously to LLM 1 and LLM 2, and a third LLM merges both outputs`,
+          `Only the fastest LLM is allowed to respond`,
+          `The user must copy and paste outputs manually`
+        ],
+        correct: 1,
+        explanation: `Parallel Chains run independent LLM branches concurrently and combine their results in a downstream aggregation step.`
+      },
+      {
+        id: `q-14`,
+        topic: `Chains`,
+        q: `When handling user service feedback where praise triggers a thank-you note and complaints email customer support, which chain pattern applies?`,
+        options: [
+          `Sequential Chain`,
+          `Parallel Chain`,
+          `Conditional Chain`,
+          `Embedding Chain`
+        ],
+        correct: 2,
+        explanation: `Conditional Chains evaluate a condition (such as feedback sentiment) and route execution down distinct downstream branches.`
+      },
+      {
+        id: `q-15`,
+        topic: `Chains`,
+        q: `Why is the framework itself named “LangChain”?`,
+        options: [
+          `Because it only works with cryptocurrency chains`,
+          `Because chaining language-model components into automated pipelines is its signature architectural idea`,
+          `Because it was built for supply-chain logistics only`,
+          `Because it requires chained SQL joins`
+        ],
+        correct: 1,
+        explanation: `Linking language models and components into pipelines ("chains") is so central to the library that the project was named LangChain.`
+      },
+
+      // Indexes (16-20)
+      {
+        id: `q-16`,
+        topic: `Indexes`,
+        q: `Why can't a pre-trained general LLM accurately answer questions about Company XYZ's internal leave policy on its own?`,
+        options: [
+          `Pre-trained LLMs cannot read English policies`,
+          `Internal private company documents were never part of the model's training dataset`,
+          `Leave policies require calculus`,
+          `LLMs only store numbers, not words`
+        ],
+        correct: 1,
+        explanation: `General LLMs are trained on public internet corpora and lack knowledge of private corporate data unless connected via Indexes.`
+      },
+      {
+        id: `q-17`,
+        topic: `Indexes`,
+        q: `Which sub-component of Indexes fetches a 1,000-page PDF from Google Drive or Amazon S3 into your application?`,
+        options: [
+          `Text Splitter`,
+          `Document Loader`,
+          `Retriever`,
+          `PromptTemplate`
+        ],
+        correct: 1,
+        explanation: `Document Loaders handle ingesting external data from files, cloud buckets, websites, and databases.`
+      },
+      {
+        id: `q-18`,
+        topic: `Indexes`,
+        q: `What is the role of the Text Splitter inside an Indexes pipeline?`,
+        options: [
+          `To delete half of the document permanently`,
+          `To divide large documents into smaller chunks (by page, paragraph, or chapter) for focused semantic search`,
+          `To translate PDFs into French`,
+          `To host a web server`
+        ],
+        correct: 1,
+        explanation: `Chunking a 1,000-page document into smaller pieces enables granular semantic search and fits context limits.`
+      },
+      {
+        id: `q-19`,
+        topic: `Indexes`,
+        q: `What is stored inside a Vector Store (Vector Database)?`,
+        options: [
+          `Only raw JPEG images`,
+          `Numerical embedding vectors generated from each document chunk`,
+          `Python source code files`,
+          `Browser cookies`
+        ],
+        correct: 1,
+        explanation: `Vector Stores persist the embedding vectors corresponding to document chunks so semantic searches can run rapidly at any future time.`
+      },
+      {
+        id: `q-20`,
+        topic: `Indexes`,
+        q: `At query time, which Indexes component converts the user's question into a vector, searches the Vector Store, and gathers relevant chunks for the LLM?`,
+        options: [
+          `Document Loader`,
+          `Retriever`,
+          `Sequential Chain`,
+          `Window Memory`
+        ],
+        correct: 1,
+        explanation: `The Retriever embeds the incoming query, performs semantic search in the Vector Store, and supplies the retrieved context + query to the LLM.`
+      },
+
+      // Memory (21-25)
+      {
+        id: `q-21`,
+        topic: `Memory`,
+        q: `Why did Turn 2 (“How old is he?”) fail after Turn 1 (“Who is Narendra Modi?”) when calling a raw LLM API?`,
+        options: [
+          `The model does not understand English pronouns`,
+          `LLM API calls are stateless and retain no memory of Turn 1`,
+          `The API server blocks political questions`,
+          `Numbers cannot be returned by LLMs`
+        ],
+        correct: 1,
+        explanation: `Each raw API call is independent; without Memory attaching previous turns, the model has no idea who “he” refers to.`
+      },
+      {
+        id: `q-22`,
+        topic: `Memory`,
+        q: `What is the main drawback of ConversationBufferMemory in very long chat sessions?`,
+        options: [
+          `It deletes the user's first message immediately`,
+          `Attaching the entire verbatim history makes prompts huge and increases API token costs`,
+          `It only stores numbers`,
+          `It disables the LLM's reasoning`
+        ],
+        correct: 1,
+        explanation: `Sending the complete history on every call grows token usage linearly with conversation length, increasing cost.`
+      },
+      {
+        id: `q-23`,
+        topic: `Memory`,
+        q: `How does ConversationBufferWindowMemory control prompt size?`,
+        options: [
+          `By storing only the most recent N interactions (e.g., last 100 messages)`,
+          `By refusing to answer after 5 minutes`,
+          `By encrypting the chat in a ZIP file`,
+          `By clearing history after every single word`
+        ],
+        correct: 0,
+        explanation: `A sliding window retains only the last N turns, balancing recent context with bounded token costs.`
+      },
+      {
+        id: `q-24`,
+        topic: `Memory`,
+        q: `Which memory strategy compresses prior chat turns into a running digest to save tokens and money?`,
+        options: [
+          `Stateless Memory`,
+          `Summariser-Based Memory`,
+          `Vector Splitter Memory`,
+          `Parallel Memory`
+        ],
+        correct: 1,
+        explanation: `Summariser-Based Memory generates a concise summary of earlier conversation history and sends that summary in subsequent API calls.`
+      },
+      {
+        id: `q-25`,
+        topic: `Memory`,
+        q: `When would a developer choose Custom Memory?`,
+        options: [
+          `When building a static HTML page with no LLM`,
+          `When persisting specialised user preferences, facts, and figures for advanced personalised workflows`,
+          `When disabling all memory features`,
+          `When converting PDFs to PNGs`
+        ],
+        correct: 1,
+        explanation: `Custom Memory is tailored for advanced use cases that need specific structured user preferences or key facts retained across sessions.`
+      },
+
+      // Agents (26-30)
+      {
+        id: `q-26`,
+        topic: `Agents`,
+        q: `Which two capabilities separate an AI Agent from a standard LLM Chatbot?`,
+        options: [
+          `Larger font sizes and dark mode`,
+          `Reasoning capability and access to external Tools`,
+          `Training on fewer parameters and no API access`,
+          `Manual copy-pasting and static templates`
+        ],
+        correct: 1,
+        explanation: `Agents pair reasoning (such as Chain-of-Thought) with external tools (APIs, calculators) to execute real-world actions.`
+      },
+      {
+        id: `q-27`,
+        topic: `Agents`,
+        q: `In the travel website example, what action demonstrates an AI Agent rather than a plain Chatbot?`,
+        options: [
+          `Suggesting “Shimla or Manali” from general summer travel knowledge`,
+          `Calling a live flight API for the cheapest 24 January flight and booking it`,
+          `Greeting the user with “Hello!”`,
+          `Explaining what an aeroplane is`
+        ],
+        correct: 1,
+        explanation: `Recommending destinations uses static training knowledge, whereas querying live fares and booking a ticket requires live tool execution.`
+      },
+      {
+        id: `q-28`,
+        topic: `Agents`,
+        q: `Which reasoning technique helps an AI Agent break “Multiply today's temperature of Delhi by 3” into sequential sub-tasks?`,
+        options: [
+          `Text Splitting`,
+          `Chain-of-Thought prompting`,
+          `Vector Quantisation`,
+          `Buffer Windowing`
+        ],
+        correct: 1,
+        explanation: `Chain-of-Thought prompting lets the agent decompose a multi-step query into ordered logical steps before picking tools.`
+      },
+      {
+        id: `q-29`,
+        topic: `Agents`,
+        q: `In the Delhi temperature × 3 trace, which tool does the Agent invoke FIRST?`,
+        options: [
+          `Calculator`,
+          `Weather API`,
+          `Document Loader`,
+          `FewShotPromptTemplate`
+        ],
+        correct: 1,
+        explanation: `The agent first needs Delhi's current temperature (25°C) from the Weather API before it can multiply that number by 3.`
+      },
+      {
+        id: `q-30`,
+        topic: `Agents`,
+        q: `After the Weather API returns 25°C, how does the Agent compute the final result of 75?`,
+        options: [
+          `It guesses a random number`,
+          `It checks its tools and invokes the Calculator with inputs 25, 3, and multiply`,
+          `It asks the user to calculate it manually`,
+          `It restarts the conversation`
+        ],
+        correct: 1,
+        explanation: `Recognising it needs arithmetic, the agent calls the Calculator tool with (25, 3, multiplication) and returns the output 75.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE PERSISTENCE HELPERS (notebookAppApi)
+    // =========================================================================
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            theme: appState.theme,
+            completedTopics: appState.completedTopics,
+            bookmarks: appState.bookmarks,
+            quizAnswers: appState.quizAnswers,
+            reviewedFlashcards: appState.reviewedFlashcards,
+            currentFlashcardIndex: appState.currentFlashcardIndex,
+            currentQuizPos: appState.currentQuizPos,
+            quizFilter: appState.quizFilter
+          });
+        } catch (err) {
+          // Safe fallback if host rejects transient write
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme === 'dark' || saved.theme === 'light') appState.theme = saved.theme;
+            if (Array.isArray(saved.completedTopics)) appState.completedTopics = saved.completedTopics;
+            if (Array.isArray(saved.bookmarks)) appState.bookmarks = saved.bookmarks;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (Array.isArray(saved.reviewedFlashcards)) appState.reviewedFlashcards = saved.reviewedFlashcards;
+            if (typeof saved.currentFlashcardIndex === 'number') appState.currentFlashcardIndex = saved.currentFlashcardIndex;
+            if (typeof saved.currentQuizPos === 'number') appState.currentQuizPos = saved.currentQuizPos;
+            if (typeof saved.quizFilter === 'string') appState.quizFilter = saved.quizFilter;
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+    }
+
+    // =========================================================================
+    // THEME & NAVIGATION
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      const label = document.getElementById('theme-label');
+      const icon = document.getElementById('theme-icon');
+      if (label) {
+        label.textContent = appState.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      }
+      if (icon) {
+        icon.setAttribute('data-lucide', appState.theme === 'dark' ? 'sun' : 'moon');
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      persistState();
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (sidebar) sidebar.classList.toggle('open', open);
+      if (backdrop) backdrop.classList.toggle('open', open);
+    }
+
+    function navigateTo(sectionId, btnEl) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === sectionId);
+      });
+      if (btnEl) btnEl.classList.add('active');
+      toggleMobileSidebar(false);
+    }
+
+    // =========================================================================
+    // ACCORDIONS & CODE COPY
+    // =========================================================================
+    function toggleAccordion(triggerBtn) {
+      const expanded = triggerBtn.getAttribute('aria-expanded') === 'true';
+      triggerBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const panel = triggerBtn.nextElementSibling;
+      if (panel) {
+        panel.classList.toggle('open', !expanded);
+      }
+    }
+
+    function copyCodeText(btn) {
+      const shell = btn.closest('.code-shell');
+      if (!shell) return;
+      const codeEl = shell.querySelector('pre code');
+      if (!codeEl) return;
+      const text = codeEl.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+        }).catch(() => {
+          btn.textContent = 'Ready';
+        });
+      }
+    }
+
+    // =========================================================================
+    // PROGRESS TRACKING & BOOKMARKS
+    // =========================================================================
+    function toggleTopicComplete(topicKey) {
+      const idx = appState.completedTopics.indexOf(topicKey);
+      if (idx === -1) {
+        appState.completedTopics.push(topicKey);
+      } else {
+        appState.completedTopics.splice(idx, 1);
+      }
+      syncAllUI();
+      persistState();
+    }
+
+    function toggleBookmark(id, title, summary, sectionId) {
+      const idx = appState.bookmarks.findIndex(b => b.id === id);
+      if (idx === -1) {
+        appState.bookmarks.push({ id, title, summary, sectionId });
+      } else {
+        appState.bookmarks.splice(idx, 1);
+      }
+      syncAllUI();
+      persistState();
+    }
+
+    function removeBookmark(id) {
+      appState.bookmarks = appState.bookmarks.filter(b => b.id !== id);
+      syncAllUI();
+      persistState();
+    }
+
+    function clearAllBookmarks(btn) {
+      if (appState.bookmarks.length === 0) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to clear';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Clear Bookmarks';
+      appState.bookmarks = [];
+      syncAllUI();
+      persistState();
+    }
+
+    function renderBookmarks() {
+      const container = document.getElementById('bookmarks-container');
+      if (!container) return;
+
+      if (appState.bookmarks.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <p style="margin:0 0 var(--space-sm) 0;"><strong>No bookmarks saved yet.</strong></p>
+          <p style="margin:0;">Click <em>Bookmark</em> on any component card, flashcard, or interview question to pin it here for focused revision.</p>
+        </div>`;
+        return;
+      }
+
+      const cardsHtml = appState.bookmarks.map(bm => `
+        <div class="bookmark-card">
+          <div>
+            <div class="kpi-label" style="color:var(--secondary);">Pinned Item</div>
+            <h4 style="margin:var(--space-xs) 0; font-family:var(--font-headline);">${escapeHtml(bm.title)}</h4>
+            <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">${escapeHtml(bm.summary)}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-top:var(--space-sm);">
+            <button type="button" class="btn btn-sm" onclick="navigateTo('${escapeHtml(bm.sectionId)}', null)">Jump to Section</button>
+            <button type="button" class="btn btn-sm btn-ghost" onclick="removeBookmark('${escapeHtml(bm.id)}')">Remove</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `<div class="bookmarks-grid">${cardsHtml}</div>`;
+    }
+
+    function syncProgressAndButtons() {
+      // Topic completion buttons & sidebar dots
+      TOPIC_KEYS.forEach(key => {
+        const done = appState.completedTopics.includes(key);
+        const btn = document.getElementById(`done-${key}`);
+        if (btn) {
+          btn.classList.toggle('is-done', done);
+          const span = btn.querySelector('span');
+          if (span) span.textContent = done ? 'Completed' : 'Mark Complete';
+        }
+        const dot = document.getElementById(`dot-${key}`);
+        if (dot) dot.classList.toggle('done', done);
+
+        const bmBtn = document.getElementById(`bm-topic-${key}`);
+        if (bmBtn) {
+          const isSaved = appState.bookmarks.some(b => b.id === `topic-${key}`);
+          bmBtn.classList.toggle('is-saved', isSaved);
+          const span = bmBtn.querySelector('span');
+          if (span) span.textContent = isSaved ? 'Bookmarked' : 'Bookmark';
+        }
+      });
+
+      // Overall progress metrics
+      const completedCount = appState.completedTopics.length;
+      const pct = Math.round((completedCount / TOPIC_KEYS.length) * 100);
+      const fill = document.getElementById('sidebar-progress-fill');
+      const pctEl = document.getElementById('sidebar-progress-pct');
+      const topicsCountEl = document.getElementById('sidebar-topics-count');
+      const kpiTopics = document.getElementById('kpi-topics');
+      if (fill) fill.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (topicsCountEl) topicsCountEl.textContent = `${completedCount} / 6 topics`;
+      if (kpiTopics) kpiTopics.textContent = `${completedCount} / 6`;
+
+      // Quiz stats
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.correct) correctCount++;
+      });
+      const quizPct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      const sidebarQuiz = document.getElementById('sidebar-quiz-score');
+      const kpiQuiz = document.getElementById('kpi-quiz');
+      const kpiQuizPct = document.getElementById('kpi-quiz-pct');
+      if (sidebarQuiz) sidebarQuiz.textContent = `Quiz: ${correctCount}/30`;
+      if (kpiQuiz) kpiQuiz.textContent = `${correctCount} / 30`;
+      if (kpiQuizPct) kpiQuizPct.textContent = `${quizPct}% answered correctly`;
+
+      // Bookmarks & Flashcards stats
+      const bmCount = appState.bookmarks.length;
+      const kpiBm = document.getElementById('kpi-bookmarks');
+      const sbBm = document.getElementById('sidebar-bookmarks-count');
+      if (kpiBm) kpiBm.textContent = `${bmCount}`;
+      if (sbBm) sbBm.textContent = `${bmCount}`;
+
+      const kpiFc = document.getElementById('kpi-flashcards');
+      const fcRev = document.getElementById('fc-reviewed-label');
+      const revCount = appState.reviewedFlashcards.length;
+      if (kpiFc) kpiFc.textContent = `${revCount} / ${FLASHCARDS.length}`;
+      if (fcRev) fcRev.textContent = `Reviewed: ${revCount} / ${FLASHCARDS.length}`;
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 1: MODELS CODE SWITCHER
+    // =========================================================================
+    function switchModelCodeTab(mode, btn) {
+      btn.parentElement.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const container = document.getElementById('model-code-display');
+      if (!container) return;
+
+      if (mode === 'native') {
+        container.innerHTML = `<div class="split-grid">
+          <div class="code-shell">
+            <div class="code-header"><span>Native OpenAI SDK</span><button type="button" class="copy-code-btn" onclick="copyCodeText(this)">Copy</button></div>
+            <pre><code>from openai import OpenAI
+client = OpenAI()
+
+response = client.chat.completions.create(
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Explain RAG concisely."}]
+)
+print(response.choices[0].message.content)</code></pre>
+          </div>
+          <div class="code-shell">
+            <div class="code-header"><span>Native Anthropic Claude SDK</span><button type="button" class="copy-code-btn" onclick="copyCodeText(this)">Copy</button></div>
+            <pre><code>import anthropic
+client = anthropic.Anthropic()
+
+message = client.messages.create(
+    model="claude-3-5-sonnet-20241022",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Explain RAG concisely."}]
+)
+print(message.content[0].text)</code></pre>
+          </div>
+        </div>`;
+      } else {
+        container.innerHTML = `<div class="split-grid">
+          <div class="code-shell">
+            <div class="code-header"><span>LangChain + OpenAI</span><button type="button" class="copy-code-btn" onclick="copyCodeText(this)">Copy</button></div>
+            <pre><code>from langchain_openai import ChatOpenAI
+
+model = ChatOpenAI(model="gpt-4o")
+result = model.invoke("Explain RAG concisely.")
+print(result.content)</code></pre>
+          </div>
+          <div class="code-shell">
+            <div class="code-header"><span>LangChain + Anthropic (Only 2 Lines Changed!)</span><button type="button" class="copy-code-btn" onclick="copyCodeText(this)">Copy</button></div>
+            <pre><code>from langchain_anthropic import ChatAnthropic
+
+model = ChatAnthropic(model="claude-3-5-sonnet-20241022")
+result = model.invoke("Explain RAG concisely.")
+print(result.content)</code></pre>
+          </div>
+        </div>`;
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 2: PROMPTS BUILDER
+    // =========================================================================
+    let currentPromptMode = 'dynamic';
+
+    function setPromptMode(mode, btn) {
+      currentPromptMode = mode;
+      btn.parentElement.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+
+      const l1 = document.getElementById('prompt-label-1');
+      const l2 = document.getElementById('prompt-label-2');
+      const s1 = document.getElementById('prompt-var-1');
+      const s2 = document.getElementById('prompt-var-2');
+      if (!l1 || !l2 || !s1 || !s2) return;
+
+      if (mode === 'dynamic') {
+        l1.textContent = 'Topic Placeholder';
+        l2.textContent = 'Tone Placeholder';
+        s1.innerHTML = `<option value="Cricket">Cricket</option><option value="Linear Regression">Linear Regression</option><option value="Biology">Biology</option>`;
+        s2.innerHTML = `<option value="fun">Fun Tone</option><option value="academic">Academic Tone</option><option value="serious">Serious Tone</option>`;
+      } else if (mode === 'role') {
+        l1.textContent = 'System Profession';
+        l2.textContent = 'User Topic';
+        s1.innerHTML = `<option value="Doctor">Experienced Doctor</option><option value="Civil Engineer">Experienced Engineer</option><option value="Data Scientist">Senior Data Scientist</option>`;
+        s2.innerHTML = `<option value="viral fever">Viral Fever</option><option value="developing bridges">Developing Bridges</option><option value="linear regression">Linear Regression</option>`;
+      } else {
+        l1.textContent = 'Incoming Ticket';
+        l2.textContent = 'Expected Output Format';
+        s1.innerHTML = `<option value="I cannot download my February invoice from the billing portal.">Double/Invoice Issue</option><option value="The mobile screen freezes after entering my password.">App Freeze on Login</option><option value="How do I add another team seat to my workspace?">Plan Upgrade Question</option>`;
+        s2.innerHTML = `<option value="Single Category Label">Single Category Label</option>`;
+      }
+      renderPromptOutput();
+    }
+
+    function renderPromptOutput() {
+      const s1 = document.getElementById('prompt-var-1');
+      const s2 = document.getElementById('prompt-var-2');
+      const out = document.getElementById('prompt-lab-output');
+      if (!s1 || !s2 || !out) return;
+
+      if (currentPromptMode === 'dynamic') {
+        out.textContent = `Template: "Summarise {topic} in a {tone} tone"\n\nCompiled Prompt:\n"Summarise ${s1.value} in a ${s2.value} tone."`;
+      } else if (currentPromptMode === 'role') {
+        out.textContent = `[SystemMessage]\n"Hi, you are an experienced ${s1.value}."\n\n[HumanMessage]\n"Tell me about ${s2.value}."`;
+      } else {
+        out.textContent = `Classify the customer support ticket into: Billing Issue, Technical Problem, or General Enquiry.\n\nExample 1: "I was charged twice for my subscription this month."\nCategory: Billing Issue\n\nExample 2: "The app crashes every time I try to log in."\nCategory: Technical Issue\n\nExample 3: "Can you explain how to upgrade my plan?"\nCategory: General Enquiry\n\nNew Ticket: "${s1.value}"\nCategory: [LLM predicts here]`;
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 3: CHAINS TOPOLOGY
+    // =========================================================================
+    function renderChainTopology(type, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const out = document.getElementById('chain-topology-output');
+      if (!out) return;
+
+      if (type === 'sequential') {
+        out.textContent = `[User Input: 1,000-word English Article]\n   │\n   ▼  (Automatic handoff)\n[LLM Stage 1: Translate English → Hindi]\n   │\n   ▼  (Output automatically becomes Stage 2 input)\n[LLM Stage 2: Summarise Hindi Text in < 100 words]\n   │\n   ▼\n[Final Output: Concise Hindi Summary]`;
+      } else if (type === 'parallel') {
+        out.textContent = `[User Input: "9/11 Incident"]\n   ├──────────────────────────┐\n   ▼ (Concurrent)             ▼ (Concurrent)\n[LLM 1: Draft Report A]    [LLM 2: Draft Report B]\n   └───────────┬──────────────┘\n               ▼\n[LLM 3: Combine & Synthesise Both Reports]\n               │\n               ▼\n[Final Output: Unified Detailed Report]`;
+      } else {
+        out.textContent = `[User Feedback: "Your checkout flow was confusing"]\n   │\n   ▼\n[LLM Classifier: Evaluate Sentiment]\n   │\n   ├─── IF Positive ──► [Reply with Warm Thank-You Message]\n   │\n   └─── IF Negative ──► [Trigger Automated Email to Customer Support Team]`;
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 4: RAG PIPELINE STEPPER
+    // =========================================================================
+    const RAG_STEPS = [
+      `Step 1 — Document Loader:\nIngests the 1,000-page Company XYZ Rule Book PDF from its storage location (e.g., Google Drive, Amazon S3, or local disk) into structured document objects.`,
+      `Step 2 — Text Splitter:\nSplits the 1,000-page Rule Book into 1,000 smaller page-level or paragraph-level chunks so each passage fits model context windows and stays semantically focused.`,
+      `Step 3 — Vector Store:\nPasses all 1,000 chunks through an Embedding Model to produce 1,000 numerical vectors and stores them persistently inside a Vector Database for instant future lookup.`,
+      `Step 4 — Retriever + LLM:\nWhen an employee asks "What is the leave policy of Company XYZ?", the Retriever embeds the query, runs semantic search against the Vector Store, retrieves the matching policy pages, and passes them with the question to the LLM for a grounded answer.`
+    ];
+
+    function selectRagStep(idx, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.step-node').forEach(n => n.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const out = document.getElementById('rag-step-output');
+      if (out) out.textContent = RAG_STEPS[idx] || RAG_STEPS[0];
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 5: MEMORY SIMULATOR
+    // =========================================================================
+    function setMemoryMode(mode, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const box = document.getElementById('memory-chat-sim');
+      if (!box) return;
+
+      if (mode === 'stateless') {
+        box.innerHTML = `
+          <div class="chat-bubble chat-user">Turn 1: Who is Narendra Modi?</div>
+          <div class="chat-bubble chat-bot">Narendra Modi is an Indian politician who is the current Prime Minister of India.</div>
+          <div class="chat-bubble chat-user">Turn 2: How old is he?</div>
+          <div class="chat-bubble chat-bot error-state"><strong>Stateless Failure:</strong> “As an AI, I don't have access to personal data about individuals unless it has been shared with me.” (Turn 1 was forgotten — “he” cannot be resolved.)</div>
+        `;
+      } else if (mode === 'buffer') {
+        box.innerHTML = `
+          <div class="chat-bubble chat-user">Turn 1: Who is Narendra Modi?</div>
+          <div class="chat-bubble chat-bot">Narendra Modi is an Indian politician who is the current Prime Minister of India.</div>
+          <div class="chat-bubble chat-user">Turn 2: How old is he? <span style="opacity:0.85;">(+ full Turn 1 transcript attached)</span></div>
+          <div class="chat-bubble chat-bot"><strong>ConversationBufferMemory:</strong> Narendra Modi was born on 17 September 1950 (resolved “he” from full chat history). <em>Note: Token cost grows with every turn.</em></div>
+        `;
+      } else if (mode === 'window') {
+        box.innerHTML = `
+          <div class="chat-bubble chat-user">Turn 1..100: [Recent N interactions retained in sliding window]</div>
+          <div class="chat-bubble chat-user">Turn 101: How old is he?</div>
+          <div class="chat-bubble chat-bot"><strong>ConversationBufferWindowMemory (k=100):</strong> Resolves “he” from the active window while dropping turns older than N messages to cap API costs.</div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="chat-bubble chat-bot"><strong>Running Summary Stored:</strong> “User previously asked about Narendra Modi, Prime Minister of India.”</div>
+          <div class="chat-bubble chat-user">Turn 2: How old is he?</div>
+          <div class="chat-bubble chat-bot"><strong>Summariser-Based Memory:</strong> Uses the compact summary to resolve “he” accurately while sending far fewer tokens than full verbatim logs.</div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE LAB 6: AGENT EXECUTION TRACE
+    // =========================================================================
+    const AGENT_TRACE = [
+      {
+        title: `1. Goal Analysis`,
+        detail: `Thought (Chain-of-Thought): The user asks to multiply today's temperature of Delhi by 3. First, I must obtain Delhi's current temperature; second, I must multiply that number by 3.`
+      },
+      {
+        title: `2. Tool Call: Weather`,
+        detail: `Action: Check available tools → found WeatherAPI.\nInvocation: WeatherAPI(city="Delhi")\nObservation: WeatherAPI returned "25°C".`
+      },
+      {
+        title: `3. Tool Call: Calc`,
+        detail: `Thought: I now have Delhi's temperature (25). I need to multiply 25 by 3 reliably.\nInvocation: Calculator(a=25, b=3, op="multiply")\nObservation: Calculator returned 75.`
+      },
+      {
+        title: `4. Final Answer`,
+        detail: `Final Output to User: "Today's temperature in Delhi is 25°C. Multiplied by 3, the result is 75."`
+      }
+    ];
+
+    function renderAgentTrace() {
+      const nav = document.getElementById('agent-steps-nav');
+      const out = document.getElementById('agent-trace-output');
+      if (!nav || !out) return;
+
+      nav.innerHTML = AGENT_TRACE.map((st, idx) => `
+        <button type="button" class="step-node ${idx === appState.agentStep ? 'active' : ''}" onclick="setAgentStep(${idx})">
+          <span class="step-node-num">Step ${idx + 1}</span>
+          <strong>${escapeHtml(st.title)}</strong>
+        </button>
+      `).join('');
+
+      out.textContent = AGENT_TRACE[appState.agentStep].detail;
+    }
+
+    function setAgentStep(idx) {
+      appState.agentStep = Math.max(0, Math.min(AGENT_TRACE.length - 1, idx));
+      renderAgentTrace();
+    }
+
+    function stepAgentTrace(delta) {
+      setAgentStep(appState.agentStep + delta);
+    }
+
+    // =========================================================================
+    // FLASHCARDS DECK
+    // =========================================================================
+    let deckOrder = FLASHCARDS.map((_, i) => i);
+
+    function renderFlashcard() {
+      const inner = document.getElementById('flashcard-inner');
+      if (inner) inner.classList.remove('flipped');
+
+      const realIdx = deckOrder[appState.currentFlashcardIndex] || 0;
+      const card = FLASHCARDS[realIdx];
+      if (!card) return;
+
+      if (!appState.reviewedFlashcards.includes(realIdx)) {
+        appState.reviewedFlashcards.push(realIdx);
+      }
+
+      const catEl = document.getElementById('fc-category');
+      const qEl = document.getElementById('fc-question');
+      const aEl = document.getElementById('fc-answer');
+      const c1 = document.getElementById('fc-counter');
+      const c2 = document.getElementById('fc-counter-back');
+      const bmBtn = document.getElementById('fc-bookmark-btn');
+
+      if (catEl) catEl.textContent = card.category;
+      if (qEl) qEl.textContent = card.q;
+      if (aEl) aEl.textContent = card.a;
+      const label = `Card ${appState.currentFlashcardIndex + 1} / ${FLASHCARDS.length}`;
+      if (c1) c1.textContent = label;
+      if (c2) c2.textContent = label;
+
+      if (bmBtn) {
+        const saved = appState.bookmarks.some(b => b.id === card.id);
+        bmBtn.classList.toggle('is-saved', saved);
+        const span = bmBtn.querySelector('span');
+        if (span) span.textContent = saved ? 'Saved' : 'Save';
+      }
+
+      syncProgressAndButtons();
+    }
+
+    function flipFlashcard() {
+      const inner = document.getElementById('flashcard-inner');
+      if (inner) inner.classList.toggle('flipped');
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function changeFlashcard(delta) {
+      appState.currentFlashcardIndex = (appState.currentFlashcardIndex + delta + FLASHCARDS.length) % FLASHCARDS.length;
+      renderFlashcard();
+      persistState();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = deckOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = deckOrder[i];
+        deckOrder[i] = deckOrder[j];
+        deckOrder[j] = tmp;
+      }
+      appState.currentFlashcardIndex = 0;
+      renderFlashcard();
+      persistState();
+    }
+
+    function bookmarkCurrentFlashcard(e) {
+      if (e) e.stopPropagation();
+      const realIdx = deckOrder[appState.currentFlashcardIndex] || 0;
+      const card = FLASHCARDS[realIdx];
+      if (!card) return;
+      toggleBookmark(card.id, `Flashcard (${card.category}): ${card.q}`, card.a, 'sec-flashcards');
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // INTERVIEW QUESTIONS
+    // =========================================================================
+    function renderInterviewQuestions() {
+      const filterEl = document.getElementById('interview-filter');
+      const listEl = document.getElementById('interview-list');
+      if (!listEl) return;
+      const filter = filterEl ? filterEl.value : 'all';
+
+      const items = filter === 'all'
+        ? INTERVIEW_QUESTIONS
+        : INTERVIEW_QUESTIONS.filter(iq => iq.topic === filter);
+
+      listEl.innerHTML = items.map(iq => {
+        const saved = appState.bookmarks.some(b => b.id === iq.id);
+        return `
+          <div class="interview-card" id="${iq.id}">
+            <div class="interview-q-row">
+              <div>
+                <span class="topic-kicker">${escapeHtml(iq.topic)}</span>
+                <h4 style="margin:var(--space-xs) 0 0 0; font-family:var(--font-headline); font-size:1.05rem;">${escapeHtml(iq.q)}</h4>
+              </div>
+              <div style="display:flex; gap:var(--space-xs); flex-shrink:0; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm bookmark-btn ${saved ? 'is-saved' : ''}" onclick="toggleBookmark('${iq.id}', 'Interview — ${escapeHtml(iq.topic)}: ${escapeHtml(iq.q)}', '${escapeHtml(iq.a)}', 'sec-interview')">
+                  ${saved ? 'Saved' : 'Save'}
+                </button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="toggleInterviewAnswer(this)">Show Answer</button>
+              </div>
+            </div>
+            <div class="interview-answer">${escapeHtml(iq.a)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleInterviewAnswer(btn) {
+      const card = btn.closest('.interview-card');
+      if (!card) return;
+      const ans = card.querySelector('.interview-answer');
+      if (!ans) return;
+      const isOpen = ans.classList.toggle('open');
+      btn.textContent = isOpen ? 'Hide Answer' : 'Show Answer';
+    }
+
+    // =========================================================================
+    // 30-MCQ QUIZ ENGINE
+    // =========================================================================
+    function getFilteredQuizList() {
+      if (appState.quizFilter === 'all') return QUIZ_QUESTIONS;
+      return QUIZ_QUESTIONS.filter(q => q.topic === appState.quizFilter);
+    }
+
+    function filterQuizTopic(val) {
+      appState.quizFilter = val;
+      appState.currentQuizPos = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    function jumpToQuizPos(pos) {
+      appState.currentQuizPos = pos;
+      renderQuiz();
+      persistState();
+    }
+
+    function stepQuiz(delta) {
+      const list = getFilteredQuizList();
+      if (list.length === 0) return;
+      appState.currentQuizPos = Math.max(0, Math.min(list.length - 1, appState.currentQuizPos + delta));
+      renderQuiz();
+      persistState();
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      syncProgressAndButtons();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to reset';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Quiz';
+      appState.quizAnswers = {};
+      appState.currentQuizPos = 0;
+      renderQuiz();
+      syncProgressAndButtons();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const list = getFilteredQuizList();
+      if (list.length === 0) return;
+      if (appState.currentQuizPos >= list.length) appState.currentQuizPos = 0;
+
+      const q = list[appState.currentQuizPos];
+      const chosen = appState.quizAnswers[q.id];
+      const hasAnswered = typeof chosen === 'number';
+
+      // Navigator strip
+      const navStrip = document.getElementById('quiz-nav-strip');
+      if (navStrip) {
+        navStrip.innerHTML = list.map((item, idx) => {
+          const ans = appState.quizAnswers[item.id];
+          let cls = 'quiz-dot';
+          if (idx === appState.currentQuizPos) cls += ' current';
+          if (typeof ans === 'number') {
+            cls += ans === item.correct ? ' correct' : ' wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="jumpToQuizPos(${idx})" aria-label="Question ${idx + 1}">${idx + 1}</button>`;
+        }).join('');
+      }
+
+      const topicEl = document.getElementById('quiz-q-topic');
+      const progEl = document.getElementById('quiz-q-progress');
+      const textEl = document.getElementById('quiz-q-text');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbBody = document.getElementById('quiz-feedback-body');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const liveScoreEl = document.getElementById('quiz-live-score');
+
+      if (topicEl) topicEl.textContent = q.topic;
+      if (progEl) progEl.textContent = `Question ${appState.currentQuizPos + 1} of ${list.length}`;
+      if (textEl) textEl.textContent = q.q;
+
+      if (optsEl) {
+        const letters = ['A', 'B', 'C', 'D'];
+        optsEl.innerHTML = q.options.map((opt, idx) => {
+          let cls = 'quiz-option-btn';
+          if (hasAnswered) {
+            if (idx === chosen && idx === q.correct) cls += ' selected-correct';
+            else if (idx === chosen && idx !== q.correct) cls += ' selected-wrong';
+            else if (idx === q.correct) cls += ' reveal-correct';
+          }
+          return `<button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${idx})">
+            <span class="kpi-label" style="min-width:24px;">${letters[idx]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>`;
+        }).join('');
+      }
+
+      if (fbEl && fbTitle && fbBody) {
+        if (hasAnswered) {
+          fbEl.classList.add('visible');
+          const isRight = chosen === q.correct;
+          fbTitle.textContent = isRight ? 'Correct!' : 'Not quite — review the concept below:';
+          fbTitle.style.color = isRight ? 'var(--positive)' : 'var(--error)';
+          fbBody.textContent = q.explanation;
+        } else {
+          fbEl.classList.remove('visible');
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.currentQuizPos === 0;
+      if (nextBtn) nextBtn.disabled = appState.currentQuizPos === list.length - 1;
+
+      let totalCorrect = 0;
+      QUIZ_QUESTIONS.forEach(item => {
+        if (appState.quizAnswers[item.id] === item.correct) totalCorrect++;
+      });
+      if (liveScoreEl) liveScoreEl.textContent = `Score: ${totalCorrect} / ${QUIZ_QUESTIONS.length}`;
+
+      // Breakdown by component
+      const breakdownEl = document.getElementById('quiz-breakdown-grid');
+      if (breakdownEl) {
+        const topics = ['Models', 'Prompts', 'Chains', 'Indexes', 'Memory', 'Agents'];
+        breakdownEl.innerHTML = topics.map(t => {
+          const tQs = QUIZ_QUESTIONS.filter(x => x.topic === t);
+          const tScore = tQs.filter(x => appState.quizAnswers[x.id] === x.correct).length;
+          return `<div class="kpi-tile">
+            <span class="kpi-label">${t}</span>
+            <span class="kpi-value">${tScore} / ${tQs.length}</span>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // LIVE SEARCH ACROSS ALL CONTENT
+    // =========================================================================
+    const SEARCH_INDEX = [
+      { title: 'Overview & Framework Architecture', kind: 'Topic', snippet: 'Open-source LLM orchestration, minimal code, chains handoff, model-agnostic design.', target: 'sec-overview' },
+      { title: '1. Models Component', kind: 'Component', snippet: 'Core AI interface, NLU & text generation backstory, >100 GB API hurdle, Language vs Embedding models.', target: 'sec-models' },
+      { title: '2. Prompts Component', kind: 'Component', snippet: 'Prompt sensitivity, PromptTemplate placeholders, Role-based System/User messages, FewShotPromptTemplate.', target: 'sec-prompts' },
+      { title: '3. Chains Component', kind: 'Component', snippet: 'Automated execution pipelines: Sequential, Parallel, and Conditional chains.', target: 'sec-chains' },
+      { title: '4. Indexes (RAG) Component', kind: 'Component', snippet: 'Private PDFs & databases: Document Loader, Text Splitter, Vector Store, Retriever.', target: 'sec-indexes' },
+      { title: '5. Memory Component', kind: 'Component', snippet: 'Stateless API problem, ConversationBufferMemory, Window, Summariser, and Custom memory.', target: 'sec-memory' },
+      { title: '6. Agents Component', kind: 'Component', snippet: 'Chatbots with superpowers: Chain-of-Thought reasoning and Tools (Weather API, Calculator).', target: 'sec-agents' }
+    ];
+
+    function handleGlobalSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      const panel = document.getElementById('search-results-panel');
+      const list = document.getElementById('search-hit-list');
+      const summary = document.getElementById('search-results-summary');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+      if (!panel || !list || !summary) return;
+
+      if (q.length < 2) {
+        panel.classList.remove('active');
+        return;
+      }
+
+      const hits = [];
+      SEARCH_INDEX.forEach(item => {
+        if (`${item.title} ${item.snippet}`.toLowerCase().includes(q)) {
+          hits.push(item);
+        }
+      });
+      FLASHCARDS.forEach(fc => {
+        if (`${fc.category} ${fc.q} ${fc.a}`.toLowerCase().includes(q)) {
+          hits.push({ title: `Flashcard: ${fc.q}`, kind: fc.category, snippet: fc.a, target: 'sec-flashcards' });
+        }
+      });
+      INTERVIEW_QUESTIONS.forEach(iq => {
+        if (`${iq.topic} ${iq.q} ${iq.a}`.toLowerCase().includes(q)) {
+          hits.push({ title: `Interview: ${iq.q}`, kind: iq.topic, snippet: iq.a, target: 'sec-interview' });
+        }
+      });
+
+      panel.classList.add('active');
+      summary.textContent = `Found ${hits.length} matching item${hits.length === 1 ? '' : 's'} for “${query.trim()}”.`;
+
+      if (hits.length === 0) {
+        list.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching topics found. Try searching “RAG”, “Few-Shot”, “Stateless”, or “Agents”.</div>`;
+        return;
+      }
+
+      list.innerHTML = hits.slice(0, 9).map(hit => `
+        <button type="button" class="search-hit-card" onclick="navigateTo('${hit.target}', null)">
+          <span class="kpi-label" style="color:var(--primary);">${escapeHtml(hit.kind)}</span>
+          <strong>${escapeHtml(hit.title)}</strong>
+          <span style="font-size:0.86rem; color:var(--on-surface-variant);">${escapeHtml(hit.snippet.slice(0, 120))}…</span>
+        </button>
+      `).join('');
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById('global-search');
+      if (input) input.value = '';
+      handleGlobalSearch('');
+    }
+
+    // =========================================================================
+    // EXPORT NOTES
+    // =========================================================================
+    function exportStudyNotes() {
+      const lines = [
+        'COMPONENTS IN LANGCHAIN — REVISION SUMMARY',
+        '==========================================',
+        '',
+        `Topics Completed: ${appState.completedTopics.length}/6 (${appState.completedTopics.join(', ') || 'None yet'})`,
+        '',
+        '1. MODELS: Unified interface over Language Models (Text->Text) & Embedding Models (Text->Vector).',
+        '2. PROMPTS: Dynamic PromptTemplate, Role-based System/User messages, FewShotPromptTemplate.',
+        '3. CHAINS: Automated pipelines (Sequential, Parallel, Conditional).',
+        '4. INDEXES (RAG): Document Loaders, Text Splitters, Vector Stores, Retrievers.',
+        '5. MEMORY: Fixes stateless APIs via Buffer, BufferWindow, Summariser, and Custom memory.',
+        '6. AGENTS: Reasoning (Chain-of-Thought) + External Tools (APIs, Calculators).',
+        '',
+        'SAVED BOOKMARKS:',
+        ...(appState.bookmarks.length
+          ? appState.bookmarks.map(b => `- ${b.title}: ${b.summary}`)
+          : ['- No bookmarks saved yet.'])
+      ];
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'langchain-components-notes.txt'
+        });
+      }
+    }
+
+    // =========================================================================
+    // UTILITIES & INITIALISATION
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function syncAllUI() {
+      syncProgressAndButtons();
+      renderBookmarks();
+      renderInterviewQuestions();
+      renderQuiz();
+      renderFlashcard();
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      applyTheme();
+
+      const quizFilterEl = document.getElementById('quiz-topic-filter');
+      if (quizFilterEl) quizFilterEl.value = appState.quizFilter;
+
+      renderPromptOutput();
+      renderChainTopology('sequential', null);
+      selectRagStep(0, null);
+      setMemoryMode('stateless', null);
+      renderAgentTrace();
+      syncAllUI();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
