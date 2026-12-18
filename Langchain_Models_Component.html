@@ -1,0 +1,3826 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="showroom">
+  <title>Mastering LangChain Models — Interactive Learning Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom base adapted to Indigo/Purple + Teal educational palette) */
+      --background: #f6f7fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #eceef7;
+      --surface-container-high: #dfe3f2;
+      --surface-elevated: #ffffff;
+
+      /* Ink */
+      --on-surface: #14162b;
+      --on-surface-variant: #4b5270;
+
+      /* Rules */
+      --outline: #c6cde2;
+      --outline-variant: #e2e6f3;
+
+      /* Accents: Rich Indigo, Purple, and Teal */
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --on-primary: #ffffff;
+      --primary-container: #e0e7ff;
+      --on-primary-container: #312e81;
+
+      --secondary: #0d9488;
+      --secondary-hover: #0f766e;
+      --on-secondary: #ffffff;
+      --secondary-container: #ccfbf1;
+      --on-secondary-container: #134e4a;
+
+      --purple: #7c3aed;
+      --purple-container: #ede9fe;
+      --on-purple-container: #4c1d95;
+
+      --tertiary: #14162b;
+      --on-tertiary: #ffffff;
+
+      /* Semantic */
+      --positive: #059669;
+      --positive-container: #d1fae5;
+      --on-positive-container: #065f46;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --error: #dc2626;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Data series */
+      --data-1: #4f46e5;
+      --data-2: #0d9488;
+      --data-3: #7c3aed;
+      --data-4: #059669;
+      --data-context: #94a3b8;
+
+      /* Code block palette */
+      --code-bg: #15192e;
+      --code-header: #1e2442;
+      --code-text: #e2e8f0;
+      --code-muted: #94a3b8;
+      --code-border: #2b335a;
+
+      /* Focus */
+      --focus: #4f46e5;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Dashboard tight ratio) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.28vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.025em;
+      --tile-shadow: 0 2px 10px rgb(20 22 43 / 0.04);
+      --tile-shadow-hover: 0 10px 28px rgb(79 70 229 / 0.1);
+      --focus-ring: 0 0 0 3px rgb(79 70 229 / 0.28);
+      --backdrop-scrim: rgb(20 22 43 / 0.45);
+      --hero-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #0d9488 100%);
+      --hero-surface: linear-gradient(135deg, rgb(79 70 229 / 0.08) 0%, rgb(124 58 237 / 0.07) 50%, rgb(13 148 136 / 0.08) 100%);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #0c0f1d;
+      --surface-container-low: #14192d;
+      --surface-container: #1b223c;
+      --surface-container-high: #252e50;
+      --surface-elevated: #181e36;
+
+      --on-surface: #f1f5f9;
+      --on-surface-variant: #a6b0cf;
+
+      --outline: #364168;
+      --outline-variant: #252d4b;
+
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --on-primary: #0d1024;
+      --primary-container: #282e63;
+      --on-primary-container: #e0e7ff;
+
+      --secondary: #2dd4bf;
+      --secondary-hover: #14b8a6;
+      --on-secondary: #072220;
+      --secondary-container: #123c39;
+      --on-secondary-container: #99f6e4;
+
+      --purple: #a78bfa;
+      --purple-container: #332563;
+      --on-purple-container: #ede9fe;
+
+      --tertiary: #e2e8f0;
+      --on-tertiary: #0c0f1d;
+
+      --positive: #34d399;
+      --positive-container: #0f3a2c;
+      --on-positive-container: #a7f3d0;
+      --warning: #fbbf24;
+      --warning-container: #3b2b10;
+      --on-warning-container: #fde68a;
+      --error: #f87171;
+      --on-error: #2c0b0e;
+      --error-container: #451a1d;
+      --on-error-container: #fecaca;
+
+      --data-1: #818cf8;
+      --data-2: #2dd4bf;
+      --data-3: #a78bfa;
+      --data-4: #34d399;
+      --data-context: #64748b;
+
+      --code-bg: #090c17;
+      --code-header: #12172b;
+      --code-text: #e2e8f0;
+      --code-muted: #94a3b8;
+      --code-border: #242c49;
+
+      --focus: #818cf8;
+
+      --tile-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+      --tile-shadow-hover: 0 12px 30px rgb(0 0 0 / 0.42);
+      --focus-ring: 0 0 0 3px rgb(129 140 248 / 0.35);
+      --backdrop-scrim: rgb(4 6 14 / 0.7);
+      --hero-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #14b8a6 100%);
+      --hero-surface: linear-gradient(135deg, rgb(129 140 248 / 0.1) 0%, rgb(167 139 250 / 0.08) 50%, rgb(45 212 191 / 0.1) 100%);
+    }
+
+    /* Base reset -- required */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      background-color: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Shell Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      min-height: 100vh;
+      max-width: 1520px;
+      margin: 0 auto;
+      transition: grid-template-columns var(--dur-short) var(--ease-out);
+    }
+    .app-shell.sidebar-collapsed {
+      grid-template-columns: 0px minmax(0, 1fr);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface-container-low);
+      border-right: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: padding var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .app-shell.sidebar-collapsed .sidebar {
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      border-right: 0;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .brand-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-md);
+      background: var(--hero-gradient);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .sidebar-progress-box {
+      background: var(--hero-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+    }
+    .progress-value {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .progress-track {
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--hero-gradient);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .nav-group-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      border: 0;
+      border-radius: var(--rounded-md);
+      background: transparent;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background: var(--surface-container);
+    }
+    .nav-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .nav-btn-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nav-status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .status-dot-done {
+      color: var(--positive);
+      display: inline-flex;
+    }
+    .status-dot-bm {
+      color: var(--purple);
+      display: inline-flex;
+    }
+
+    /* Main Workspace */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Static Top Header */
+    .topbar {
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1 1 320px;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .icon-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .icon-btn.active {
+      background: var(--purple-container);
+      color: var(--on-purple-container);
+      border-color: var(--purple);
+    }
+
+    .search-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1 1 260px;
+      max-width: 460px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      display: inline-flex;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) 40px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      min-width: 32px;
+      min-height: 32px;
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl);
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero Banner + KPI Strip */
+    .hero-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--tile-shadow);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-teal {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-teal:hover {
+      background: var(--secondary-hover);
+    }
+
+    /* KPI Bento Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-caption {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* View Mode Strip */
+    .view-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+    }
+    .view-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .view-pill:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-high);
+    }
+    .view-pill.active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--tile-shadow);
+    }
+
+    /* Sections */
+    .dashboard-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .dashboard-section.hidden {
+      display: none;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+      font-size: 0.94rem;
+    }
+
+    /* Topic Modules (Expandable Cards) */
+    .modules-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .module-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--tile-shadow);
+      overflow: hidden;
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .module-card.completed {
+      border-color: var(--positive);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      cursor: pointer;
+    }
+    .module-header:hover {
+      background: var(--surface-container);
+    }
+    .module-title-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1 1 280px;
+    }
+    .module-num {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .module-card.completed .module-num {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .module-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .module-tagline {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .module-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .complete-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+    }
+    .complete-toggle.is-done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .bookmark-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .bookmark-btn.is-bookmarked {
+      background: var(--purple-container);
+      color: var(--on-purple-container);
+      border-color: var(--purple);
+    }
+    .expand-chevron {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .module-card.expanded .expand-chevron {
+      transform: rotate(180deg);
+    }
+
+    .module-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-xl) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .module-card.expanded .module-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+
+    /* Lesson Blocks inside Module */
+    .analogy-callout {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .analogy-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .warning-callout {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .note-prose {
+      max-width: 72ch;
+    }
+    .note-prose h4 {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: var(--space-md) 0 var(--space-xs) 0;
+    }
+    .note-prose p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .note-prose ul, .note-prose ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+    }
+    .note-prose li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Inline code */
+    code.inline-code {
+      font-family: var(--font-label);
+      font-size: 0.86em;
+      background: var(--surface-container);
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Code Snippets */
+    .code-box {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      border-radius: var(--rounded-md);
+      overflow: hidden;
+    }
+    .code-box-head {
+      background: var(--code-header);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--code-border);
+    }
+    .code-filename {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--code-muted);
+    }
+    .copy-code-btn {
+      min-height: 36px;
+      padding: 4px var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--code-border);
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .copy-code-btn:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .code-box pre {
+      margin: 0;
+      padding: var(--space-md);
+      overflow-x: auto;
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      white-space: pre;
+    }
+
+    /* Comparison Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Diagrams */
+    .diagram-panel {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Adaptive Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Key Concepts Cards */
+    .concept-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .concept-card:hover {
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .concept-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip.teal {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .chip.purple {
+      background: var(--purple-container);
+      color: var(--on-purple-container);
+    }
+    .chip.positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .chip.warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .concept-title {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .concept-takeaway {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Interactive Labs */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    input[type="range"] {
+      flex: 1 1 auto;
+      accent-color: var(--primary);
+      min-height: 44px;
+    }
+    .num-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .num-input {
+      width: 90px;
+      font-family: var(--font-label);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .sim-output {
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sim-bar-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr) 64px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+    }
+    .sim-bar-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .sim-bar-fill {
+      height: 100%;
+      background: var(--hero-gradient);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Flashcards 3D Deck */
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s var(--ease-out);
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .flashcard-prompt {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      margin: auto 0;
+    }
+    .flashcard-answer {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      text-align: center;
+      margin: auto 0;
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Interview Questions */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .qa-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+    }
+    .qa-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .qa-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .qa-answer {
+      display: none;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .qa-card.open .qa-answer {
+      display: block;
+    }
+
+    /* Quiz Module */
+    .quiz-summary-bar {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      font-size: 0.9rem;
+    }
+    .quiz-feedback.visible {
+      display: block;
+    }
+    .quiz-feedback.fb-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .quiz-feedback.fb-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Search & Bookmarks Results Panel */
+    .search-results-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .search-results-banner.visible {
+      display: flex;
+    }
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .footer-note {
+      padding: var(--space-xl) 0 var(--space-md) 0;
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile Drawer / Responsive Breakpoints */
+    .mobile-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .app-shell.sidebar-collapsed {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 290px;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform var(--dur-short) var(--ease-out);
+      }
+      .app-shell.mobile-sidebar-open .sidebar {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+        padding: var(--space-lg);
+      }
+      .app-shell.mobile-sidebar-open .mobile-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: var(--backdrop-scrim);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .topbar {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .hero-tile, .lab-card {
+        padding: var(--space-lg);
+      }
+      .sim-bar-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="mobile-backdrop" onclick="closeMobileSidebar()" aria-hidden="true"></div>
+
+    <!-- Collapsible Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="sidebar-brand">
+        <div class="brand-title-group">
+          <div class="brand-mark" aria-hidden="true">
+            <i data-lucide="cpu"></i>
+          </div>
+          <div>
+            <div class="brand-name">LangChain Models</div>
+            <span class="brand-sub">Interactive Mastery</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" onclick="toggleSidebar()" aria-label="Collapse navigation">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-progress-box">
+        <div class="progress-row">
+          <span>Curriculum Progress</span>
+          <span class="progress-value" id="sidebar-pct">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="sidebar-progress-aria">
+          <div class="progress-fill" id="sidebar-progress-fill"></div>
+        </div>
+        <div class="progress-row">
+          <span id="sidebar-done-count">0 of 7 modules done</span>
+          <span id="sidebar-bm-count">0 saved</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Curriculum Modules</div>
+        <div id="sidebar-module-links"></div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Practice &amp; Reference</div>
+        <button type="button" class="nav-btn" onclick="switchView('labs')">
+          <span class="nav-btn-left"><i data-lucide="sliders-horizontal"></i><span class="nav-btn-text">Interactive Labs</span></span>
+        </button>
+        <button type="button" class="nav-btn" onclick="switchView('concepts')">
+          <span class="nav-btn-left"><i data-lucide="book-open-check"></i><span class="nav-btn-text">Key Concepts</span></span>
+        </button>
+        <button type="button" class="nav-btn" onclick="switchView('flashcards')">
+          <span class="nav-btn-left"><i data-lucide="layers"></i><span class="nav-btn-text">Flashcards (14)</span></span>
+        </button>
+        <button type="button" class="nav-btn" onclick="switchView('interview')">
+          <span class="nav-btn-left"><i data-lucide="message-square-code"></i><span class="nav-btn-text">Interview Q&amp;As (12)</span></span>
+        </button>
+        <button type="button" class="nav-btn" onclick="switchView('quiz')">
+          <span class="nav-btn-left"><i data-lucide="check-circle-2"></i><span class="nav-btn-text">30-MCQ Quiz</span></span>
+        </button>
+        <button type="button" class="nav-btn" onclick="switchView('revision')">
+          <span class="nav-btn-left"><i data-lucide="zap"></i><span class="nav-btn-text">Quick Revision</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Column -->
+    <div class="main-area">
+      <!-- Static Top Utility Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" onclick="toggleSidebar()" aria-label="Toggle navigation sidebar">
+            <i data-lucide="panel-left"></i>
+            <span>Menu</span>
+          </button>
+
+          <div class="search-field-wrap">
+            <label for="live-search" class="field-label">Search topics, classes, concepts, or Q&amp;As</label>
+            <div class="search-input-box">
+              <span class="search-icon" aria-hidden="true"><i data-lucide="search"></i></span>
+              <input type="text" id="live-search" class="search-input" placeholder="e.g. temperature, ChatOpenAI, HuggingFacePipeline, cosine..." oninput="handleSearch(this.value)">
+              <button type="button" id="clear-search-btn" class="clear-search-btn" onclick="clearSearch()" aria-label="Clear search">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" id="bookmarks-filter-btn" onclick="toggleBookmarksView()">
+            <i data-lucide="bookmark"></i>
+            <span id="top-bm-label">Bookmarks (0)</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle dark and light theme">
+            <i data-lucide="moon" id="theme-icon"></i>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-grid" id="main-content">
+        <!-- Live Search / Bookmarks Panel -->
+        <section class="search-results-banner" id="search-results-panel" aria-live="polite"></section>
+        <section class="search-results-banner" id="bookmarks-panel" aria-live="polite"></section>
+
+        <!-- Hero & KPI Summary -->
+        <section class="hero-tile">
+          <span class="hero-eyebrow"><i data-lucide="sparkles"></i> Complete Interactive Curriculum</span>
+          <h1 class="hero-title">Mastering LangChain Models</h1>
+          <p class="hero-lede">
+            Learn how LangChain gives your Python apps one clean, consistent interface to talk to closed-source AI giants (OpenAI, Anthropic, Google), run open-source Hugging Face models locally or via API, and build semantic search engines with embeddings.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" onclick="switchView('modules')">
+              <i data-lucide="play"></i> Start Learning Notes
+            </button>
+            <button type="button" class="btn-teal" onclick="switchView('labs')">
+              <i data-lucide="flask-conical"></i> Try Interactive Labs
+            </button>
+            <button type="button" class="btn-secondary" onclick="switchView('quiz')">
+              <i data-lucide="award"></i> Take 30-Question Quiz
+            </button>
+          </div>
+        </section>
+
+        <!-- KPI Metrics Row -->
+        <section class="kpi-grid" aria-label="Learning progress metrics">
+          <div class="kpi-tile">
+            <span class="kpi-label">Modules Completed</span>
+            <span class="kpi-value" id="kpi-modules">0 / 7</span>
+            <span class="kpi-caption" id="kpi-modules-sub">Check off modules as you finish</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Quiz Mastery</span>
+            <span class="kpi-value" id="kpi-quiz">0 / 30</span>
+            <span class="kpi-caption" id="kpi-quiz-sub">0% answered correctly</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Flashcards Mastered</span>
+            <span class="kpi-value" id="kpi-cards">0 / 14</span>
+            <span class="kpi-caption">3D flip deck active recall</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="kpi-label">Saved Bookmarks</span>
+            <span class="kpi-value" id="kpi-bookmarks">0</span>
+            <span class="kpi-caption">Flag key topics for quick review</span>
+          </div>
+        </section>
+
+        <!-- Dashboard View Switcher -->
+        <nav class="view-strip" aria-label="Dashboard sections">
+          <button type="button" class="view-pill active" data-view="all" onclick="switchView('all')">All Sections</button>
+          <button type="button" class="view-pill" data-view="modules" onclick="switchView('modules')">1. Detailed Notes (7)</button>
+          <button type="button" class="view-pill" data-view="labs" onclick="switchView('labs')">2. Interactive Labs (3)</button>
+          <button type="button" class="view-pill" data-view="concepts" onclick="switchView('concepts')">3. Key Concepts</button>
+          <button type="button" class="view-pill" data-view="flashcards" onclick="switchView('flashcards')">4. Flashcards (14)</button>
+          <button type="button" class="view-pill" data-view="interview" onclick="switchView('interview')">5. Interview Prep (12)</button>
+          <button type="button" class="view-pill" data-view="quiz" onclick="switchView('quiz')">6. Practice Quiz (30)</button>
+          <button type="button" class="view-pill" data-view="revision" onclick="switchView('revision')">7. Quick Revision</button>
+        </nav>
+
+        <!-- SECTION 1: Detailed Topic Notes (Modules 1-7) -->
+        <section class="dashboard-section" id="section-modules" data-section="modules">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Topic-Wise Detailed Notes</h2>
+              <p class="section-sub">Beginner-friendly step-by-step breakdowns, everyday analogies, diagrams, and runnable Python code snippets. Mark topics complete to advance your progress bar.</p>
+            </div>
+            <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" onclick="setAllModulesExpanded(true)">Expand All</button>
+              <button type="button" class="btn-secondary" onclick="setAllModulesExpanded(false)">Collapse All</button>
+            </div>
+          </div>
+          <div class="modules-stack" id="modules-container"></div>
+        </section>
+
+        <!-- SECTION 2: Interactive Labs -->
+        <section class="dashboard-section" id="section-labs" data-section="labs">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Interactive Concept Labs</h2>
+              <p class="section-sub">Experiment directly with Chat Model parameters, LLM vs. Chat outputs, and Cosine Similarity semantic search.</p>
+            </div>
+          </div>
+
+          <!-- Lab 1: Temperature & Token Cost Explorer -->
+          <div class="lab-card">
+            <div>
+              <span class="chip teal">Lab 1 · Closed-Source Parameters</span>
+              <h3 style="margin: var(--space-xs) 0 4px 0;">Temperature &amp; Token Budget Simulator</h3>
+              <p style="margin:0; color: var(--on-surface-variant);">Drag the sliders to see how <code class="inline-code">temperature</code> shifts predictability vs. creativity and how <code class="inline-code">max_completion_tokens</code> caps output length and API billing.</p>
+            </div>
+            <div class="lab-split">
+              <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+                <div class="control-group">
+                  <label for="temp-slider" class="field-label">Temperature (0.0 Deterministic — 2.0 Creative)</label>
+                  <div class="range-row">
+                    <input type="range" id="temp-slider" min="0" max="2" step="0.1" value="0.2" oninput="syncTempFromSlider(this.value)">
+                    <input type="number" id="temp-num" class="num-input" min="0" max="2" step="0.1" value="0.2" oninput="syncTempFromNumber(this.value)">
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="tokens-slider" class="field-label">max_completion_tokens (10 — 150 tokens)</label>
+                  <div class="range-row">
+                    <input type="range" id="tokens-slider" min="10" max="150" step="10" value="60" oninput="syncTokensFromSlider(this.value)">
+                    <input type="number" id="tokens-num" class="num-input" min="10" max="150" step="10" value="60" oninput="syncTokensFromNumber(this.value)">
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <label for="lab-task-select" class="field-label">Prompt Scenario</label>
+                  <select id="lab-task-select" class="select-input" onchange="updateTempLab()">
+                    <option value="poem">Write a 5-line poem on cricket</option>
+                    <option value="names">Suggest 5 Indian male names</option>
+                    <option value="code">Explain Python binary search</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="sim-output" id="temp-lab-output" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Lab 2: Semantic Document Similarity Simulator -->
+          <div class="lab-card">
+            <div>
+              <span class="chip purple">Lab 2 · Embedding Models &amp; Cosine Similarity</span>
+              <h3 style="margin: var(--space-xs) 0 4px 0;">Cricketer Document Semantic Search Engine</h3>
+              <p style="margin:0; color: var(--on-surface-variant);">Simulates <code class="inline-code">OpenAIEmbeddings</code> (300 dimensions) + <code class="inline-code">cosine_similarity()</code> + <code class="inline-code">enumerate()</code> + <code class="inline-code">sorted()</code> across 5 cricketer documents.</p>
+            </div>
+            <div class="lab-split">
+              <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+                <div class="control-group">
+                  <label for="sim-query-input" class="field-label">Ask a question about a player</label>
+                  <input type="text" id="sim-query-input" class="search-input" style="padding-left: var(--space-md);" value="Tell me about Virat Kohli" oninput="runSimilarityLab()">
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap: var(--space-xs);">
+                  <button type="button" class="btn-secondary" onclick="setSimQuery('Tell me about Virat Kohli')">Virat Kohli</button>
+                  <button type="button" class="btn-secondary" onclick="setSimQuery('Tell me about Bumrah')">Jasprit Bumrah</button>
+                  <button type="button" class="btn-secondary" onclick="setSimQuery('Who is Captain Cool?')">MS Dhoni</button>
+                  <button type="button" class="btn-secondary" onclick="setSimQuery('Who is called the God of Cricket?')">Sachin Tendulkar</button>
+                  <button type="button" class="btn-secondary" onclick="setSimQuery('Who hits elegant sixes as Hitman?')">Rohit Sharma</button>
+                </div>
+              </div>
+
+              <div class="sim-output" id="sim-lab-output" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Lab 3: Unified Interface & Response Inspector -->
+          <div class="lab-card">
+            <div>
+              <span class="chip">Lab 3 · Unified Interface Inspector</span>
+              <h3 style="margin: var(--space-xs) 0 4px 0;">Compare LangChain Model Classes &amp; Output Structures</h3>
+              <p style="margin:0; color: var(--on-surface-variant);">Switch between LangChain model classes to inspect their inheritance base class, required <code class="inline-code">.env</code> key, and exact <code class="inline-code">.invoke()</code> return structure.</p>
+            </div>
+            <div class="lab-split">
+              <div style="display:flex; flex-direction:column; gap: var(--space-md);">
+                <div class="control-group">
+                  <label for="iface-select" class="field-label">Select LangChain Class</label>
+                  <select id="iface-select" class="select-input" onchange="updateInterfaceLab()">
+                    <option value="llm">OpenAI (BaseLLM — Legacy)</option>
+                    <option value="chat_openai" selected>ChatOpenAI (BaseChatModel — OpenAI)</option>
+                    <option value="chat_anthropic">ChatAnthropic (BaseChatModel — Claude)</option>
+                    <option value="chat_google">ChatGoogleGenerativeAI (BaseChatModel — Gemini)</option>
+                    <option value="hf_api">ChatHuggingFace + HuggingFaceEndpoint (API)</option>
+                    <option value="hf_local">ChatHuggingFace + HuggingFacePipeline (Local)</option>
+                  </select>
+                </div>
+                <div style="font-size:0.88rem; color: var(--on-surface-variant);">
+                  Notice how every Chat Model shares the exact same <code class="inline-code">model.invoke()</code> and <code class="inline-code">result.content</code> pattern despite hitting completely different providers!
+                </div>
+              </div>
+
+              <div class="sim-output" id="iface-lab-output" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Key Concepts & Definitions -->
+        <section class="dashboard-section" id="section-concepts" data-section="concepts">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Key Concepts &amp; Quick Reference</h2>
+              <p class="section-sub">Core definitions, architectural highlights, and bookmarkable cheat-sheet cards.</p>
+            </div>
+            <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
+              <button type="button" class="view-pill active" data-concept-cat="all" onclick="filterConcepts('all', this)">All</button>
+              <button type="button" class="view-pill" data-concept-cat="Architecture" onclick="filterConcepts('Architecture', this)">Architecture</button>
+              <button type="button" class="view-pill" data-concept-cat="Chat Models" onclick="filterConcepts('Chat Models', this)">Chat Models</button>
+              <button type="button" class="view-pill" data-concept-cat="Open Source" onclick="filterConcepts('Open Source', this)">Open Source</button>
+              <button type="button" class="view-pill" data-concept-cat="Embeddings" onclick="filterConcepts('Embeddings', this)">Embeddings</button>
+            </div>
+          </div>
+          <div class="card-grid" id="concepts-grid"></div>
+        </section>
+
+        <!-- SECTION 4: Interactive Flashcards Deck (14 Cards) -->
+        <section class="dashboard-section" id="section-flashcards" data-section="flashcards">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Interactive Flashcards Deck</h2>
+              <p class="section-sub">Click or press Space/Enter on any card to flip it with smooth 3D motion. Track which concepts you have mastered.</p>
+            </div>
+            <div style="font-family: var(--font-label); font-size: 0.85rem; color: var(--on-surface-variant);" id="fc-counter">Card 1 of 14</div>
+          </div>
+
+          <div class="flashcard-stage">
+            <div class="flashcard-inner" id="flashcard-inner" onclick="flipFlashcard()" tabindex="0" role="button" aria-label="Flip flashcard" onkeydown="handleFlashcardKey(event)">
+              <div class="flashcard-face flashcard-front">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="chip" id="fc-cat-front">Architecture</span>
+                  <span style="font-family: var(--font-label); font-size: 0.75rem; color: var(--on-surface-variant);">FRONT · CLICK TO FLIP</span>
+                </div>
+                <div class="flashcard-prompt" id="fc-front-text">Loading...</div>
+                <div style="text-align:center; font-size:0.82rem; color: var(--on-surface-variant);" id="fc-status-text">Not yet mastered</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="chip teal" id="fc-cat-back">Answer</span>
+                  <span style="font-family: var(--font-label); font-size: 0.75rem;">BACK · CLICK TO RETURN</span>
+                </div>
+                <div class="flashcard-answer" id="fc-back-text">Loading...</div>
+                <div style="text-align:center; font-size:0.82rem; opacity:0.85;">Use buttons below to mark mastery</div>
+              </div>
+            </div>
+
+            <div class="flashcard-controls">
+              <button type="button" class="btn-secondary" onclick="prevFlashcard()">
+                <i data-lucide="arrow-left"></i> Previous
+              </button>
+              <button type="button" class="btn-primary" onclick="flipFlashcard()">
+                <i data-lucide="rotate-cw"></i> Flip Card
+              </button>
+              <button type="button" class="btn-teal" id="fc-master-btn" onclick="toggleCardMastered()">
+                <i data-lucide="check"></i> Mark Mastered
+              </button>
+              <button type="button" class="btn-secondary" onclick="shuffleFlashcards()">
+                <i data-lucide="shuffle"></i> Shuffle
+              </button>
+              <button type="button" class="btn-secondary" onclick="nextFlashcard()">
+                Next <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Interactive Interview Questions (12 Q&As) -->
+        <section class="dashboard-section" id="section-interview" data-section="interview">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Interview Questions &amp; Model Answers</h2>
+              <p class="section-sub">12 real-world GenAI &amp; LangChain engineering questions with expandable detailed answers.</p>
+            </div>
+            <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
+              <button type="button" class="view-pill active" onclick="filterInterview('all', this)">All (12)</button>
+              <button type="button" class="view-pill" onclick="filterInterview('Beginner', this)">Beginner</button>
+              <button type="button" class="view-pill" onclick="filterInterview('Intermediate', this)">Intermediate</button>
+              <button type="button" class="view-pill" onclick="filterInterview('Advanced', this)">Advanced</button>
+            </div>
+          </div>
+          <div class="qa-list" id="interview-list"></div>
+        </section>
+
+        <!-- SECTION 6: Comprehensive 30-MCQ Quiz -->
+        <section class="dashboard-section" id="section-quiz" data-section="quiz">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Comprehensive 30-Question Assessment</h2>
+              <p class="section-sub">Test your mastery from foundational concepts to production embedding pipelines with instant explanations.</p>
+            </div>
+            <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
+              <button type="button" class="view-pill active" onclick="filterQuiz('all', this)">All (30)</button>
+              <button type="button" class="view-pill" onclick="filterQuiz('Basic', this)">Basic (10)</button>
+              <button type="button" class="view-pill" onclick="filterQuiz('Intermediate', this)">Intermediate (10)</button>
+              <button type="button" class="view-pill" onclick="filterQuiz('Advanced', this)">Advanced (10)</button>
+            </div>
+          </div>
+
+          <div class="quiz-summary-bar">
+            <div>
+              <strong style="font-size:1.1rem;" id="quiz-score-banner">Score: 0 / 30 (0 answered)</strong>
+              <div style="font-size:0.85rem; color: var(--on-surface-variant);" id="quiz-breakdown-banner">Select an option on any question for instant correctness feedback and explanation.</div>
+            </div>
+            <button type="button" class="btn-secondary" id="reset-quiz-btn" onclick="resetQuiz(this)">
+              <i data-lucide="rotate-ccw"></i> Reset Quiz
+            </button>
+          </div>
+
+          <div class="quiz-list" id="quiz-container"></div>
+        </section>
+
+        <!-- SECTION 7: Quick Revision & Summary Takeaways -->
+        <section class="dashboard-section" id="section-revision" data-section="revision">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Quick Revision &amp; Summary Cheat Sheet</h2>
+              <p class="section-sub">High-yield summary of every LangChain model class, parameter, and golden rule in one glance.</p>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <h3 style="margin:0;">Every LangChain Model Class at a Glance</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Package</th>
+                    <th>Class Name</th>
+                    <th>Example Model</th>
+                    <th>Primary Method &amp; Output</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Legacy LLM</td>
+                    <td><code class="inline-code">langchain_openai</code></td>
+                    <td><code class="inline-code">OpenAI</code></td>
+                    <td><code class="inline-code">gpt-3.5-turbo-instruct</code></td>
+                    <td><code class="inline-code">.invoke(str)</code> → plain <code class="inline-code">str</code></td>
+                  </tr>
+                  <tr>
+                    <td>Chat (Closed)</td>
+                    <td><code class="inline-code">langchain_openai</code></td>
+                    <td><code class="inline-code">ChatOpenAI</code></td>
+                    <td><code class="inline-code">gpt-4</code></td>
+                    <td><code class="inline-code">.invoke(...)</code> → <code class="inline-code">result.content</code> + token metadata</td>
+                  </tr>
+                  <tr>
+                    <td>Chat (Closed)</td>
+                    <td><code class="inline-code">langchain_anthropic</code></td>
+                    <td><code class="inline-code">ChatAnthropic</code></td>
+                    <td><code class="inline-code">claude-3-5-sonnet-20241022</code></td>
+                    <td><code class="inline-code">.invoke(...)</code> → <code class="inline-code">result.content</code></td>
+                  </tr>
+                  <tr>
+                    <td>Chat (Closed)</td>
+                    <td><code class="inline-code">langchain_google_genai</code></td>
+                    <td><code class="inline-code">ChatGoogleGenerativeAI</code></td>
+                    <td><code class="inline-code">gemini-1.5-pro</code></td>
+                    <td><code class="inline-code">.invoke(...)</code> → <code class="inline-code">result.content</code></td>
+                  </tr>
+                  <tr>
+                    <td>Chat (Open API)</td>
+                    <td><code class="inline-code">langchain_huggingface</code></td>
+                    <td><code class="inline-code">ChatHuggingFace</code> + <code class="inline-code">HuggingFaceEndpoint</code></td>
+                    <td><code class="inline-code">TinyLlama/TinyLlama-1.1B-Chat-v1.0</code></td>
+                    <td><code class="inline-code">.invoke(...)</code> via HF Inference API</td>
+                  </tr>
+                  <tr>
+                    <td>Chat (Local)</td>
+                    <td><code class="inline-code">langchain_huggingface</code></td>
+                    <td><code class="inline-code">ChatHuggingFace</code> + <code class="inline-code">HuggingFacePipeline</code></td>
+                    <td><code class="inline-code">TinyLlama/TinyLlama-1.1B-Chat-v1.0</code></td>
+                    <td>Downloads locally (~300–500MB); runs on CPU/GPU</td>
+                  </tr>
+                  <tr>
+                    <td>Embedding (Closed)</td>
+                    <td><code class="inline-code">langchain_openai</code></td>
+                    <td><code class="inline-code">OpenAIEmbeddings</code></td>
+                    <td><code class="inline-code">text-embedding-3-large</code></td>
+                    <td><code class="inline-code">.embed_query()</code> (1D) / <code class="inline-code">.embed_documents()</code> (2D)</td>
+                  </tr>
+                  <tr>
+                    <td>Embedding (Open)</td>
+                    <td><code class="inline-code">langchain_huggingface</code></td>
+                    <td><code class="inline-code">HuggingFaceEmbeddings</code></td>
+                    <td><code class="inline-code">sentence-transformers/all-MiniLM-L6-v2</code></td>
+                    <td>~90MB local download; 384-dim vectors</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <div class="concept-takeaway">
+                <strong>Golden Rule #1 — Standardized Interface:</strong> LangChain wraps every AI vendor behind <code class="inline-code">.invoke()</code>, <code class="inline-code">.embed_query()</code>, and <code class="inline-code">.embed_documents()</code> so switching providers takes 2 lines of code.
+              </div>
+              <div class="concept-takeaway">
+                <strong>Golden Rule #2 — Chat Models &gt; LLMs:</strong> Legacy <code class="inline-code">BaseLLM</code> classes lack role awareness and memory. Always build new projects with <code class="inline-code">BaseChatModel</code> classes.
+              </div>
+              <div class="concept-takeaway">
+                <strong>Golden Rule #3 — Tune Temperature &amp; Tokens:</strong> Use <code class="inline-code">0.0–0.3</code> for code/math, <code class="inline-code">0.5–0.7</code> for Q&amp;A, <code class="inline-code">0.9–1.5+</code> for creative writing. Cap output bills with <code class="inline-code">max_completion_tokens</code>.
+              </div>
+              <div class="concept-takeaway">
+                <strong>Golden Rule #4 — RAG &amp; Vector DBs:</strong> Embeddings turn meaning into geometry. Compute document embeddings once, store them in a Vector Database, and use cosine similarity at query time.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer-note">
+          <span>Mastering LangChain Models — Self-Paced Interactive Curriculum</span>
+          <span>Progress, bookmarks, flashcard mastery, and quiz scores save automatically.</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA (All strings in backtick literals for safety)
+    // =========================================================================
+    const MODULES_DATA = [
+      {
+        id: `mod-1`,
+        num: `01`,
+        title: `What is the LangChain Model Component?`,
+        tagline: `One universal remote control for every AI model — Language Models vs. Embedding Models`,
+        analogy: `Think of LangChain's Model Component like a universal TV remote or a universal power adapter. Every brand of TV (OpenAI, Anthropic, Google, Meta) speaks a slightly different signal language. Instead of learning four different remotes, LangChain gives you one standard remote with the same buttons (.invoke(), .embed_query()) that works everywhere!`,
+        diagramSvg: `
+          <div class="diagram-panel">
+            <span class="diagram-caption">Architecture Flow: LangChain's Two Model Categories</span>
+            <svg class="diagram-svg" viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="10" y="85" width="150" height="80" rx="14" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="85" y="118" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">Your Python App</text>
+              <text x="85" y="140" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">Input Text</text>
+
+              <line x1="160" y1="125" x2="225" y2="125" stroke="var(--primary)" stroke-width="2.5"/>
+              <polygon points="225,119 237,125 225,131" fill="var(--primary)"/>
+
+              <rect x="238" y="65" width="185" height="120" rx="16" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="330" y="112" text-anchor="middle" fill="var(--on-primary-container)" font-size="15" font-weight="700">LangChain Model</text>
+              <text x="330" y="133" text-anchor="middle" fill="var(--on-primary-container)" font-size="13" font-weight="600">Common Interface</text>
+              <text x="330" y="156" text-anchor="middle" fill="var(--on-primary-container)" font-size="11">Standardizes all AI APIs</text>
+
+              <line x1="423" y1="100" x2="495" y2="62" stroke="var(--secondary)" stroke-width="2.5"/>
+              <polygon points="492,57 504,57 498,68" fill="var(--secondary)"/>
+
+              <line x1="423" y1="150" x2="495" y2="188" stroke="var(--purple)" stroke-width="2.5"/>
+              <polygon points="498,182 504,193 492,193" fill="var(--purple)"/>
+
+              <rect x="505" y="16" width="300" height="92" rx="14" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <text x="655" y="44" text-anchor="middle" fill="var(--on-secondary-container)" font-size="14" font-weight="700">1. Language Models</text>
+              <text x="655" y="65" text-anchor="middle" fill="var(--on-secondary-container)" font-size="12">Text In ➔ Understands ➔ Text Out</text>
+              <text x="655" y="86" text-anchor="middle" fill="var(--on-secondary-container)" font-size="11">Use Case: Chatbots, Summaries, Code</text>
+
+              <rect x="505" y="140" width="300" height="92" rx="14" fill="var(--purple-container)" stroke="var(--purple)" stroke-width="1.5"/>
+              <text x="655" y="168" text-anchor="middle" fill="var(--on-purple-container)" font-size="14" font-weight="700">2. Embedding Models</text>
+              <text x="655" y="189" text-anchor="middle" fill="var(--on-purple-container)" font-size="12">Text In ➔ Context ➔ Vector Numbers</text>
+              <text x="655" y="210" text-anchor="middle" fill="var(--on-purple-container)" font-size="11">Use Case: Semantic Search &amp; RAG</text>
+            </svg>
+          </div>
+        `,
+        bodyHtml: `
+          <div class="note-prose">
+            <p>LangChain is built out of modular building blocks — <strong>Models</strong>, <strong>Prompts</strong>, <strong>Chains</strong>, and <strong>Agents</strong>. The <strong>Model Component</strong> is the crucial part of the framework designed to facilitate clean interactions with AI models.</p>
+            <h4>The Core Problem It Solves</h4>
+            <p>In today's AI ecosystem, dozens of companies build AI models, and every company's API behaves differently (different SDK methods, parameter names, and return objects). Writing raw vendor code locks you in. LangChain solves this by wrapping all of them behind a <strong>common interface</strong>.</p>
+            <h4>The Two Fundamental Model Types</h4>
+            <ul>
+              <li><strong>Language Models:</strong> You pass in text (e.g., <em>"What is the capital of India?"</em>), the model processes it, and returns text (<em>"New Delhi"</em>). Ideal for building <strong>chatbots</strong>, Q&amp;A assistants, and text generators.</li>
+              <li><strong>Embedding Models:</strong> You pass in text, and instead of replying with words, the model outputs a <strong>series of numbers (vectors)</strong> that mathematically capture the contextual meaning of that text. Ideal for <strong>semantic search</strong> and <strong>RAG (Retrieval-Augmented Generation)</strong> applications where users chat with their own private documents.</li>
+            </ul>
+          </div>
+        `,
+        codeTitle: `Conceptual Mental Model`,
+        code: `# Language Model flow:
+# Input:  "What is the capital of India?"  (Text)
+# Output: "New Delhi"                      (Text)
+
+# Embedding Model flow:
+# Input:  "What is the capital of India?"  (Text)
+# Output: [0.024, -0.819, 0.412, ...]      (Vector of numbers representing meaning)`
+      },
+      {
+        id: `mod-2`,
+        num: `02`,
+        title: `Language Models: LLMs vs. Chat Models`,
+        tagline: `Why legacy single-string LLMs are being replaced by role-aware Chat Models`,
+        analogy: `Imagine an LLM as a brilliant typewriter: you feed it a single paragraph of text and it prints the continuation, but it forgets everything the second it finishes. A Chat Model is like a trained customer support specialist who remembers the whole conversation history and knows who is the Boss (System), who is the Customer (User), and who is the Assistant (AI).`,
+        diagramSvg: ``,
+        bodyHtml: `
+          <div class="note-prose">
+            <p>Even within Language Models, LangChain splits models into two distinct classes: <strong>LLMs</strong> (inheriting from <code class="inline-code">BaseLLM</code>) and <strong>Chat Models</strong> (inheriting from <code class="inline-code">BaseChatModel</code>).</p>
+            <div class="warning-callout">
+              <span class="analogy-label">Important Version Note</span>
+              In recent versions of LangChain, legacy <code class="inline-code">LLM</code> classes are being phased out and are <strong>not recommended</strong> for new projects. Modern GenAI development focuses almost exclusively on <strong>Chat Models</strong>.
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>LLMs (Legacy)</th>
+                  <th>Chat Models (Modern Standard)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary Purpose</strong></td>
+                  <td>Free-form general NLP text generation, summarization, translation, code</td>
+                  <td>Specialized for multi-turn conversations between User and AI</td>
+                </tr>
+                <tr>
+                  <td><strong>Input / Output</strong></td>
+                  <td>Plain text string in ➔ Plain text string out</td>
+                  <td>Sequence of messages in ➔ <code class="inline-code">AIMessage</code> out (with <code class="inline-code">.content</code> &amp; metadata)</td>
+                </tr>
+                <tr>
+                  <td><strong>Training Process</strong></td>
+                  <td>General pre-training on massive text corpora (books, articles, Wikipedia)</td>
+                  <td>Pre-trained on text, then <strong>fine-tuned on multi-person chat datasets</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Memory Support</strong></td>
+                  <td>No built-in conversation history</td>
+                  <td>Supports conversation history across turns</td>
+                </tr>
+                <tr>
+                  <td><strong>Role Awareness</strong></td>
+                  <td>None — cannot assign System vs. User vs. AI roles</td>
+                  <td>Full role awareness (e.g., System prompt: <em>"You are a knowledgeable doctor..."</em>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Base Class</strong></td>
+                  <td><code class="inline-code">BaseLLM</code> (e.g., <code class="inline-code">OpenAI</code>)</td>
+                  <td><code class="inline-code">BaseChatModel</code> (e.g., <code class="inline-code">ChatOpenAI</code>, <code class="inline-code">ChatAnthropic</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Best Use Cases</strong></td>
+                  <td>Simple one-off text completion or legacy scripts</td>
+                  <td>Chatbots, virtual assistants, customer support, AI tutors, coding agents</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        codeTitle: `Class Inheritance Check in LangChain`,
+        code: `# Legacy LLM:
+# OpenAI -> inherits from BaseOpenAI -> inherits from BaseLLM
+
+# Modern Chat Model:
+# ChatOpenAI -> inherits from BaseChatOpenAI -> inherits from BaseChatModel
+# ChatAnthropic -> inherits from BaseChatModel
+# ChatGoogleGenerativeAI -> inherits from BaseChatModel`
+      },
+      {
+        id: `mod-3`,
+        num: `03`,
+        title: `Project Setup, Virtual Environments & API Secrets`,
+        tagline: `How to organize folders, install packages, and protect secret keys with .env`,
+        analogy: `A Python Virtual Environment (venv) is like a dedicated kitchen counter for one recipe so ingredients from other projects never contaminate it. Your .env file is the locked spice drawer where you keep your expensive API keys hidden out of sight from anyone reading your recipe code.`,
+        diagramSvg: ``,
+        bodyHtml: `
+          <div class="note-prose">
+            <p>Before writing code, set up a clean workspace with three subfolders: <code class="inline-code">1.LLMs</code>, <code class="inline-code">2.ChatModels</code>, and <code class="inline-code">3.EmbeddedModels</code>. Never hardcode paid API keys directly inside <code class="inline-code">.py</code> files!</p>
+            <h4>Step-by-Step Setup Checklist</h4>
+            <ol>
+              <li>Create a project folder (e.g., <code class="inline-code">langchain-models</code>) and open it in your editor.</li>
+              <li>Create and activate an isolated Python virtual environment (<code class="inline-code">venv</code>).</li>
+              <li>Create <code class="inline-code">requirements.txt</code> containing all LangChain integrations, Hugging Face tools, <code class="inline-code">python-dotenv</code>, <code class="inline-code">numpy</code>, and <code class="inline-code">scikit-learn</code>.</li>
+              <li>Install all dependencies with <code class="inline-code">pip install -r requirements.txt</code> and verify using <code class="inline-code">langchain.__version__</code>.</li>
+              <li>Create a <code class="inline-code">.env</code> file at the project root using the <strong>exact</strong> environment variable names expected by each LangChain package.</li>
+            </ol>
+            <div class="warning-callout">
+              <span class="analogy-label">Exact Variable Naming Rule</span>
+              <code class="inline-code">load_dotenv()</code> automatically reads your <code class="inline-code">.env</code> file into environment variables. You MUST spell the keys exactly as shown below (for example <code class="inline-code">OPENAI_API_KEY</code>, <code class="inline-code">ANTHROPIC_API_KEY</code>, <code class="inline-code">GOOGLE_API_KEY</code>) or the LangChain integration class will fail to locate your key!
+            </div>
+          </div>
+        `,
+        codeTitle: `Terminal Setup, requirements.txt, .env & test.py`,
+        code: `# 1. Create & activate virtual environment
+python -m venv venv
+venv\\Scripts\\activate          # Windows
+# source venv/bin/activate      # macOS / Linux
+
+# 2. requirements.txt contents
+langchain
+langchain-core
+langchain-openai
+openai
+langchain-anthropic
+langchain-google-genai
+google-generativeai
+langchain-huggingface
+transformers
+huggingface-hub
+python-dotenv
+numpy
+scikit-learn
+
+# 3. Install packages
+pip install -r requirements.txt
+
+# 4. .env file (keep secret, never commit to Git!)
+OPENAI_API_KEY="sk-your-openai-key"
+ANTHROPIC_API_KEY="sk-ant-your-anthropic-key"
+GOOGLE_API_KEY="AIza-your-google-key"
+HUGGINGFACEHUB_API_TOKEN="hf_your-huggingface-token"
+HUGGINGFACEHUB_ACCESS_TOKEN="hf_your-huggingface-token"
+
+# 5. test.py (verify installation)
+import langchain
+print(langchain.__version__)`
+      },
+      {
+        id: `mod-4`,
+        num: `04`,
+        title: `Legacy LLMs & Closed-Source Chat Models`,
+        tagline: `Running GPT-4, Claude 3.5 Sonnet, and Gemini 1.5 Pro with temperature & token limits`,
+        analogy: `Imagine hiring three different top chefs (OpenAI, Anthropic, Google). Because LangChain gives them all the exact same order slip (.invoke()) and expects the dish on the exact same plate (result.content), you can swap chefs in 2 lines of code! Temperature is the "spice level" of creativity, and max_completion_tokens is your budget cap.`,
+        diagramSvg: ``,
+        bodyHtml: `
+          <div class="note-prose">
+            <h4>1. Legacy LLM Demo (<code class="inline-code">OpenAI</code>)</h4>
+            <p>Using <code class="inline-code">gpt-3.5-turbo-instruct</code> via the <code class="inline-code">OpenAI</code> class takes a string and directly returns a plain string when you call <code class="inline-code">.invoke()</code>. Note that <code class="inline-code">.invoke()</code> is one of the most important universal methods in LangChain (used in Models, Prompts, Chains, and Runnables).</p>
+            <h4>2. Closed-Source Chat Models (Paid APIs)</h4>
+            <p>OpenAI (<code class="inline-code">platform.openai.com</code>), Anthropic (<code class="inline-code">console.anthropic.com</code>), and Google (<code class="inline-code">ai.google.dev</code>) host their models on company servers and expose paid APIs (note: OpenAI and Anthropic typically require a minimum credit top-up such as $5, while Google AI Studio offers a quick API key setup).</p>
+            <p>When you call <code class="inline-code">model.invoke(...)</code> on a Chat Model, it returns a structured <code class="inline-code">AIMessage</code> object containing:</p>
+            <ul>
+              <li><code class="inline-code">result.content</code> — the clean text answer you want to display.</li>
+              <li><code class="inline-code">response_metadata</code> &amp; <code class="inline-code">usage_metadata</code> — prompt tokens, completion tokens, total tokens, and finish reason.</li>
+            </ul>
+            <h4>3. Controlling Output with Hyperparameters</h4>
+            <ul>
+              <li><strong><code class="inline-code">temperature</code> (0.0 to ~2.0):</strong> Controls randomness vs. determinism.
+                <ul>
+                  <li><strong>0.0 – 0.3:</strong> Factual, deterministic, repeatable — best for math, logic, and code generation.</li>
+                  <li><strong>0.5 – 0.7:</strong> Balanced — best for general Q&amp;A and explanations.</li>
+                  <li><strong>0.9 – 1.2:</strong> Creative — best for storytelling, poems, and jokes.</li>
+                  <li><strong>1.5+:</strong> Highly random and diverse — best for brainstorming.</li>
+                </ul>
+              </li>
+              <li><strong><code class="inline-code">max_completion_tokens</code> (e.g., <code class="inline-code">10</code>):</strong> Caps the maximum tokens (roughly words) returned. Crucial because APIs charge per 1 million tokens!</li>
+            </ul>
+          </div>
+        `,
+        codeTitle: `1_llm_demo.py & 2_chatmodel_openai / anthropic / google.py`,
+        code: `# --- 1. Legacy LLM (1.LLMs/1_llm_demo.py) ---
+from langchain_openai import OpenAI
+from dotenv import load_dotenv
+
+load_dotenv()
+llm = OpenAI(model='gpt-3.5-turbo-instruct')
+result = llm.invoke("What is the capital of India")
+print(result)  # Returns plain string
+
+# --- 2. OpenAI Chat Model with Temperature & Token Cap ---
+from langchain_openai import ChatOpenAI
+from dotenv import load_dotenv
+
+load_dotenv()
+model = ChatOpenAI(model='gpt-4', temperature=1.5, max_completion_tokens=10)
+result = model.invoke("Write a 5 line poem on cricket")
+print(result.content)  # Extracts text from AIMessage
+
+# --- 3. Anthropic Claude 3.5 Sonnet ---
+from langchain_anthropic import ChatAnthropic
+from dotenv import load_dotenv
+
+load_dotenv()
+model = ChatAnthropic(model='claude-3-5-sonnet-20241022')
+result = model.invoke('What is the capital of India')
+print(result.content)
+
+# --- 4. Google Gemini 1.5 Pro ---
+from langchain_google_genai import ChatGoogleGenerativeAI
+from dotenv import load_dotenv
+
+load_dotenv()
+model = ChatGoogleGenerativeAI(model='gemini-1.5-pro')
+result = model.invoke('What is the capital of India')
+print(result.content)`
+      },
+      {
+        id: `mod-5`,
+        num: `05`,
+        title: `Open-Source Models & Hugging Face`,
+        tagline: `Running TinyLlama via Inference API vs. downloading weights locally — privacy, cost & hardware trade-offs`,
+        analogy: `Closed-source models are like dining at a fancy restaurant: you pay per dish, the recipe is secret, and your order goes into their kitchen. Open-source models from Hugging Face are like downloading the chef's recipe and cooking it in your own home kitchen — free per meal and 100% private, as long as your stove (RAM/GPU) is powerful enough!`,
+        diagramSvg: ``,
+        bodyHtml: `
+          <div class="note-prose">
+            <p><strong>Open-source models</strong> (such as <strong>LLaMA</strong>, <strong>Mistral</strong>, <strong>Falcon</strong>, <strong>DeepSeek</strong>, <strong>Qwen</strong>, and domain-specific <strong>BLOOM</strong>) are freely available AI models hosted on repositories like <strong>Hugging Face</strong> (<code class="inline-code">huggingface.co</code>) that can be downloaded, modified, fine-tuned, and deployed without restrictions.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Closed-Source (GPT-4, Claude, Gemini)</th>
+                  <th>Open-Source (LLaMA, Mistral, TinyLlama)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cost</strong></td>
+                  <td>Pay per token via API</td>
+                  <td>Free to download &amp; run locally (only hardware/electricity cost)</td>
+                </tr>
+                <tr>
+                  <td><strong>Data Privacy</strong></td>
+                  <td>Prompts sent to external company servers (risky for confidential data)</td>
+                  <td>Processed 100% locally — confidential documents never leave your network</td>
+                </tr>
+                <tr>
+                  <td><strong>Control &amp; Customization</strong></td>
+                  <td>Zero infrastructure control; limited fine-tuning</td>
+                  <td>Full control to modify, fine-tune on custom datasets, and deploy anywhere</td>
+                </tr>
+                <tr>
+                  <td><strong>Refinement (RLHF)</strong></td>
+                  <td>Heavily fine-tuned with human feedback (RLHF) for polished answers</td>
+                  <td>Often less refined out of the box unless fine-tuned</td>
+                </tr>
+                <tr>
+                  <td><strong>Hardware &amp; Setup</strong></td>
+                  <td>Runs on any laptop via API</td>
+                  <td>Requires solid RAM/expensive GPUs; complex setup; limited multimodal support</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-prose">
+            <h4>Two Ways to Run Open-Source Models in LangChain</h4>
+            <ol>
+              <li><strong>Hugging Face Inference API (<code class="inline-code">HuggingFaceEndpoint</code>):</strong> Model stays on Hugging Face servers; you call it via an access token (<code class="inline-code">repo_id</code> + <code class="inline-code">task="text-generation"</code>). Great for light laptops!</li>
+              <li><strong>Local Download (<code class="inline-code">HuggingFacePipeline</code>):</strong> Downloads model weights (~300–500MB for <code class="inline-code">TinyLlama-1.1B</code>) and tokenizer files to your disk, loads into RAM, and runs offline. Subsequent runs use the local cache! Tip: On Windows, set <code class="inline-code">os.environ['HF_HOME']</code> if your C drive is full. Note that running even a 1.1B model on an 8GB RAM CPU-only machine can take ~10 minutes and freeze the machine!</li>
+            </ol>
+          </div>
+        `,
+        codeTitle: `4_chatmodel_hf_api.py & 5_chatmodel_hf_local.py`,
+        code: `# --- Option A: Hugging Face Inference API (No local download) ---
+from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+from dotenv import load_dotenv
+
+load_dotenv()
+llm = HuggingFaceEndpoint(
+    repo_id="TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+    task="text-generation"
+)
+model = ChatHuggingFace(llm=llm)
+result = model.invoke("What is the capital of India")
+print(result.content)
+
+# --- Option B: Local Download & Execution ---
+import os
+from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline
+
+# Optional: redirect cache folder from C: drive to D: drive
+os.environ['HF_HOME'] = 'D:/huggingface_cache'
+
+llm = HuggingFacePipeline.from_model_id(
+    model_id='TinyLlama/TinyLlama-1.1B-Chat-v1.0',
+    task='text-generation',
+    pipeline_kwargs=dict(
+        temperature=0.5,
+        max_new_tokens=100
+    )
+)
+model = ChatHuggingFace(llm=llm)
+result = model.invoke("What is the capital of India")
+print(result.content)`
+      },
+      {
+        id: `mod-6`,
+        num: `06`,
+        title: `Embedding Models (OpenAI & Hugging Face)`,
+        tagline: `Turning sentences into vectors with embed_query(), embed_documents(), and dimensions`,
+        analogy: `Imagine organizing books in a massive library not alphabetically, but by meaning — placing books about "dogs" right next to "puppies" and far away from "calculus." Embeddings give every sentence GPS coordinates in a multi-dimensional "meaning map" so computers can measure how close two ideas are!`,
+        diagramSvg: ``,
+        bodyHtml: `
+          <div class="note-prose">
+            <p>An <strong>Embedding Model</strong> converts text into a fixed-length list of numbers (a dense vector) that encodes its contextual meaning. Embedding APIs are very inexpensive (roughly ~$1 per 1 million tokens for large models).</p>
+            <h4>Key Parameters &amp; Methods</h4>
+            <ul>
+              <li><strong><code class="inline-code">dimensions</code> (OpenAI):</strong> <code class="inline-code">text-embedding-3-large</code> defaults to <strong>3072</strong> dimensions (<code class="inline-code">text-embedding-3-small</code> defaults to <strong>1536</strong>). Setting <code class="inline-code">dimensions=32</code> gives a smaller, cheaper vector with less nuance; larger vectors capture richer context.</li>
+              <li><strong><code class="inline-code">embed_query(text)</code>:</strong> Embeds a <strong>single string</strong> and returns a <strong>1D list</strong> of numbers.</li>
+              <li><strong><code class="inline-code">embed_documents(list_of_texts)</code>:</strong> Embeds <strong>multiple documents at once</strong> and returns a <strong>2D list</strong> (one vector per document).</li>
+              <li><strong>Open-Source Local Embeddings:</strong> <code class="inline-code">HuggingFaceEmbeddings</code> using <code class="inline-code">sentence-transformers/all-MiniLM-L6-v2</code> is only ~90 MB, downloads fast, and maps sentences/paragraphs into a <strong>384-dimensional</strong> dense vector space locally for free!</li>
+            </ul>
+          </div>
+        `,
+        codeTitle: `1_embedding_openai_query.py, 2_embedding_openai_docs.py & 3_embedding_hf_local.py`,
+        code: `# --- 1. Single Query Embedding (OpenAI) ---
+from langchain_openai import OpenAIEmbeddings
+from dotenv import load_dotenv
+
+load_dotenv()
+embedding = OpenAIEmbeddings(model='text-embedding-3-large', dimensions=32)
+result = embedding.embed_query("Delhi is the capital of India")
+print(str(result))  # 1D list of 32 floats
+
+# --- 2. Batch Document Embeddings (OpenAI) ---
+documents = [
+    "Delhi is the capital of India",
+    "Kolkata is the capital of West Bengal",
+    "Paris is the capital of France"
+]
+result = embedding.embed_documents(documents)
+print(str(result))  # 2D list (3 lists of 32 floats)
+
+# --- 3. Local Open-Source Embeddings (~90 MB, 384 dimensions) ---
+from langchain_huggingface import HuggingFaceEmbeddings
+
+embedding = HuggingFaceEmbeddings(model_name='sentence-transformers/all-MiniLM-L6-v2')
+vector = embedding.embed_query("Delhi is the capital of India")
+doc_vectors = embedding.embed_documents(documents)`
+      },
+      {
+        id: `mod-7`,
+        num: `07`,
+        title: `Mini-Project: Document Similarity Search & RAG`,
+        tagline: `Building a semantic search engine using Cosine Similarity, enumerate(), and Vector Databases`,
+        analogy: `Think of two arrows pointing from the center of a compass. If both arrows point Northeast (small angle between them), their Cosine Similarity is near 1.0 (very similar meaning!). If they point in completely different directions, the score drops. That's how a search engine knows "Who is Captain Cool?" matches MS Dhoni even if the phrase "Captain Cool" wasn't typed verbatim!`,
+        diagramSvg: `
+          <div class="diagram-panel">
+            <span class="diagram-caption">Semantic Retrieval Pipeline: From Raw Documents to Ranked Match</span>
+            <svg class="diagram-svg" viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="10" y="20" width="170" height="65" rx="12" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="95" y="48" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">5 Documents</text>
+              <text x="95" y="68" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">embed_documents()</text>
+
+              <rect x="10" y="105" width="170" height="65" rx="12" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="95" y="133" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">User Query</text>
+              <text x="95" y="153" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">embed_query()</text>
+
+              <line x1="180" y1="52" x2="245" y2="85" stroke="var(--primary)" stroke-width="2"/>
+              <line x1="180" y1="138" x2="245" y2="105" stroke="var(--secondary)" stroke-width="2"/>
+
+              <rect x="248" y="45" width="180" height="100" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="338" y="82" text-anchor="middle" fill="var(--on-primary-container)" font-size="13" font-weight="700">cosine_similarity()</text>
+              <text x="338" y="104" text-anchor="middle" fill="var(--on-primary-container)" font-size="11">Requires 2D inputs:</text>
+              <text x="338" y="122" text-anchor="middle" fill="var(--on-primary-container)" font-size="11">[query_vec], doc_vecs</text>
+
+              <line x1="428" y1="95" x2="478" y2="95" stroke="var(--primary)" stroke-width="2"/>
+              <polygon points="478,90 488,95 478,100" fill="var(--primary)"/>
+
+              <rect x="490" y="45" width="150" height="100" rx="14" fill="var(--purple-container)" stroke="var(--purple)" stroke-width="1.5"/>
+              <text x="565" y="82" text-anchor="middle" fill="var(--on-purple-container)" font-size="13" font-weight="700">enumerate + sort</text>
+              <text x="565" y="104" text-anchor="middle" fill="var(--on-purple-container)" font-size="11">Keep original index</text>
+              <text x="565" y="122" text-anchor="middle" fill="var(--on-purple-container)" font-size="11">Pick highest [-1]</text>
+
+              <line x1="640" y1="95" x2="680" y2="95" stroke="var(--positive)" stroke-width="2"/>
+              <polygon points="680,90 690,95 680,100" fill="var(--positive)"/>
+
+              <rect x="692" y="45" width="118" height="100" rx="14" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="1.5"/>
+              <text x="751" y="86" text-anchor="middle" fill="var(--on-positive-container)" font-size="13" font-weight="700">Top Match</text>
+              <text x="751" y="108" text-anchor="middle" fill="var(--on-positive-container)" font-size="11">documents[idx]</text>
+              <text x="751" y="126" text-anchor="middle" fill="var(--on-positive-container)" font-size="11">+ Score</text>
+            </svg>
+          </div>
+        `,
+        bodyHtml: `
+          <div class="note-prose">
+            <p>Let's combine everything to build a real semantic search app over 5 cricketer bios!</p>
+            <h4>Step-by-Step Breakdown</h4>
+            <ol>
+              <li>Create 300-dimensional embeddings for all 5 documents using <code class="inline-code">embed_documents()</code>.</li>
+              <li>Create a 300-dimensional embedding for the user's question using <code class="inline-code">embed_query()</code>.</li>
+              <li>Compute <code class="inline-code">cosine_similarity([query_embedding], doc_embeddings)[0]</code>. <strong>Gotcha:</strong> <code class="inline-code">cosine_similarity</code> requires <strong>2D lists</strong> for both arguments, so wrap <code class="inline-code">query_embedding</code> in <code class="inline-code">[...]</code>!</li>
+              <li>Use <code class="inline-code">enumerate(scores)</code> to pair each score with its document index (<code class="inline-code">(0, 0.66)</code>, <code class="inline-code">(1, 0.34)</code>, etc.) so sorting doesn't lose which document each score belongs to.</li>
+              <li>Sort by score (<code class="inline-code">key=lambda x: x[1]</code>) and grab the last item <code class="inline-code">[-1]</code> for the highest match!</li>
+            </ol>
+            <div class="warning-callout">
+              <span class="analogy-label">Scaling to Production RAG &amp; Vector Databases</span>
+              Re-computing <code class="inline-code">embed_documents()</code> every time a user searches is slow and costly! In real RAG apps, you embed documents <strong>once</strong> and store those vectors in a <strong>Vector Database</strong>. At query time, you only embed the user's new question on-the-fly and retrieve the top matches.
+            </div>
+          </div>
+        `,
+        codeTitle: `4_document_similarity.py`,
+        code: `from langchain_openai import OpenAIEmbeddings
+from dotenv import load_dotenv
+from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
+
+load_dotenv()
+
+embedding = OpenAIEmbeddings(model='text-embedding-3-large', dimensions=300)
+
+documents = [
+    "Virat Kohli is an Indian cricketer known for his aggressive batting and leadership.",
+    "MS Dhoni is a former Indian captain famous for his calm demeanor and finishing skills.",
+    "Sachin Tendulkar, also known as the 'God of Cricket', holds many batting records.",
+    "Rohit Sharma is known for his elegant batting and record-breaking double centuries.",
+    "Jasprit Bumrah is an Indian fast bowler known for his unorthodox action and yorkers."
+]
+
+query = 'tell me about bumrah'
+
+doc_embeddings = embedding.embed_documents(documents)
+query_embedding = embedding.embed_query(query)
+
+# Both inputs to cosine_similarity must be 2D!
+scores = cosine_similarity([query_embedding], doc_embeddings)[0]
+
+# Pair each score with its original index before sorting
+index, score = sorted(list(enumerate(scores)), key=lambda x: x[1])[-1]
+
+print(query)
+print(documents[index])
+print("similarity score is:", score)`
+      }
+    ];
+
+    const KEY_CONCEPTS_DATA = [
+      {
+        id: `kc-1`,
+        category: `Architecture`,
+        title: `LangChain Model Component`,
+        definition: `A standardized interface in LangChain that unifies communication across diverse AI model providers so your code stays consistent.`,
+        takeaway: `Write against one common API (.invoke, .embed_query) instead of rewriting code for every AI vendor.`
+      },
+      {
+        id: `kc-2`,
+        category: `Architecture`,
+        title: `The .invoke() Method`,
+        definition: `The core execution method shared across LangChain Models, Prompts, Chains, and Runnables to send input and receive output.`,
+        takeaway: `Whether calling GPT-4, Claude, Gemini, or TinyLlama, model.invoke("...") triggers the request.`
+      },
+      {
+        id: `kc-3`,
+        category: `Chat Models`,
+        title: `BaseLLM vs. BaseChatModel`,
+        definition: `Legacy LLMs take a raw string and return a raw string without roles; Chat Models process message sequences with System, User, and AI role awareness.`,
+        takeaway: `Always prefer Chat Models (ChatOpenAI, ChatAnthropic, ChatGoogleGenerativeAI) for new applications.`
+      },
+      {
+        id: `kc-4`,
+        category: `Chat Models`,
+        title: `AIMessage & result.content`,
+        definition: `Chat Models return an AIMessage object containing both the text answer (.content) and metadata like prompt/completion token counts.`,
+        takeaway: `Always access result.content when you only want the clean text reply.`
+      },
+      {
+        id: `kc-5`,
+        category: `Chat Models`,
+        title: `Temperature (0.0 – 2.0)`,
+        definition: `Hyperparameter controlling output randomness. Low values (0–0.3) are deterministic; high values (0.9–1.5+) are creative and diverse.`,
+        takeaway: `Use 0–0.3 for code/math; 0.5–0.7 for Q&A; 0.9–1.2+ for stories/poems.`
+      },
+      {
+        id: `kc-6`,
+        category: `Chat Models`,
+        title: `max_completion_tokens`,
+        definition: `Caps the maximum number of tokens (roughly words) a Chat Model can generate in its response.`,
+        takeaway: `Essential cost-control guardrail since paid APIs bill per 1 million tokens.`
+      },
+      {
+        id: `kc-7`,
+        category: `Open Source`,
+        title: `HuggingFaceEndpoint vs. HuggingFacePipeline`,
+        definition: `HuggingFaceEndpoint hits models hosted on Hugging Face servers via API; HuggingFacePipeline downloads weights locally to run on your CPU/GPU.`,
+        takeaway: `Use Endpoint on light laptops; use Pipeline when privacy/offline execution is required and hardware allows.`
+      },
+      {
+        id: `kc-8`,
+        category: `Open Source`,
+        title: `RLHF Refinement Gap`,
+        definition: `Reinforcement Learning from Human Feedback. Proprietary models undergo extensive RLHF, often making their out-of-the-box responses more polished than raw open-source models.`,
+        takeaway: `Open-source gives full privacy and control, though you may need fine-tuning to match closed-source polish.`
+      },
+      {
+        id: `kc-9`,
+        category: `Embeddings`,
+        title: `embed_query() vs. embed_documents()`,
+        definition: `embed_query() takes 1 string and returns a 1D vector; embed_documents() takes a list of strings and returns a 2D list of vectors.`,
+        takeaway: `Use embed_documents() to index knowledge bases and embed_query() for incoming user searches.`
+      },
+      {
+        id: `kc-10`,
+        category: `Embeddings`,
+        title: `Vector Dimensions Trade-off`,
+        definition: `OpenAI text-embedding-3-large defaults to 3072 dims (small: 1536), while local all-MiniLM-L6-v2 outputs 384 dims. Passing dimensions=32 shrinks vector size.`,
+        takeaway: `More dimensions capture deeper contextual nuance; fewer dimensions save money and memory.`
+      },
+      {
+        id: `kc-11`,
+        category: `Embeddings`,
+        title: `Cosine Similarity`,
+        definition: `Mathematical measure of the angle between two embedding vectors; higher scores mean closer semantic meaning regardless of exact keyword overlap.`,
+        takeaway: `sklearn's cosine_similarity() requires both inputs to be 2D lists: [query_vec] and doc_vecs.`
+      },
+      {
+        id: `kc-12`,
+        category: `Embeddings`,
+        title: `Vector Database & RAG`,
+        definition: `Specialized database that stores pre-computed document embeddings so semantic search doesn't re-embed your entire dataset on every query.`,
+        takeaway: `Embed documents once into a Vector DB; embed only the user's query on-the-fly during Retrieval.`
+      }
+    ];
+
+    const FLASHCARDS_DATA = [
+      { id: `fc-1`, cat: `Architecture`, q: `What core problem does LangChain's Model Component solve?`, a: `Every AI provider has a different API and behavior. LangChain's Model Component acts as a common, standardized interface so your code works consistently across providers.` },
+      { id: `fc-2`, cat: `Architecture`, q: `What are the two main model categories in LangChain, and what does each output?`, a: `1) Language Models: take text in and return text out (for chatbots/generation). 2) Embedding Models: take text in and return vectors of numbers out (for semantic search & RAG).` },
+      { id: `fc-3`, cat: `Chat Models`, q: `How do legacy LLMs (BaseLLM) differ from Chat Models (BaseChatModel)?`, a: `LLMs take a plain string, return a plain string, and have no memory or roles. Chat Models take message sequences, support conversation history & System/User/AI roles, and are fine-tuned on chat datasets.` },
+      { id: `fc-4`, cat: `Chat Models`, q: `What happens when you call .invoke() on ChatOpenAI, and how do you extract just the text?`, a: `It returns an AIMessage object containing the answer plus token usage metadata. Access result.content to extract the plain text reply.` },
+      { id: `fc-5`, cat: `Parameters`, q: `What temperature range should you choose for coding/math vs. storytelling/poems?`, a: `Use 0.0–0.3 for deterministic, factual tasks (code/math); use 0.5–0.7 for general Q&A; use 0.9–1.5+ for creative writing and brainstorming.` },
+      { id: `fc-6`, cat: `Parameters`, q: `Why is max_completion_tokens important in closed-source Chat Models?`, a: `It caps the maximum output tokens (roughly words) returned by the model, helping control response length and API billing (which is charged per 1M tokens).` },
+      { id: `fc-7`, cat: `Providers`, q: `Which three classes connect to OpenAI, Anthropic Claude, and Google Gemini Chat Models?`, a: `ChatOpenAI (langchain_openai), ChatAnthropic (langchain_anthropic), and ChatGoogleGenerativeAI (langchain_google_genai). All share .invoke() and .content.` },
+      { id: `fc-8`, cat: `Setup`, q: `How should API keys be stored and loaded in a LangChain Python project?`, a: `Store exact variable names (OPENAI_API_KEY, ANTHROPIC_API_KEY, GOOGLE_API_KEY) inside a .env file and load them with load_dotenv() from python-dotenv.` },
+      { id: `fc-9`, cat: `Open Source`, q: `Name 4 advantages of Open-Source Models over Closed-Source APIs.`, a: `1) Zero per-token API fees when run locally, 2) Full data privacy (data never leaves your machine), 3) Full control & custom fine-tuning, 4) Flexible self-hosted/cloud deployment.` },
+      { id: `fc-10`, cat: `Open Source`, q: `Contrast HuggingFaceEndpoint vs. HuggingFacePipeline.`, a: `HuggingFaceEndpoint calls models remotely via Hugging Face's Inference API. HuggingFacePipeline.from_model_id() downloads the model weights locally and runs them on your machine.` },
+      { id: `fc-11`, cat: `Open Source`, q: `What are 3 major drawbacks of running open-source models locally, and how do you move the cache path?`, a: `Drawbacks: heavy GPU/RAM requirements, setup complexity, and less RLHF refinement. Redirect cache with os.environ['HF_HOME'] = 'D:/huggingface_cache'.` },
+      { id: `fc-12`, cat: `Embeddings`, q: `What is the difference between embed_query() and embed_documents()?`, a: `embed_query() embeds a single string and returns a 1D vector list. embed_documents() embeds a list of strings in batch and returns a 2D list of vectors.` },
+      { id: `fc-13`, cat: `Embeddings`, q: `Compare text-embedding-3-large vs. sentence-transformers/all-MiniLM-L6-v2.`, a: `text-embedding-3-large is a paid OpenAI model defaulting to 3072 dims (customizable via dimensions=). all-MiniLM-L6-v2 is a ~90MB free local Hugging Face model outputting 384 dims.` },
+      { id: `fc-14`, cat: `RAG & Search`, q: `In document similarity search, why do we wrap scores in enumerate() before sorted() and store vectors in a Vector DB?`, a: `enumerate() preserves each document's original index while sorting by score (grab [-1] for highest). Vector DBs store document embeddings once so you don't pay to re-embed them on every query.` }
+    ];
+
+    const INTERVIEW_DATA = [
+      {
+        id: `iq-1`, level: `Beginner`,
+        q: `Why do we use LangChain's Model component instead of calling the OpenAI or Anthropic Python SDKs directly?`,
+        a: `Every AI provider designs its SDK differently—method names, message formats, and response fields vary. LangChain provides a standardized interface (like .invoke() and .content across ChatOpenAI, ChatAnthropic, and ChatGoogleGenerativeAI), allowing you to switch providers by changing only the import and model instantiation.`
+      },
+      {
+        id: `iq-2`, level: `Beginner`,
+        q: `Explain the difference between Language Models and Embedding Models in LangChain with real-world applications.`,
+        a: `Language Models accept text and generate text back—powering chatbots, summarizers, Q&A tools, and coding assistants. Embedding Models accept text and output a vector of numbers capturing contextual meaning—powering semantic search and RAG (Retrieval-Augmented Generation) apps where users query private documents.`
+      },
+      {
+        id: `iq-3`, level: `Beginner`,
+        q: `Why are legacy LLM classes deprecated in favor of Chat Models in modern LangChain?`,
+        a: `1) Legacy LLMs (BaseLLM) only accept and return plain strings, whereas Chat Models (BaseChatModel) handle multi-turn message sequences. 2) Chat Models support conversation history/memory. 3) Chat Models have role awareness (System, User, AI), allowing persona prompting like "You are a qualified doctor."`
+      },
+      {
+        id: `iq-4`, level: `Beginner`,
+        q: `What does ChatOpenAI.invoke() return, and how is it different from OpenAI.invoke()?`,
+        a: `Legacy OpenAI.invoke() returns a plain Python string directly. ChatOpenAI.invoke() returns a structured AIMessage object containing the response text inside result.content alongside rich metadata such as prompt tokens, completion tokens, total tokens, and response metadata.`
+      },
+      {
+        id: `iq-5`, level: `Intermediate`,
+        q: `How does the temperature parameter work, and what values would you configure for a SQL code generator vs. a creative story writer?`,
+        a: `Temperature (0.0 to ~2.0) controls randomness vs. determinism. For a SQL code generator (where accuracy and repeatability matter), set temperature between 0.0 and 0.3. For a creative story writer or poem generator, set it around 0.9 to 1.5 for diverse, imaginative phrasing.`
+      },
+      {
+        id: `iq-6`, level: `Intermediate`,
+        q: `How do you securely manage API keys across OpenAI, Anthropic, Google, and Hugging Face in LangChain?`,
+        a: `Store keys inside a .env file using exact expected variable names (OPENAI_API_KEY, ANTHROPIC_API_KEY, GOOGLE_API_KEY, HUGGINGFACEHUB_API_TOKEN), never hardcoded in .py files. Call load_dotenv() from python-dotenv at the top of your script so LangChain classes automatically pick them up.`
+      },
+      {
+        id: `iq-7`, level: `Intermediate`,
+        q: `What happens if you misspell OPENAI_API_KEY as MY_OPENAI_KEY in your .env file?`,
+        a: `Even if load_dotenv() runs successfully, ChatOpenAI() and OpenAIEmbeddings() specifically look for the exact environment variable name OPENAI_API_KEY. Misspelling it causes authentication to fail unless you explicitly pass api_key=... in the constructor.`
+      },
+      {
+        id: `iq-8`, level: `Intermediate`,
+        q: `Compare Closed-Source vs. Open-Source AI models across Cost, Privacy, Control, and Output Refinement.`,
+        a: `Closed-source models (GPT-4, Claude, Gemini) charge per token, process data on vendor servers, offer zero infrastructure control, and deliver highly polished answers thanks to heavy RLHF fine-tuning. Open-source models (LLaMA, Mistral, TinyLlama) are free to run locally, keep confidential data 100% private, allow full fine-tuning/deployment control, but often require strong GPUs and extra fine-tuning to match closed-source polish.`
+      },
+      {
+        id: `iq-9`, level: `Advanced`,
+        q: `Contrast HuggingFaceEndpoint and HuggingFacePipeline. When would you choose each?`,
+        a: `HuggingFaceEndpoint calls an open-source model hosted on Hugging Face's servers via their Inference API—ideal for low-spec laptops or rapid prototyping. HuggingFacePipeline.from_model_id() downloads model weights and tokenizers to run locally—ideal for offline environments, strict data privacy, and custom hardware control.`
+      },
+      {
+        id: `iq-10`, level: `Advanced`,
+        q: `What hardware and storage bottlenecks appear when running HuggingFacePipeline locally, and how do you customize the download directory?`,
+        a: `Even small models like TinyLlama-1.1B (~300–500MB+) consume significant RAM and can take ~10 minutes per inference on an 8GB CPU-only laptop, freezing the system; larger models require dedicated GPUs. By default, files cache on the C: drive; you can redirect them by setting os.environ['HF_HOME'] = 'D:/huggingface_cache' before loading.`
+      },
+      {
+        id: `iq-11`, level: `Advanced`,
+        q: `Explain embed_query() vs. embed_documents() and the trade-off behind the dimensions parameter in OpenAIEmbeddings.`,
+        a: `embed_query() encodes a single query string into a 1D float vector; embed_documents() batch-encodes a list of strings into a 2D list of vectors. In text-embedding-3-large (default 3072 dims), lowering dimensions (e.g., dimensions=32 or 300) reduces storage and compute overhead at the cost of slightly less semantic granularity.`
+      },
+      {
+        id: `iq-12`, level: `Advanced`,
+        q: `Walk through building a semantic document similarity search engine and explain how you would scale it to a production RAG system.`,
+        a: `Generate doc_embeddings with embed_documents() and query_embedding with embed_query(). Pass 2D lists ([query_embedding], doc_embeddings) to cosine_similarity(). Pair scores with indices via enumerate(scores), sort by score, and pick [-1] for the best match. To scale to production RAG, pre-compute document embeddings once and persist them in a Vector Database instead of re-embedding all documents on every query.`
+      }
+    ];
+
+    const QUIZ_DATA = [
+      // Basic (1-10)
+      {
+        diff: `Basic`,
+        q: `What is the primary role of the Model component in LangChain?`,
+        opts: [`To design front-end UI layouts`, `To provide a common interface to interact with diverse AI models`, `To replace Python virtual environments`, `To compress images and video files`],
+        ans: 1,
+        exp: `Different AI companies expose different APIs. LangChain's Model component provides one unified, common interface to connect with any Language or Embedding model.`
+      },
+      {
+        diff: `Basic`,
+        q: `Which two broad categories of models does LangChain's Model component support?`,
+        opts: [`Vision Models and Audio Models`, `Language Models and Embedding Models`, `SQL Models and Graph Models`, `Training Models and Testing Models`],
+        ans: 1,
+        exp: `LangChain organizes AI models into two core categories: Language Models (text in, text out) and Embedding Models (text in, numeric vectors out).`
+      },
+      {
+        diff: `Basic`,
+        q: `What does a Language Model accept as input and return as output?`,
+        opts: [`Numbers in, numbers out`, `Text in, text out`, `Images in, vectors out`, `CSV in, JSON out`],
+        ans: 1,
+        exp: `Language Models understand input text (like "What is the capital of India?") and generate human-readable text in reply ("New Delhi").`
+      },
+      {
+        diff: `Basic`,
+        q: `What does an Embedding Model output when given a text string?`,
+        opts: [`A formatted HTML webpage`, `A series of numbers (vector) representing the text's context`, `A compressed ZIP file`, `An audio clip`],
+        ans: 1,
+        exp: `Embeddings are vectors (lists of numbers) that mathematically represent the contextual meaning of the input text.`
+      },
+      {
+        diff: `Basic`,
+        q: `Which model category powers semantic search and RAG (chat with your documents) applications?`,
+        opts: [`Legacy LLMs only`, `Embedding Models`, `Image classifiers`, `Compilers`],
+        ans: 1,
+        exp: `Embedding Models convert queries and documents into vectors so semantic search can find the closest matching context for RAG.`
+      },
+      {
+        diff: `Basic`,
+        q: `Between legacy LLMs and Chat Models, which is recommended for new LangChain projects?`,
+        opts: [`Legacy LLMs`, `Chat Models`, `Neither — both are deprecated`, `Only local CSV parsers`],
+        ans: 1,
+        exp: `Legacy LLM support is being phased out in modern LangChain; Chat Models are the recommended standard for new codebases.`
+      },
+      {
+        diff: `Basic`,
+        q: `What input and output format do legacy LLM classes (like OpenAI) use?`,
+        opts: [`Plain text string in, plain text string out`, `2D float array in, 2D float array out`, `Audio stream in, PDF out`, `JSON schema in, binary out`],
+        ans: 0,
+        exp: `Legacy LLMs take a single plain-text string and return a single plain-text string, with no built-in role or message structure.`
+      },
+      {
+        diff: `Basic`,
+        q: `Which method is called on a LangChain model object to send a prompt and get a response?`,
+        opts: [`.execute_now()`, `.invoke()`, `.compile()`, `.fit_transform()`],
+        ans: 1,
+        exp: `.invoke() is the universal method across LangChain Models, Prompts, Chains, and Runnables.`
+      },
+      {
+        diff: `Basic`,
+        q: `Where should API keys be stored in a LangChain Python project?`,
+        opts: [`Hardcoded directly inside main.py`, `Inside a .env file loaded with load_dotenv()`, `Inside requirements.txt`, `In browser cookies`],
+        ans: 1,
+        exp: `Storing secret keys in a .env file and loading them via python-dotenv keeps credentials out of source code.`
+      },
+      {
+        diff: `Basic`,
+        q: `Which command creates a Python virtual environment named venv?`,
+        opts: [`pip install venv`, `python -m venv venv`, `langchain init venv`, `venv --create`],
+        ans: 1,
+        exp: `Running python -m venv venv creates an isolated virtual environment folder named venv in your project.`
+      },
+
+      // Intermediate (11-20)
+      {
+        diff: `Intermediate`,
+        q: `From which base class do ChatOpenAI, ChatAnthropic, and ChatGoogleGenerativeAI inherit?`,
+        opts: [`BaseLLM`, `BaseChatModel`, `BaseVectorStore`, `BaseTokenizer`],
+        ans: 1,
+        exp: `All modern LangChain Chat Models inherit from BaseChatModel, whereas legacy LLMs inherit from BaseLLM.`
+      },
+      {
+        diff: `Intermediate`,
+        q: `How do you extract only the text answer from the object returned by ChatOpenAI.invoke()?`,
+        opts: [`result.text_only()`, `result.content`, `result.raw_string`, `result.decode()`],
+        ans: 1,
+        exp: `Chat Models return an AIMessage object. Accessing result.content extracts the clean answer string.`
+      },
+      {
+        diff: `Intermediate`,
+        q: `What additional information is returned alongside .content in a Chat Model's raw result object?`,
+        opts: [`Only the CPU temperature`, `Metadata such as prompt tokens, completion tokens, and total tokens`, `The user's IP address`, `A compiled binary executable`],
+        ans: 1,
+        exp: `Printing the raw result shows content plus response_metadata and token usage statistics (prompt, completion, and total tokens).`
+      },
+      {
+        diff: `Intermediate`,
+        q: `What is the effect of setting temperature=0 in ChatOpenAI?`,
+        opts: [`It disables the API key`, `It makes responses deterministic and predictable (ideal for math and code)`, `It forces maximum randomness and creativity`, `It cuts token cost to zero`],
+        ans: 1,
+        exp: `Lower temperatures (0.0–0.3) reduce randomness, making outputs focused, factual, and consistent.`
+      },
+      {
+        diff: `Intermediate`,
+        q: `Which temperature range is recommended for creative tasks like writing poems, jokes, or stories?`,
+        opts: [`0.0 to 0.1`, `0.9 to 1.2+`, `-1.0 to 0.0`, `Always exactly 0.0`],
+        ans: 1,
+        exp: `Higher temperature values (0.9–1.2, and 1.5+ for extreme brainstorming) increase diversity and creative variation.`
+      },
+      {
+        diff: `Intermediate`,
+        q: `Why would you pass max_completion_tokens=10 to ChatOpenAI()?`,
+        opts: [`To request at least 10 different poems`, `To restrict the output to at most 10 tokens and control API token costs`, `To allocate 10 CPU cores`, `To wait 10 seconds before responding`],
+        ans: 1,
+        exp: `Closed-source APIs bill per 1M tokens. Capping max_completion_tokens limits output length and prevents runaway token charges.`
+      },
+      {
+        diff: `Intermediate`,
+        q: `Which package and class are used to call Anthropic's Claude 3.5 Sonnet in LangChain?`,
+        opts: [`AnthropicLLM from openai`, `ChatAnthropic from langchain_anthropic`, `ClaudeModel from langchain_google_genai`, `ChatClaude from transformers`],
+        ans: 1,
+        exp: `LangChain uses ChatAnthropic imported from the langchain_anthropic integration package.`
+      },
+      {
+        diff: `Intermediate`,
+        q: `Which package and class are used to call Google's Gemini 1.5 Pro in LangChain?`,
+        opts: [`ChatGoogleGenerativeAI from langchain_google_genai`, `GeminiLLM from langchain_openai`, `GoogleChat from huggingface_hub`, `ChatVertexOnly from sklearn`],
+        ans: 0,
+        exp: `You import ChatGoogleGenerativeAI from langchain_google_genai and pass model='gemini-1.5-pro'.`
+      },
+      {
+        diff: `Intermediate`,
+        q: `Why are locally run open-source models often preferred for confidential enterprise documents?`,
+        opts: [`They require no electricity`, `Data is processed on your own machine and never sent to external provider servers`, `They always have infinite context windows`, `They automatically delete all databases`],
+        ans: 1,
+        exp: `Closed-source APIs send your text to external servers. Running open-source models locally guarantees 100% data privacy.`
+      },
+      {
+        diff: `Intermediate`,
+        q: `What happens when you use ChatHuggingFace with HuggingFaceEndpoint?`,
+        opts: [`The entire model is downloaded onto your SSD`, `LangChain communicates with the model on Hugging Face's servers via their Inference API`, `It converts the model into a SQL table`, `It charges your OpenAI balance`],
+        ans: 1,
+        exp: `HuggingFaceEndpoint hits Hugging Face's hosted Inference API remotely without downloading large model files to your machine.`
+      },
+
+      // Advanced (21-30)
+      {
+        diff: `Advanced`,
+        q: `Which class downloads an open-source model from Hugging Face and runs it locally on your machine?`,
+        opts: [`HuggingFaceEndpoint`, `HuggingFacePipeline (via .from_model_id())`, `OpenAIEmbeddings`, `ChatAnthropic`],
+        ans: 1,
+        exp: `HuggingFacePipeline.from_model_id() downloads the model weights and tokenizer locally and executes inference on your CPU/GPU.`
+      },
+      {
+        diff: `Advanced`,
+        q: `How do you pass temperature and max_new_tokens when configuring HuggingFacePipeline.from_model_id()?`,
+        opts: [`As a JSON string inside repo_id`, `Inside the pipeline_kwargs dictionary`, `Inside load_dotenv()`, `Inside cosine_similarity()`],
+        ans: 1,
+        exp: `HuggingFacePipeline.from_model_id() accepts a pipeline_kwargs dict such as dict(temperature=0.5, max_new_tokens=100).`
+      },
+      {
+        diff: `Advanced`,
+        q: `Why can raw open-source models feel slightly less refined than frontier closed-source models on conversational tasks?`,
+        opts: [`They lack Python support`, `They typically undergo less RLHF (Reinforcement Learning from Human Feedback) fine-tuning`, `They cannot output English text`, `They ignore .invoke()`],
+        ans: 1,
+        exp: `Proprietary labs invest heavily in RLHF alignment; open-source models may need domain fine-tuning to match that conversational polish.`
+      },
+      {
+        diff: `Advanced`,
+        q: `How can you redirect Hugging Face's local model download cache from the C: drive to the D: drive?`,
+        opts: [`Set os.environ['HF_HOME'] = 'D:/huggingface_cache'`, `Rename requirements.txt`, `Pass drive='D' to .invoke()`, `Set temperature=0`],
+        ans: 0,
+        exp: `Setting the HF_HOME environment variable tells Hugging Face where to download and cache model weights and tokenizers.`
+      },
+      {
+        diff: `Advanced`,
+        q: `In OpenAIEmbeddings(model='text-embedding-3-large', dimensions=32), what does dimensions=32 do?`,
+        opts: [`Limits the input sentence to 32 characters`, `Returns a 32-number vector instead of the default 3072, lowering cost at the expense of less nuance`, `Creates 32 separate files`, `Sets the temperature to 32`],
+        ans: 1,
+        exp: `Customizing dimensions lets you trade off contextual richness (larger vectors) against smaller storage and lower compute costs.`
+      },
+      {
+        diff: `Advanced`,
+        q: `How do embed_query() and embed_documents() differ in their inputs and outputs?`,
+        opts: [`embed_query() takes 1 string and returns a 1D list; embed_documents() takes a list of strings and returns a 2D list`, `Both return plain English sentences`, `embed_documents() only accepts 1 word`, `embed_query() deletes the documents`],
+        ans: 0,
+        exp: `embed_query() embeds a single query into a 1D vector, whereas embed_documents() batch-embeds multiple texts into a 2D list of vectors.`
+      },
+      {
+        diff: `Advanced`,
+        q: `What are the default vector dimensions of text-embedding-3-large versus sentence-transformers/all-MiniLM-L6-v2?`,
+        opts: [`32 vs. 64`, `3072 vs. 384`, `100 vs. 1000`, `1536 vs. 3072`],
+        ans: 1,
+        exp: `OpenAI's text-embedding-3-large defaults to 3072 dimensions (small is 1536), while local all-MiniLM-L6-v2 outputs 384 dimensions.`
+      },
+      {
+        diff: `Advanced`,
+        q: `When calling sklearn's cosine_similarity(A, B) between a single query vector and document vectors, why must you pass [query_embedding]?`,
+        opts: [`To convert numbers into strings`, `Because cosine_similarity requires both arguments to be 2D lists/arrays`, `To double the score`, `To sort the array automatically`],
+        ans: 1,
+        exp: `query_embedding is a 1D list from embed_query(), while doc_embeddings is already 2D. Wrapping [query_embedding] makes it 2D as required by scikit-learn.`
+      },
+      {
+        diff: `Advanced`,
+        q: `Why does the similarity search script wrap cosine scores in enumerate() before calling sorted()?`,
+        opts: [`To round all floats to integers`, `To keep track of each document's original index position after sorting by score`, `To download Hugging Face models faster`, `To load the .env file`],
+        ans: 1,
+        exp: `Sorting raw scores loses which document produced which score. enumerate() creates (index, score) pairs so documents[index] retrieves the winning match.`
+      },
+      {
+        diff: `Advanced`,
+        q: `In a production RAG application, why shouldn't you run embed_documents() on all files every time a user asks a question?`,
+        opts: [`Because embed_documents() only works once per week`, `It is slow and costly; documents should be embedded once and stored in a Vector Database`, `Because Vector Databases cannot store numbers`, `Because .invoke() deletes embeddings`],
+        ans: 1,
+        exp: `Pre-computing document embeddings into a Vector Database allows fast, cheap retrieval where only the incoming user query is embedded on-the-fly.`
+      }
+    ];
+
+    const CRICKETER_DOCS = [
+      {
+        name: `Virat Kohli`,
+        text: `Virat Kohli is an Indian cricketer known for his aggressive batting and leadership.`,
+        keywords: [`virat`, `kohli`, `aggressive`, `batting`, `leadership`, `chase`, `king`]
+      },
+      {
+        name: `MS Dhoni`,
+        text: `MS Dhoni is a former Indian captain famous for his calm demeanor and finishing skills.`,
+        keywords: [`dhoni`, `ms`, `mahendra`, `captain`, `cool`, `calm`, `finisher`, `wicketkeeper`, `csk`]
+      },
+      {
+        name: `Sachin Tendulkar`,
+        text: `Sachin Tendulkar, also known as the 'God of Cricket', holds many batting records.`,
+        keywords: [`sachin`, `tendulkar`, `god`, `cricket`, `records`, `centuries`, `master`, `blaster`]
+      },
+      {
+        name: `Rohit Sharma`,
+        text: `Rohit Sharma is known for his elegant batting and record-breaking double centuries.`,
+        keywords: [`rohit`, `sharma`, `hitman`, `elegant`, `sixes`, `double`, `centuries`, `264`]
+      },
+      {
+        name: `Jasprit Bumrah`,
+        text: `Jasprit Bumrah is an Indian fast bowler known for his unorthodox action and yorkers.`,
+        keywords: [`jasprit`, `bumrah`, `fast`, `bowler`, `bowling`, `yorker`, `yorkers`, `pace`, `action`]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE (Persisted via notebookAppApi)
+    // =========================================================================
+    let appState = {
+      theme: `light`,
+      sidebarCollapsed: false,
+      activeView: `all`,
+      expandedModules: [`mod-1`],
+      completedTopics: [],
+      bookmarks: [],
+      quizAnswers: {},
+      quizFilter: `all`,
+      interviewFilter: `all`,
+      conceptFilter: `all`,
+      flashcardOrder: FLASHCARDS_DATA.map((_, i) => i),
+      flashcardIdx: 0,
+      knownCards: [],
+      bookmarksOpen: false
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in non-host environments
+        }
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 3. THEME & SIDEBAR CONTROLS
+    // =========================================================================
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const labelEl = document.getElementById(`theme-label`);
+      const iconEl = document.getElementById(`theme-icon`);
+      if (labelEl) {
+        labelEl.textContent = appState.theme === `dark` ? `Light Mode` : `Dark Mode`;
+      }
+      if (iconEl) {
+        iconEl.setAttribute(`data-lucide`, appState.theme === `dark` ? `sun` : `moon`);
+      }
+      refreshIcons();
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      saveState();
+    }
+
+    function toggleSidebar() {
+      const shell = document.getElementById(`app-shell`);
+      if (!shell) return;
+      if (window.innerWidth <= 960) {
+        shell.classList.toggle(`mobile-sidebar-open`);
+      } else {
+        appState.sidebarCollapsed = !appState.sidebarCollapsed;
+        shell.classList.toggle(`sidebar-collapsed`, appState.sidebarCollapsed);
+        saveState();
+      }
+    }
+
+    function closeMobileSidebar() {
+      const shell = document.getElementById(`app-shell`);
+      if (shell) shell.classList.remove(`mobile-sidebar-open`);
+    }
+
+    // =========================================================================
+    // 4. PROGRESS & KPI RENDERING
+    // =========================================================================
+    function updateProgressUI() {
+      const totalMods = MODULES_DATA.length;
+      const doneCount = appState.completedTopics.length;
+      const pct = Math.round((doneCount / totalMods) * 100);
+
+      const sidebarPct = document.getElementById(`sidebar-pct`);
+      const sidebarFill = document.getElementById(`sidebar-progress-fill`);
+      const sidebarAria = document.getElementById(`sidebar-progress-aria`);
+      const sidebarDone = document.getElementById(`sidebar-done-count`);
+      const sidebarBm = document.getElementById(`sidebar-bm-count`);
+      const topBmLabel = document.getElementById(`top-bm-label`);
+
+      if (sidebarPct) sidebarPct.textContent = `${pct}%`;
+      if (sidebarFill) sidebarFill.style.width = `${pct}%`;
+      if (sidebarAria) sidebarAria.setAttribute(`aria-valuenow`, String(pct));
+      if (sidebarDone) sidebarDone.textContent = `${doneCount} of ${totalMods} modules done`;
+      if (sidebarBm) sidebarBm.textContent = `${appState.bookmarks.length} saved`;
+      if (topBmLabel) topBmLabel.textContent = `Bookmarks (${appState.bookmarks.length})`;
+
+      const kpiModules = document.getElementById(`kpi-modules`);
+      const kpiModulesSub = document.getElementById(`kpi-modules-sub`);
+      if (kpiModules) kpiModules.textContent = `${doneCount} / ${totalMods}`;
+      if (kpiModulesSub) kpiModulesSub.textContent = pct === 100 ? `All modules completed!` : `${pct}% curriculum complete`;
+
+      let correctCount = 0;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      Object.keys(appState.quizAnswers).forEach((qIdxStr) => {
+        const idx = Number(qIdxStr);
+        if (QUIZ_DATA[idx] && appState.quizAnswers[qIdxStr] === QUIZ_DATA[idx].ans) {
+          correctCount++;
+        }
+      });
+
+      const kpiQuiz = document.getElementById(`kpi-quiz`);
+      const kpiQuizSub = document.getElementById(`kpi-quiz-sub`);
+      const quizBanner = document.getElementById(`quiz-score-banner`);
+      if (kpiQuiz) kpiQuiz.textContent = `${correctCount} / ${QUIZ_DATA.length}`;
+      if (kpiQuizSub) {
+        const acc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+        kpiQuizSub.textContent = `${acc}% accuracy (${answeredCount} answered)`;
+      }
+      if (quizBanner) {
+        quizBanner.textContent = `Score: ${correctCount} / ${QUIZ_DATA.length} (${answeredCount} answered)`;
+      }
+
+      const kpiCards = document.getElementById(`kpi-cards`);
+      if (kpiCards) kpiCards.textContent = `${appState.knownCards.length} / ${FLASHCARDS_DATA.length}`;
+
+      const kpiBookmarks = document.getElementById(`kpi-bookmarks`);
+      if (kpiBookmarks) kpiBookmarks.textContent = String(appState.bookmarks.length);
+
+      renderSidebarLinks();
+    }
+
+    function renderSidebarLinks() {
+      const container = document.getElementById(`sidebar-module-links`);
+      if (!container) return;
+      container.innerHTML = MODULES_DATA.map((mod) => {
+        const isDone = appState.completedTopics.includes(mod.id);
+        const isBm = appState.bookmarks.includes(mod.id);
+        return `
+          <button type="button" class="nav-btn" onclick="jumpToModule('${mod.id}')">
+            <span class="nav-btn-left">
+              <span style="font-family: var(--font-label); font-size:0.75rem; color: var(--primary);">${mod.num}</span>
+              <span class="nav-btn-text">${mod.title}</span>
+            </span>
+            <span class="nav-status-icons">
+              ${isBm ? `<span class="status-dot-bm" title="Bookmarked"><i data-lucide="bookmark" style="width:14px;height:14px;"></i></span>` : ``}
+              ${isDone ? `<span class="status-dot-done" title="Completed"><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i></span>` : ``}
+            </span>
+          </button>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 5. VIEW SWITCHING & NAVIGATION
+    // =========================================================================
+    function switchView(view) {
+      appState.activeView = view;
+      const pills = document.querySelectorAll(`.view-pill[data-view]`);
+      pills.forEach((p) => {
+        p.classList.toggle(`active`, p.getAttribute(`data-view`) === view);
+      });
+
+      const sections = document.querySelectorAll(`.dashboard-section`);
+      sections.forEach((sec) => {
+        const name = sec.getAttribute(`data-section`);
+        const show = view === `all` || view === name;
+        sec.classList.toggle(`hidden`, !show);
+      });
+
+      if (view !== `all`) {
+        const target = document.getElementById(`section-${view}`);
+        if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      closeMobileSidebar();
+      saveState();
+    }
+
+    function jumpToModule(modId) {
+      if (appState.activeView !== `all` && appState.activeView !== `modules`) {
+        switchView(`modules`);
+      }
+      if (!appState.expandedModules.includes(modId)) {
+        appState.expandedModules.push(modId);
+        renderModules();
+      }
+      const el = document.getElementById(`card-${modId}`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      closeMobileSidebar();
+      saveState();
+    }
+
+    // =========================================================================
+    // 6. MODULES RENDERING & INTERACTIONS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function renderModules() {
+      const container = document.getElementById(`modules-container`);
+      if (!container) return;
+
+      container.innerHTML = MODULES_DATA.map((mod) => {
+        const isDone = appState.completedTopics.includes(mod.id);
+        const isBm = appState.bookmarks.includes(mod.id);
+        const isExp = appState.expandedModules.includes(mod.id);
+        return `
+          <article class="module-card ${isDone ? `completed` : ``} ${isExp ? `expanded` : ``}" id="card-${mod.id}">
+            <div class="module-header" onclick="toggleModuleExpand('${mod.id}')">
+              <div class="module-title-block">
+                <div class="module-num">${mod.num}</div>
+                <div>
+                  <h3 class="module-name">${mod.title}</h3>
+                  <div class="module-tagline">${mod.tagline}</div>
+                </div>
+              </div>
+              <div class="module-controls" onclick="event.stopPropagation()">
+                <button type="button" class="complete-toggle ${isDone ? `is-done` : ``}" onclick="toggleModuleComplete('${mod.id}')">
+                  <i data-lucide="${isDone ? `check-circle-2` : `circle`}" style="width:16px;height:16px;"></i>
+                  <span>${isDone ? `Completed` : `Mark Complete`}</span>
+                </button>
+                <button type="button" class="bookmark-btn ${isBm ? `is-bookmarked` : ``}" onclick="toggleBookmark('${mod.id}')" aria-label="Bookmark ${mod.title}">
+                  <i data-lucide="bookmark" style="width:16px;height:16px;"></i>
+                  <span>${isBm ? `Saved` : `Save`}</span>
+                </button>
+                <button type="button" class="expand-chevron" onclick="toggleModuleExpand('${mod.id}')" aria-expanded="${isExp}" aria-label="Toggle module content">
+                  <i data-lucide="chevron-down"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="module-body">
+              <div class="analogy-callout">
+                <span class="analogy-label">Everyday Analogy</span>
+                ${mod.analogy}
+              </div>
+
+              ${mod.diagramSvg}
+              ${mod.bodyHtml}
+
+              <div class="code-box">
+                <div class="code-box-head">
+                  <span class="code-filename">${mod.codeTitle}</span>
+                  <button type="button" class="copy-code-btn" onclick="copyCodeSnippet(this, '${mod.id}')">
+                    <i data-lucide="copy" style="width:14px;height:14px;"></i>
+                    <span>Copy Code</span>
+                  </button>
+                </div>
+                <pre><code id="code-${mod.id}">${escapeHtml(mod.code)}</code></pre>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function toggleModuleExpand(modId) {
+      const idx = appState.expandedModules.indexOf(modId);
+      if (idx === -1) {
+        appState.expandedModules.push(modId);
+      } else {
+        appState.expandedModules.splice(idx, 1);
+      }
+      renderModules();
+      saveState();
+    }
+
+    function setAllModulesExpanded(expand) {
+      appState.expandedModules = expand ? MODULES_DATA.map((m) => m.id) : [];
+      renderModules();
+      saveState();
+    }
+
+    function toggleModuleComplete(modId) {
+      const idx = appState.completedTopics.indexOf(modId);
+      if (idx === -1) {
+        appState.completedTopics.push(modId);
+      } else {
+        appState.completedTopics.splice(idx, 1);
+      }
+      renderModules();
+      updateProgressUI();
+      saveState();
+    }
+
+    function toggleBookmark(itemId) {
+      const idx = appState.bookmarks.indexOf(itemId);
+      if (idx === -1) {
+        appState.bookmarks.push(itemId);
+      } else {
+        appState.bookmarks.splice(idx, 1);
+      }
+      renderModules();
+      renderConcepts();
+      updateProgressUI();
+      if (appState.bookmarksOpen) renderBookmarksPanel();
+      saveState();
+    }
+
+    function copyCodeSnippet(btn, modId) {
+      const codeEl = document.getElementById(`code-${modId}`);
+      if (!codeEl) return;
+      const text = codeEl.textContent || ``;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      const span = btn.querySelector(`span`);
+      if (span) {
+        span.textContent = `Copied!`;
+        setTimeout(() => {
+          span.textContent = `Copy Code`;
+        }, 1600);
+      }
+    }
+
+    // =========================================================================
+    // 7. KEY CONCEPTS
+    // =========================================================================
+    function filterConcepts(cat, btnEl) {
+      appState.conceptFilter = cat;
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.view-pill`).forEach((b) => b.classList.remove(`active`));
+        btnEl.classList.add(`active`);
+      }
+      renderConcepts();
+    }
+
+    function renderConcepts() {
+      const grid = document.getElementById(`concepts-grid`);
+      if (!grid) return;
+
+      const items = appState.conceptFilter === `all`
+        ? KEY_CONCEPTS_DATA
+        : KEY_CONCEPTS_DATA.filter((c) => c.category === appState.conceptFilter);
+
+      grid.innerHTML = items.map((c) => {
+        const isBm = appState.bookmarks.includes(c.id);
+        return `
+          <article class="concept-card" id="card-${c.id}">
+            <div>
+              <div class="concept-top">
+                <span class="chip ${c.category === `Embeddings` ? `purple` : c.category === `Open Source` ? `teal` : ``}">${c.category}</span>
+                <button type="button" class="bookmark-btn ${isBm ? `is-bookmarked` : ``}" onclick="toggleBookmark('${c.id}')" aria-label="Bookmark ${c.title}">
+                  <i data-lucide="bookmark" style="width:15px;height:15px;"></i>
+                </button>
+              </div>
+              <h3 class="concept-title">${c.title}</h3>
+              <p style="margin: var(--space-sm) 0 0 0; color: var(--on-surface-variant); font-size:0.92rem;">${c.definition}</p>
+            </div>
+            <div class="concept-takeaway">
+              <strong>Takeaway:</strong> ${c.takeaway}
+            </div>
+          </article>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE LABS (Dual-input sync + Cosine Similarity)
+    // =========================================================================
+    function syncTempFromSlider(val) {
+      const num = document.getElementById(`temp-num`);
+      if (num) num.value = val;
+      updateTempLab();
+    }
+
+    function syncTempFromNumber(val) {
+      const clamped = Math.max(0, Math.min(2, Number(val) || 0));
+      const slider = document.getElementById(`temp-slider`);
+      if (slider) slider.value = clamped;
+      updateTempLab();
+    }
+
+    function syncTokensFromSlider(val) {
+      const num = document.getElementById(`tokens-num`);
+      if (num) num.value = val;
+      updateTempLab();
+    }
+
+    function syncTokensFromNumber(val) {
+      const clamped = Math.max(10, Math.min(150, Number(val) || 10));
+      const slider = document.getElementById(`tokens-slider`);
+      if (slider) slider.value = clamped;
+      updateTempLab();
+    }
+
+    function updateTempLab() {
+      const tempEl = document.getElementById(`temp-slider`);
+      const tokEl = document.getElementById(`tokens-slider`);
+      const taskEl = document.getElementById(`lab-task-select`);
+      const outEl = document.getElementById(`temp-lab-output`);
+      if (!tempEl || !tokEl || !taskEl || !outEl) return;
+
+      const temp = Number(tempEl.value);
+      const maxTok = Number(tokEl.value);
+      const task = taskEl.value;
+
+      let zoneLabel = `Balanced Q&A`;
+      let zoneChip = `chip`;
+      if (temp <= 0.3) {
+        zoneLabel = `Deterministic & Factual (Best for Math/Code)`;
+        zoneChip = `chip positive`;
+      } else if (temp >= 0.9 && temp < 1.5) {
+        zoneLabel = `Creative & Expressive (Stories/Poems)`;
+        zoneChip = `chip teal`;
+      } else if (temp >= 1.5) {
+        zoneLabel = `High Randomness / Brainstorming`;
+        zoneChip = `chip warning`;
+      }
+
+      const samples = {
+        poem: {
+          low: `Cricket, a game of bat and ball, / Under the sun standing tall. / Cheers echo as wickets fall, / In the sport loved by all. / A sixer's flight captivates us all.`,
+          mid: `Beneath the bright stadium sky, / White leather flashes soaring high. / Two batters sprint between the crease, / While roaring crowds find joyful peace. / Every ball writes history anew.`,
+          high: `Sun-soaked emerald pitch ablaze, / Thunderous willow carves the haze! / Spinners weave a whispering spell, / Stumps shatter like a ringing bell — / Magic spun in twenty-two yards!`
+        },
+        names: {
+          low: `1. Arjun\n2. Ravi\n3. Sanjay\n4. Anil\n5. Prakash`,
+          mid: `1. Aarav\n2. Rohan\n3. Kabir\n4. Vikram\n5. Siddharth`,
+          high: `1. Reyansh\n2. Vihaan\n3. Devansh\n4. Rudra\n5. Kiaan`
+        },
+        code: {
+          low: `def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target: return mid\n        elif arr[mid] < target: lo = mid + 1\n        else: hi = mid - 1\n    return -1`,
+          mid: `Binary search halves a sorted list each step! Pick the middle item: if it's too small, search the right half; if too big, search the left half. Runs in O(log n) time.`,
+          high: `Picture ripping a phonebook in half over and over until one name survives! That's binary search — lightning-fast divide-and-conquer on sorted data.`
+        }
+      };
+
+      const tier = temp <= 0.3 ? `low` : temp < 1.3 ? `mid` : `high`;
+      const fullText = samples[task][tier];
+      const words = fullText.split(` `);
+      const approxWordCap = Math.max(4, Math.round(maxTok * 0.75));
+      const truncated = words.length > approxWordCap
+        ? words.slice(0, approxWordCap).join(` `) + ` … [stopped at ${maxTok} tokens]`
+        : fullText;
+
+      const estCost = ((maxTok / 1000000) * 10).toFixed(6);
+
+      outEl.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+          <span class="${zoneChip}">${zoneLabel}</span>
+          <span style="font-family:var(--font-label); font-size:0.78rem; color:var(--on-surface-variant);">temp=${temp.toFixed(1)} · max_tokens=${maxTok}</span>
+        </div>
+        <div style="background:var(--surface-container-low); border:1px solid var(--outline-variant); border-radius:var(--rounded-md); padding:var(--space-md); white-space:pre-wrap; font-size:0.9rem;">${escapeHtml(truncated)}</div>
+        <div style="font-family:var(--font-label); font-size:0.78rem; color:var(--on-surface-variant);">
+          Estimated output cap cost (at $10 / 1M output tokens): <strong>$${estCost}</strong> per call
+        </div>
+      `;
+    }
+
+    function setSimQuery(q) {
+      const inp = document.getElementById(`sim-query-input`);
+      if (inp) inp.value = q;
+      runSimilarityLab();
+    }
+
+    function runSimilarityLab() {
+      const inp = document.getElementById(`sim-query-input`);
+      const out = document.getElementById(`sim-lab-output`);
+      if (!inp || !out) return;
+
+      const query = (inp.value || ``).toLowerCase().trim();
+      const tokens = query.split(/[^a-z0-9]+/).filter(Boolean);
+
+      const scored = CRICKETER_DOCS.map((doc, idx) => {
+        let score = 0.18 + (idx * 0.01);
+        const docWords = doc.text.toLowerCase();
+        tokens.forEach((t) => {
+          if (doc.keywords.includes(t)) score += 0.24;
+          else if (docWords.includes(t) && t.length > 2) score += 0.15;
+          else if (t === `cricket` || t === `indian`) score += 0.05;
+        });
+        score = Math.min(0.94, Number(score.toFixed(2)));
+        return { idx, name: doc.name, text: doc.text, score };
+      });
+
+      const sortedList = [...scored].sort((a, b) => a.score - b.score);
+      const winner = sortedList[sortedList.length - 1];
+
+      const outElHtml = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+          <span class="chip positive">Top Match (Index ${winner.idx})</span>
+          <span style="font-family:var(--font-label); font-size:0.8rem;">Cosine Score: <strong>${winner.score.toFixed(2)}</strong></span>
+        </div>
+        <div style="background:var(--surface-container-low); border:1px solid var(--positive); border-radius:var(--rounded-md); padding:var(--space-md); font-weight:500;">
+          "${winner.text}"
+        </div>
+        <div style="font-family:var(--font-label); font-size:0.75rem; color:var(--on-surface-variant); margin-top:4px;">
+          enumerate(scores) ➔ sorted(..., key=lambda x: x[1])[-1]
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${scored.map((item) => `
+            <div class="sim-bar-row">
+              <span>[${item.idx}] ${item.name}</span>
+              <div class="sim-bar-track"><div class="sim-bar-fill" style="width:${Math.round(item.score * 100)}%"></div></div>
+              <span style="font-family:var(--font-label); text-align:right;">${item.score.toFixed(2)}</span>
+            </div>
+          `).join(``)}
+        </div>
+      `;
+      out.innerHTML = outElHtml;
+    }
+
+    function updateInterfaceLab() {
+      const sel = document.getElementById(`iface-select`);
+      const out = document.getElementById(`iface-lab-output`);
+      if (!sel || !out) return;
+
+      const specs = {
+        llm: {
+          base: `BaseLLM (Legacy — not recommended for new projects)`,
+          pkg: `from langchain_openai import OpenAI`,
+          envKey: `OPENAI_API_KEY`,
+          modelId: `gpt-3.5-turbo-instruct`,
+          printStmt: `print(result)`,
+          responseObj: `"\\n\\nThe capital of India is New Delhi." (Plain String — no metadata, no memory, no roles)`
+        },
+        chat_openai: {
+          base: `BaseChatModel (Recommended)`,
+          pkg: `from langchain_openai import ChatOpenAI`,
+          envKey: `OPENAI_API_KEY`,
+          modelId: `gpt-4`,
+          printStmt: `print(result.content)`,
+          responseObj: `AIMessage(content="The capital of India is New Delhi.", response_metadata={token_usage: {prompt_tokens: 14, completion_tokens: 8, total_tokens: 22}})`
+        },
+        chat_anthropic: {
+          base: `BaseChatModel (Recommended)`,
+          pkg: `from langchain_anthropic import ChatAnthropic`,
+          envKey: `ANTHROPIC_API_KEY`,
+          modelId: `claude-3-5-sonnet-20241022`,
+          printStmt: `print(result.content)`,
+          responseObj: `AIMessage(content="New Delhi is the capital of India.", response_metadata={model: "claude-3-5-sonnet-20241022", usage: ...})`
+        },
+        chat_google: {
+          base: `BaseChatModel (Recommended)`,
+          pkg: `from langchain_google_genai import ChatGoogleGenerativeAI`,
+          envKey: `GOOGLE_API_KEY`,
+          modelId: `gemini-1.5-pro`,
+          printStmt: `print(result.content)`,
+          responseObj: `AIMessage(content="The capital of India is **New Delhi**.", response_metadata={finish_reason: "STOP"})`
+        },
+        hf_api: {
+          base: `BaseChatModel wrapping HuggingFaceEndpoint`,
+          pkg: `from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint`,
+          envKey: `HUGGINGFACEHUB_API_TOKEN`,
+          modelId: `TinyLlama/TinyLlama-1.1B-Chat-v1.0`,
+          printStmt: `print(result.content)`,
+          responseObj: `AIMessage(content="The capital of India is New Delhi.") — Runs remotely on Hugging Face Inference API`
+        },
+        hf_local: {
+          base: `BaseChatModel wrapping HuggingFacePipeline`,
+          pkg: `from langchain_huggingface import ChatHuggingFace, HuggingFacePipeline`,
+          envKey: `None needed! (Optional HF_HOME for cache path)`,
+          modelId: `TinyLlama/TinyLlama-1.1B-Chat-v1.0`,
+          printStmt: `print(result.content)`,
+          responseObj: `AIMessage(content="<|user|>...<|assistant|>The capital of India is New Delhi...") — Runs 100% offline on local RAM/GPU`
+        }
+      };
+
+      const info = specs[sel.value] || specs.chat_openai;
+      out.innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--space-xs);">
+          <span class="chip">${escapeHtml(info.base)}</span>
+          <span class="chip teal">Key: ${escapeHtml(info.envKey)}</span>
+        </div>
+        <div style="font-family:var(--font-label); font-size:0.8rem; background:var(--code-bg); color:var(--code-text); padding:var(--space-sm) var(--space-md); border-radius:var(--rounded-md); overflow-x:auto;">
+          <div>${escapeHtml(info.pkg)}</div>
+          <div style="color:var(--code-muted); margin-top:4px;">model = "${escapeHtml(info.modelId)}" · ${escapeHtml(info.printStmt)}</div>
+        </div>
+        <div style="background:var(--surface-container-low); border:1px solid var(--outline-variant); border-radius:var(--rounded-md); padding:var(--space-md); font-family:var(--font-label); font-size:0.78rem;">
+          <strong style="display:block; margin-bottom:4px;">Returned Object from .invoke():</strong>
+          ${escapeHtml(info.responseObj)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. FLASHCARDS 3D DECK
+    // =========================================================================
+    function renderFlashcard() {
+      const idxInOrder = appState.flashcardOrder[appState.flashcardIdx] ?? 0;
+      const card = FLASHCARDS_DATA[idxInOrder];
+      if (!card) return;
+
+      const inner = document.getElementById(`flashcard-inner`);
+      if (inner) inner.classList.remove(`is-flipped`);
+
+      const catFront = document.getElementById(`fc-cat-front`);
+      const catBack = document.getElementById(`fc-cat-back`);
+      const frontText = document.getElementById(`fc-front-text`);
+      const backText = document.getElementById(`fc-back-text`);
+      const counter = document.getElementById(`fc-counter`);
+      const statusText = document.getElementById(`fc-status-text`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+
+      if (catFront) catFront.textContent = card.cat;
+      if (catBack) catBack.textContent = `${card.cat} · Answer`;
+      if (frontText) frontText.textContent = card.q;
+      if (backText) backText.textContent = card.a;
+      if (counter) counter.textContent = `Card ${appState.flashcardIdx + 1} of ${FLASHCARDS_DATA.length}`;
+
+      const isKnown = appState.knownCards.includes(card.id);
+      if (statusText) statusText.textContent = isKnown ? `Mastered ✓` : `Still learning`;
+      if (masterBtn) {
+        masterBtn.innerHTML = isKnown
+          ? `<i data-lucide="check-circle-2"></i> Mastered`
+          : `<i data-lucide="check"></i> Mark Mastered`;
+      }
+      refreshIcons();
+    }
+
+    function flipFlashcard() {
+      const inner = document.getElementById(`flashcard-inner`);
+      if (inner) inner.classList.toggle(`is-flipped`);
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === ` ` || e.key === `Enter`) {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function prevFlashcard() {
+      appState.flashcardIdx = (appState.flashcardIdx - 1 + FLASHCARDS_DATA.length) % FLASHCARDS_DATA.length;
+      renderFlashcard();
+      saveState();
+    }
+
+    function nextFlashcard() {
+      appState.flashcardIdx = (appState.flashcardIdx + 1) % FLASHCARDS_DATA.length;
+      renderFlashcard();
+      saveState();
+    }
+
+    function shuffleFlashcards() {
+      const arr = [...appState.flashcardOrder];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      appState.flashcardOrder = arr;
+      appState.flashcardIdx = 0;
+      renderFlashcard();
+      saveState();
+    }
+
+    function toggleCardMastered() {
+      const idxInOrder = appState.flashcardOrder[appState.flashcardIdx] ?? 0;
+      const card = FLASHCARDS_DATA[idxInOrder];
+      if (!card) return;
+      const pos = appState.knownCards.indexOf(card.id);
+      if (pos === -1) appState.knownCards.push(card.id);
+      else appState.knownCards.splice(pos, 1);
+      renderFlashcard();
+      updateProgressUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // 10. INTERACTIVE INTERVIEW QUESTIONS
+    // =========================================================================
+    function filterInterview(level, btnEl) {
+      appState.interviewFilter = level;
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.view-pill`).forEach((b) => b.classList.remove(`active`));
+        btnEl.classList.add(`active`);
+      }
+      renderInterview();
+    }
+
+    function renderInterview() {
+      const container = document.getElementById(`interview-list`);
+      if (!container) return;
+      const list = appState.interviewFilter === `all`
+        ? INTERVIEW_DATA
+        : INTERVIEW_DATA.filter((item) => item.level === appState.interviewFilter);
+
+      container.innerHTML = list.map((item, i) => `
+        <article class="qa-card" id="qa-${item.id}">
+          <div class="qa-head">
+            <div style="flex:1 1 280px;">
+              <span class="chip ${item.level === `Advanced` ? `purple` : item.level === `Intermediate` ? `teal` : ``}">${item.level}</span>
+              <h3 class="qa-q">${item.q}</h3>
+            </div>
+            <button type="button" class="btn-secondary" onclick="toggleInterviewAnswer('${item.id}', this)">
+              Show Answer
+            </button>
+          </div>
+          <div class="qa-answer">
+            <strong>Model Answer:</strong> ${item.a}
+          </div>
+        </article>
+      `).join(``);
+    }
+
+    function toggleInterviewAnswer(id, btn) {
+      const card = document.getElementById(`qa-${id}`);
+      if (!card) return;
+      const isOpen = card.classList.toggle(`open`);
+      if (btn) btn.textContent = isOpen ? `Hide Answer` : `Show Answer`;
+    }
+
+    // =========================================================================
+    // 11. 30-MCQ COMPREHENSIVE QUIZ
+    // =========================================================================
+    function filterQuiz(diff, btnEl) {
+      appState.quizFilter = diff;
+      const parent = btnEl ? btnEl.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll(`.view-pill`).forEach((b) => b.classList.remove(`active`));
+        btnEl.classList.add(`active`);
+      }
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const items = QUIZ_DATA.map((q, idx) => ({ q, idx }))
+        .filter((entry) => appState.quizFilter === `all` || entry.q.diff === appState.quizFilter);
+
+      container.innerHTML = items.map(({ q, idx }) => {
+        const chosen = appState.quizAnswers[String(idx)];
+        const hasAnswered = chosen !== undefined;
+        const isCorrect = hasAnswered && chosen === q.ans;
+
+        return `
+          <article class="quiz-card" id="quiz-q-${idx}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span style="font-family:var(--font-label); font-size:0.78rem; color:var(--on-surface-variant);">Question ${idx + 1} of ${QUIZ_DATA.length}</span>
+              <span class="chip ${q.diff === `Advanced` ? `purple` : q.diff === `Intermediate` ? `teal` : ``}">${q.diff}</span>
+            </div>
+            <div style="font-family:var(--font-headline); font-weight:700; font-size:1.05rem;">${q.q}</div>
+            <div class="quiz-options">
+              ${q.opts.map((opt, optIdx) => {
+                let cls = `quiz-opt-btn`;
+                if (hasAnswered) {
+                  if (optIdx === q.ans) cls += ` opt-correct`;
+                  else if (optIdx === chosen) cls += ` opt-wrong`;
+                }
+                return `
+                  <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${idx}, ${optIdx})">
+                    <span style="font-family:var(--font-label); font-weight:600;">${letters[optIdx]}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            <div class="quiz-feedback ${hasAnswered ? `visible` : ``} ${hasAnswered ? (isCorrect ? `fb-correct` : `fb-wrong`) : ``}">
+              <strong>${isCorrect ? `Correct!` : `Not quite.`}</strong> ${q.exp}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[String(qIdx)] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle"></i> Click again to confirm reset`;
+        refreshIcons();
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw"></i> Reset Quiz`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw"></i> Reset Quiz`;
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 12. LIVE SEARCH & BOOKMARKS PANEL
+    // =========================================================================
+    function handleSearch(raw) {
+      const q = (raw || ``).trim().toLowerCase();
+      const clearBtn = document.getElementById(`clear-search-btn`);
+      const panel = document.getElementById(`search-results-panel`);
+      if (clearBtn) clearBtn.classList.toggle(`visible`, q.length > 0);
+      if (!panel) return;
+
+      if (!q) {
+        panel.classList.remove(`visible`);
+        panel.innerHTML = ``;
+        return;
+      }
+
+      const matches = [];
+      MODULES_DATA.forEach((m) => {
+        if ((m.title + m.tagline + m.bodyHtml + m.code).toLowerCase().includes(q)) {
+          matches.push({ type: `Module ${m.num}`, title: m.title, action: `jumpToModule('${m.id}')` });
+        }
+      });
+      KEY_CONCEPTS_DATA.forEach((c) => {
+        if ((c.title + c.definition + c.takeaway).toLowerCase().includes(q)) {
+          matches.push({ type: `Key Concept`, title: c.title, action: `jumpToSection('concepts', 'card-${c.id}')` });
+        }
+      });
+      INTERVIEW_DATA.forEach((iq) => {
+        if ((iq.q + iq.a).toLowerCase().includes(q)) {
+          matches.push({ type: `Interview Q`, title: iq.q, action: `jumpToSection('interview', 'qa-${iq.id}')` });
+        }
+      });
+      FLASHCARDS_DATA.forEach((fc, idx) => {
+        if ((fc.q + fc.a).toLowerCase().includes(q)) {
+          matches.push({ type: `Flashcard`, title: fc.q, action: `jumpToFlashcard(${idx})` });
+        }
+      });
+
+      panel.classList.add(`visible`);
+      if (matches.length === 0) {
+        panel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>No matches found for "${escapeHtml(raw)}"</strong>
+            <button type="button" class="btn-secondary" onclick="clearSearch()">Clear</button>
+          </div>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <strong>${matches.length} matching item${matches.length === 1 ? `` : `s`} found for "${escapeHtml(raw)}"</strong>
+            <button type="button" class="btn-secondary" onclick="clearSearch()">Close Search</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+            ${matches.slice(0, 12).map((m) => `
+              <button type="button" class="btn-secondary" onclick="${m.action}">
+                <span class="chip">${m.type}</span>
+                <span style="max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(m.title)}</span>
+              </button>
+            `).join(``)}
+          </div>
+        `;
+      }
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById(`live-search`);
+      if (inp) inp.value = ``;
+      handleSearch(``);
+    }
+
+    function jumpToSection(secName, elemId) {
+      if (appState.activeView !== `all` && appState.activeView !== secName) {
+        switchView(secName);
+      }
+      const el = document.getElementById(elemId);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function jumpToFlashcard(idx) {
+      switchView(`flashcards`);
+      const pos = appState.flashcardOrder.indexOf(idx);
+      appState.flashcardIdx = pos !== -1 ? pos : 0;
+      renderFlashcard();
+    }
+
+    function toggleBookmarksView() {
+      appState.bookmarksOpen = !appState.bookmarksOpen;
+      const btn = document.getElementById(`bookmarks-filter-btn`);
+      if (btn) btn.classList.toggle(`active`, appState.bookmarksOpen);
+      renderBookmarksPanel();
+    }
+
+    function renderBookmarksPanel() {
+      const panel = document.getElementById(`bookmarks-panel`);
+      if (!panel) return;
+      if (!appState.bookmarksOpen) {
+        panel.classList.remove(`visible`);
+        panel.innerHTML = ``;
+        return;
+      }
+      panel.classList.add(`visible`);
+
+      if (appState.bookmarks.length === 0) {
+        panel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span><strong>No bookmarks saved yet.</strong> Click the Bookmark icon on any Module or Key Concept card to save it here.</span>
+            <button type="button" class="btn-secondary" onclick="toggleBookmarksView()">Close</button>
+          </div>
+        `;
+        return;
+      }
+
+      const items = appState.bookmarks.map((id) => {
+        const mod = MODULES_DATA.find((m) => m.id === id);
+        if (mod) return { id, label: `Module ${mod.num}: ${mod.title}`, action: `jumpToModule('${mod.id}')` };
+        const kc = KEY_CONCEPTS_DATA.find((c) => c.id === id);
+        if (kc) return { id, label: `Concept: ${kc.title}`, action: `jumpToSection('concepts', 'card-${kc.id}')` };
+        return null;
+      }).filter(Boolean);
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <strong>Your Saved Bookmarks (${items.length})</strong>
+          <button type="button" class="btn-secondary" onclick="toggleBookmarksView()">Close</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+          ${items.map((item) => `
+            <button type="button" class="btn-secondary" onclick="${item.action}">
+              <i data-lucide="bookmark" style="width:14px;height:14px;"></i>
+              <span>${escapeHtml(item.label)}</span>
+            </button>
+          `).join(``)}
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 13. BOOTSTRAP & STATE RESTORATION
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              expandedModules: Array.isArray(saved.expandedModules) ? saved.expandedModules : appState.expandedModules,
+              completedTopics: Array.isArray(saved.completedTopics) ? saved.completedTopics : [],
+              bookmarks: Array.isArray(saved.bookmarks) ? saved.bookmarks : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+              knownCards: Array.isArray(saved.knownCards) ? saved.knownCards : [],
+              flashcardOrder: Array.isArray(saved.flashcardOrder) && saved.flashcardOrder.length === FLASHCARDS_DATA.length
+                ? saved.flashcardOrder
+                : appState.flashcardOrder
+            };
+          }
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      applyTheme(appState.theme);
+      const shell = document.getElementById(`app-shell`);
+      if (shell && appState.sidebarCollapsed && window.innerWidth > 960) {
+        shell.classList.add(`sidebar-collapsed`);
+      }
+
+      renderModules();
+      renderConcepts();
+      updateTempLab();
+      runSimilarityLab();
+      updateInterfaceLab();
+      renderFlashcard();
+      renderInterview();
+      renderQuiz();
+      updateProgressUI();
+      switchView(appState.activeView || `all`);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
